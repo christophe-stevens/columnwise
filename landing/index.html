@@ -108,14 +108,28 @@
 
   <section id="top" class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Client-side data profiling &amp; harmonisation</p>
-      <h1>Clean, profile and harmonise your data — without it ever leaving your computer.</h1>
-      <p class="hero-sub">Columnwise runs entirely in your browser for its free tools. Drop in a CSV or TSV, get instant delimiter detection, type inference and statistical profiling — no upload, no account, no waiting on a server.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="/app/">Open the workspace — free, no signup</a>
-        <a class="btn btn-ghost" href="#demo">Try the file reader first</a>
+      <div class="hero-copy">
+        <p class="eyebrow">Client-side data profiling &amp; harmonisation</p>
+        <h1>Clean, profile and harmonise your data — without it ever leaving your computer.</h1>
+        <p class="hero-sub">Columnwise runs entirely in your browser for its free tools. Drop in a CSV or TSV, get instant delimiter detection, type inference and statistical profiling — no upload, no account, no waiting on a server.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/app/">Open the workspace — free, no signup</a>
+          <a class="btn btn-ghost" href="#demo">Try the file reader first</a>
+        </div>
+        <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> for every free tool on this page, including the full pipeline workspace.</p>
       </div>
-      <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> for every free tool on this page, including the full pipeline workspace.</p>
+      <div class="hero-video">
+        <!-- Click-to-play facade: no request to YouTube happens until someone explicitly
+             clicks. The thumbnail is self-hosted so the page keeps making zero external
+             requests on load, matching the "nothing else" claim in the demo section below. -->
+        <button type="button" class="video-facade" id="offlineVideoFacade" data-video-id="5aOGaZwgyng" aria-label="Play video: Columnwise still works with no internet connection (35 seconds)">
+          <img src="video-offline-thumb.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="video-play-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="video-caption">▶ Still works offline — 0:35</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -342,5 +356,6 @@
 <script src="dev-link-fix.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="app.js" defer></script>
+<script src="video-offline.js" defer></script>
 </body>
 </html>

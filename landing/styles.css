@@ -87,6 +87,9 @@ a:hover { color: var(--gold-dark); }
 @media (min-width: 760px) {
   .site-nav { display: flex; }
   .header-cta { display: inline-flex; }
+  .hero-inner { flex-direction: row; align-items: center; gap: 2.5rem; }
+  .hero-copy { flex: 1 1 56%; }
+  .hero-video { flex: 1 1 44%; }
 }
 
 /* Buttons & badges */
@@ -123,11 +126,32 @@ a:hover { color: var(--gold-dark); }
 
 /* Hero */
 .hero { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%); color: #fff; padding: 2rem 0 1.75rem; }
+.hero-inner { display: flex; flex-direction: column; gap: 1.5rem; }
 .eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
 .hero h1 { color: #fff; font-size: clamp(1.4rem, 2.8vw, 2.1rem); max-width: 22ch; margin: 0 0 0.75rem; }
 .hero-sub { color: #dfe2ee; max-width: 58ch; font-size: 0.95rem; }
 .hero-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1rem 0; }
 .hero-trust { font-size: 0.82rem; color: #c7cce0; }
+
+/* Hero video: click-to-play facade, so nothing loads from YouTube until clicked */
+.hero-video { width: 100%; }
+.video-facade, .video-embed-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; }
+.video-facade { padding: 0; border: none; background: var(--navy-dark); cursor: pointer; }
+.video-facade img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.15s; }
+.video-facade:hover img, .video-facade:focus-visible img { opacity: 0.85; }
+.video-facade:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.video-play-icon {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(201, 162, 39, 0.92); color: var(--navy-dark);
+  display: flex; align-items: center; justify-content: center;
+}
+.video-caption {
+  position: absolute; left: 0.75rem; bottom: 0.65rem;
+  background: rgba(16, 27, 61, 0.78); color: #fff;
+  font-size: 0.8rem; font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px;
+}
+.video-embed-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* Section rhythm */
 section { padding: 1.75rem 0; }

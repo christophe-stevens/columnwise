@@ -25,9 +25,9 @@ jobs:
         run: npx ng test --watch=false
 
       - name: Build the workspace app
-        # Default base-href ("/") on purpose — the production server merges this build's
-        # static assets into the landing docroot (see rsync steps below), so they must
-        # resolve as root-relative, matching src/index.html's own <base href="/">.
+        # Production config sets baseHref "/app/" (angular.json) — the app is deployed as
+        # a self-contained folder at /app/, not merged into the landing docroot, so its
+        # asset URLs must resolve relative to that subpath, not root.
         run: npx ng build
 
       - name: Install deploy SSH key
@@ -44,14 +44,12 @@ jobs:
             -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
             landing/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_WEB_ROOT }}/"
 
-      - name: Deploy the app's static assets (shared document root)
+      - name: Deploy the workspace app
+        # --delete here is deliberate and safe: DEPLOY_APP_PATH holds nothing but this
+        # build's own output, so old hashed chunk files from a previous build (which would
+        # otherwise never get cleaned up, since every build hashes filenames differently)
+        # are removed on every deploy.
         run: |
-          rsync -avz --exclude='index.html' \
+          rsync -avz --delete \
             -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
-            dist/ColumnWise/browser/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_WEB_ROOT }}/"
-
-      - name: Deploy the app's index.html
-        run: |
-          rsync -avz \
-            -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
-            dist/ColumnWise/browser/index.html "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_APP_PATH }}/index.html"
+            dist/ColumnWise/browser/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_APP_PATH }}/"

@@ -1,0 +1,95 @@
+<div class="field-row">
+  <div class="field">
+    <label for="join-left">Left source</label>
+    <select id="join-left" [value]="keyForRef(draftLeft())" (change)="onLeftChange($any($event.target).value)">
+      @for (opt of inputOptions(); track opt.key) {
+        <option [value]="opt.key">{{ opt.label }}</option>
+      }
+    </select>
+  </div>
+  <div class="field">
+    <label for="join-right">Right source</label>
+    <select id="join-right" [value]="keyForRef(draftRight())" (change)="onRightChange($any($event.target).value)">
+      @for (opt of inputOptions(); track opt.key) {
+        <option [value]="opt.key">{{ opt.label }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="field-row">
+  <div class="field">
+    <label>Left key column(s)</label>
+    <div class="checkbox-list">
+      @for (col of leftColumns(); track col) {
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="draftLeftKeys().includes(col)" (change)="toggleLeftKey(col, $any($event.target).checked)" />
+          {{ col }}
+        </label>
+      }
+    </div>
+  </div>
+  <div class="field">
+    <label>Right key column(s)</label>
+    <div class="checkbox-list">
+      @for (col of rightColumns(); track col) {
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="draftRightKeys().includes(col)" (change)="toggleRightKey(col, $any($event.target).checked)" />
+          {{ col }}
+        </label>
+      }
+    </div>
+  </div>
+</div>
+
+<div class="field-row">
+  <div class="field">
+    <label for="join-cardinality">Cardinality (asserted — validated below)</label>
+    <select id="join-cardinality" [value]="draftCardinality()" (change)="setCardinality($any($event.target).value)">
+      <option value="one-to-one">One-to-one</option>
+      <option value="one-to-many">One-to-many</option>
+      <option value="many-to-one">Many-to-one</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="join-type">Join type (what happens to non-matches)</label>
+    <select id="join-type" [value]="draftJoinType()" (change)="setJoinType($any($event.target).value)">
+      <option value="inner">Inner</option>
+      <option value="left">Left outer</option>
+      <option value="right">Right outer</option>
+      <option value="full">Full outer</option>
+    </select>
+  </div>
+</div>
+
+@if (preMergeReport(); as report) {
+  <div class="report-box">
+    <dl>
+      <div><dt>Expected output rows</dt><dd>{{ report.expectedOutputRowCount.toLocaleString() }}</dd></div>
+      <div><dt>Matched pairs</dt><dd>{{ report.matchedPairs.toLocaleString() }}</dd></div>
+      <div><dt>Unmatched left rows</dt><dd>{{ report.unmatchedLeftRowCount.toLocaleString() }}</dd></div>
+      <div><dt>Unmatched right rows</dt><dd>{{ report.unmatchedRightRowCount.toLocaleString() }}</dd></div>
+    </dl>
+  </div>
+
+  @if (report.cardinalityWarning) {
+    <p class="warning-box">{{ report.cardinalityWarning }}</p>
+  }
+
+  <div class="join-actions">
+    <button type="button" class="btn btn-outline" (click)="applyParams()">Save changes</button>
+    <button type="button" class="btn btn-gold" (click)="confirmAndRun()">Confirm &amp; run join</button>
+    @if (step().confirmed) {
+      <span class="status-badge ok">confirmed</span>
+    } @else {
+      <span class="status-badge pending">awaiting confirmation</span>
+    }
+  </div>
+} @else {
+  <p class="hint">Select key column(s) on both sides to see the pre-merge report.</p>
+  <button type="button" class="btn btn-outline" (click)="applyParams()">Save changes</button>
+}
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

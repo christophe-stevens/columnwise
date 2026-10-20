@@ -1,0 +1,56 @@
+<div class="license-badge">
+  @switch (license.status()) {
+    @case ('valid') {
+      <button type="button" class="badge license-pill ok" (click)="toggle()">
+        Licensed ({{ license.payload()?.tier }}) — expires {{ formattedExpiry() }}
+      </button>
+    }
+    @case ('expiring-soon') {
+      <button type="button" class="badge license-pill warn" (click)="toggle()">
+        Licensed — expires in {{ daysUntilExpiry() }} day{{ daysUntilExpiry() === 1 ? '' : 's' }}
+      </button>
+    }
+    @case ('expired') {
+      <button type="button" class="badge license-pill bad" (click)="toggle()">License expired — renew</button>
+    }
+    @case ('invalid') {
+      <button type="button" class="badge license-pill bad" (click)="toggle()">License key not recognised</button>
+    }
+    @case ('unavailable') {
+      <button type="button" class="badge license-pill bad" (click)="toggle()">Cannot verify a license here</button>
+    }
+    @default {
+      <button type="button" class="badge license-pill" (click)="toggle()">No license — free tools only</button>
+    }
+  }
+
+  @if (expanded()) {
+    <div class="license-panel">
+      <p class="field-hint">
+        Loading files and running your own pipeline is always free. A license is only needed to
+        <strong>re-run an imported or saved pipeline spec</strong>.
+      </p>
+
+      @if (license.status() === 'none' || license.status() === 'invalid' || license.status() === 'expired') {
+        <div class="license-field-row">
+          <input
+            type="text"
+            placeholder="Paste your license key (starts with CW1.)"
+            [value]="draftKey()"
+            (input)="draftKey.set($any($event.target).value)"
+          />
+          <button type="button" class="btn btn-gold" [disabled]="busy() || !draftKey().trim()" (click)="applyKey()">
+            {{ busy() ? 'Checking…' : 'Apply' }}
+          </button>
+        </div>
+        <p class="field-hint">
+          <a href="https://stevenscape253.gumroad.com/l/sevendays" target="_blank" rel="noopener" (click)="trackPurchaseClick('trial')">£5 — try it for 7 days</a> ·
+          <a href="https://stevenscape253.gumroad.com/l/oneyear" target="_blank" rel="noopener" (click)="trackPurchaseClick('annual')">£15 — one year</a>
+          (two separate purchases — the trial isn't credited toward the annual price)
+        </p>
+      } @else if (license.status() === 'valid' || license.status() === 'expiring-soon') {
+        <button type="button" class="btn-text" (click)="clear()">Remove license key</button>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,13 @@
+patient_id,first_name,last_name,sex,age,height_cm,weight_kg
+P001,Alice,Nguyen,Female,34,165,58
+P002,Brian,O'Connor,Male,58,178,95
+P003,Carla,Mendes,Female,27,160,50
+P004,David,Kowalski,Male,45,182,100
+P005,Elena,Rossi,Female,63,158,72
+P006,Frank,Johnson,Male,71,170,68
+P007,Grace,Park,Female,19,170,55
+P008,Hassan,Ali,Male,38,175,80
+P009,Irene,Dubois,Female,81,150,48
+P010,Jacob,Smith,Male,24,188,78
+P011,Karen,Lee,Female,55,162,90
+P012,Liam,Murphy,Male,66,180,85

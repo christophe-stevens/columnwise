@@ -1,0 +1,36 @@
+# Reference systemd unit for tools/gumroad-webhook-server.mjs.
+#
+# Install:
+#   1. Copy this repo (or at least tools/) to the server, e.g. ~/columnwise/tools/
+#   2. Create ~/columnwise/tools/gumroad-webhook.env from the template below (chmod 600 it —
+#      it holds your Gumroad access token and Resend API key).
+#   3. sudo cp gumroad-webhook.service /etc/systemd/system/
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now gumroad-webhook
+#   4. sudo systemctl status gumroad-webhook   /   journalctl -u gumroad-webhook -f
+#
+# --- gumroad-webhook.env template (fill in and keep out of git) ---
+#   GUMROAD_ACCESS_TOKEN=...
+#   LICENSE_PRIVATE_KEY_PATH=/opt/columnwise-tools/license-private-key.pem
+#   RESEND_API_KEY=...
+#   FROM_EMAIL=Columnwise <license@mail.columnwise.app>
+#   SUPPORT_EMAIL=you@example.com
+#   PRODUCT_TIER_MAP={"sevendays":{"tier":"trial","days":7},"oneyear":{"tier":"annual","days":365}}
+#   PORT=8787
+# --------------------------------------------------------------------
+
+[Unit]
+Description=Columnwise Gumroad license fulfillment webhook
+After=network.target
+
+[Service]
+Type=simple
+User=chrisacc
+WorkingDirectory=/opt/columnwise-tools
+EnvironmentFile=/opt/columnwise-tools/gumroad-webhook.env
+ExecStart=/usr/bin/node /opt/columnwise-tools/gumroad-webhook-server.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

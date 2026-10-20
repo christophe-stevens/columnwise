@@ -1,0 +1,16 @@
+visit_id,patient_id,visit_date,operation
+V001,P001,2026-01-12,Blood test
+V002,P001,2026-03-02,Follow-up consultation
+V003,P002,2026-01-15,Cardiology check
+V004,P003,2026-02-01,Vaccination
+V005,P003,2026-02-20,Blood test
+V006,P004,2026-01-22,Knee X-ray
+V007,P005,2026-02-05,Physiotherapy
+V008,P005,2026-03-10,Follow-up consultation
+V009,P006,2026-01-30,Blood test
+V010,P007,2026-02-14,Vaccination
+V011,P008,2026-01-18,Cardiology check
+V012,P008,2026-02-28,Blood test
+V013,P008,2026-03-15,Follow-up consultation
+V014,P009,2026-02-10,Physiotherapy
+V015,P010,2026-01-25,Knee X-ray

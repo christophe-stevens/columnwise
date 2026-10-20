@@ -1,0 +1,101 @@
+<section class="panel" aria-labelledby="file-manager-heading">
+  <h2 id="file-manager-heading">Files</h2>
+  <p class="hint">
+    Add one or more CSV/TSV/XLSX/Stata (.dta) files. Each becomes a named source other steps can reference. Nothing
+    leaves your browser. No file handy? Try
+    @for (name of sampleFiles; track name) {
+      <button type="button" class="btn-text" (click)="loadSample(name)">{{ name }}.csv</button>
+      @if (!$last) {
+        {{ ' ' }}and{{ ' ' }}
+      }
+    }
+    — two small sample files to merge, derive a BMI column on, and aggregate by gender.
+  </p>
+
+  @if (pendingTemplate.pending(); as kind) {
+    <p class="warning-box">{{ templateBannerText[kind] }}</p>
+  }
+
+  <div
+    class="dropzone"
+    [class.dragover]="dragOver()"
+    (drop)="onDrop($event)"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    tabindex="0"
+    role="button"
+    (click)="fileInput.click()"
+    (keydown.enter)="fileInput.click()"
+  >
+    <p><strong>Drag &amp; drop</strong> .csv / .tsv / .xlsx / .dta files here, or <span class="link">choose files</span></p>
+    <input
+      #fileInput
+      type="file"
+      multiple
+      accept=".csv,.tsv,.xlsx,.xls,.dta,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+      class="visually-hidden"
+      (change)="onInputChange($event)"
+    />
+  </div>
+
+  @if (busy()) {
+    <p class="status">Reading file(s)…</p>
+  }
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (pendingWorkbook(); as pw) {
+    <div class="sheet-picker">
+      <p class="field-hint">"{{ pw.fileName }}" has {{ pw.sheets.length }} sheets — pick which to add (each becomes its own source):</p>
+      <div class="checkbox-list">
+        @for (sheet of pw.sheets; track sheet.name) {
+          <label class="checkbox-label">
+            <input type="checkbox" [checked]="pw.selected.has(sheet.name)" (change)="toggleSheetSelection(sheet.name, $any($event.target).checked)" />
+            {{ sheet.name }}
+          </label>
+        }
+      </div>
+      <div class="sheet-picker-actions">
+        <button type="button" class="btn-text" (click)="cancelWorkbook()">Cancel</button>
+        <button type="button" class="btn btn-gold" [disabled]="!pw.selected.size" (click)="addSelectedSheets()">Add selected sheets</button>
+      </div>
+    </div>
+  }
+
+  @if (store.sources().length) {
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Source</th>
+            <th scope="col">Rows</th>
+            <th scope="col">Columns</th>
+            <th scope="col">Inferred types</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (source of store.sources(); track source.id) {
+            <tr>
+              <td>{{ source.name }}</td>
+              <td>{{ source.table.rows.length.toLocaleString() }}</td>
+              <td>{{ source.table.columns.length }}</td>
+              <td class="types-cell">
+                @for (col of source.table.columns.slice(0, maxVisibleChips); track col.name) {
+                  <span class="type-chip">{{ col.name }}: {{ typeInference.formatTypeLabel(col) }}</span>
+                }
+                @if (source.table.columns.length > maxVisibleChips) {
+                  <span class="type-chip type-chip-more">+{{ source.table.columns.length - maxVisibleChips }} more</span>
+                }
+              </td>
+              <td><button type="button" class="btn-text" (click)="removeSource(source.id)">Remove</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty-state">No files loaded yet.</p>
+  }
+</section>

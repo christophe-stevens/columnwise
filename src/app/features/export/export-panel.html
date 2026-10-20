@@ -1,0 +1,28 @@
+<section class="panel" aria-labelledby="export-heading">
+  <h2 id="export-heading">Export</h2>
+  <p class="hint">Download the pipeline spec (re-runnable, tamper-evident) or the current result. Everything is generated locally — nothing is sent anywhere.</p>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="export-actions">
+    <button type="button" class="btn btn-navy" [disabled]="busy()" (click)="exportXml()">
+      {{ busy() ? 'Building spec…' : 'Export pipeline spec (XML)' }}
+    </button>
+    <button type="button" class="btn btn-outline" [disabled]="!finalTable()" (click)="exportResultCsv()">
+      Export result (CSV)
+    </button>
+  </div>
+
+  @if (rejectTables().length) {
+    <div class="rejects-list">
+      <p class="field-hint">Quarantined rows, by step:</p>
+      @for (executed of rejectTables(); track executed.stepId) {
+        <button type="button" class="btn-text" (click)="exportRejectsCsv(executed.stepId, executed.quarantine!)">
+          Step {{ executed.stepId }}: {{ executed.quarantine!.rows.length.toLocaleString() }} rejected rows (CSV)
+        </button>
+      }
+    </div>
+  }
+</section>

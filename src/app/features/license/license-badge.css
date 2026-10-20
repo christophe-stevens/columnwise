@@ -1,0 +1,50 @@
+.license-badge {
+  position: relative;
+}
+
+.license-pill {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f2efe6;
+}
+
+.license-pill.ok {
+  background: #e4f3e6;
+  color: #226b3a;
+}
+
+.license-pill.warn {
+  background: #fdf5e0;
+  color: var(--gold-dark);
+}
+
+.license-pill.bad {
+  background: #fdecea;
+  color: #9a2a1f;
+}
+
+.license-panel {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 0.4rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.85rem 1rem;
+  width: min(320px, 90vw);
+  z-index: 20;
+}
+
+.license-field-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.license-field-row input {
+  flex: 1;
+}

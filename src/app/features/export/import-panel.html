@@ -1,0 +1,46 @@
+<section class="panel" aria-labelledby="import-heading">
+  <h2 id="import-heading">Import &amp; re-run</h2>
+  <p class="hint">Load a previously exported pipeline spec, reattach the same source files by name, and reproduce the result deterministically.</p>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (!pendingPipeline()) {
+    <label class="btn btn-outline file-picker-btn">
+      Load pipeline spec (.xml)
+      <input type="file" accept=".xml" class="visually-hidden" (change)="onSpecSelected($event)" />
+    </label>
+  } @else {
+    <p class="field-hint">"{{ pendingPipeline()!.meta.name }}" — reattach each source file below.</p>
+
+    <ul class="reattach-list">
+      @for (ref of pendingPipeline()!.sources; track ref.id) {
+        <li class="reattach-row">
+          <span class="reattach-name">{{ ref.name }}</span>
+          <span class="status-badge" [class]="reattachStatus().get(ref.id) === 'ok' ? 'ok' : 'blocked'">
+            {{ reattachStatus().get(ref.id) === 'ok' ? 'matched' : reattachStatus().get(ref.id) }}
+          </span>
+          <label class="btn btn-outline file-picker-btn small">
+            Choose file
+            <input
+              type="file"
+              accept=".csv,.tsv,.xlsx,.xls,.dta,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+              class="visually-hidden"
+              (change)="onSourceFileSelected(ref, $event)"
+            />
+          </label>
+        </li>
+      }
+    </ul>
+
+    <p class="field-hint">Reproducing the result needs a license (loading files and building your own pipeline up to the free step limit is always free) — see the license panel in the header.</p>
+
+    <div class="import-actions">
+      <button type="button" class="btn btn-outline" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn btn-gold" [disabled]="!allReattached() || checkingLicense()" (click)="runImportedPipeline()">
+        {{ checkingLicense() ? 'Checking license…' : 'Reproduce result' }}
+      </button>
+    </div>
+  }
+</section>

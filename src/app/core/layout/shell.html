@@ -1,0 +1,66 @@
+<header class="app-header">
+  <div class="brand">
+    <a class="brand-mark-link" href="https://columnwise.app/" target="_blank" rel="noopener noreferrer" aria-label="Columnwise home">
+      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="130" y="90" width="340" height="24" rx="4"/>
+          <rect x="180" y="114" width="40" height="140"/>
+          <rect x="280" y="114" width="40" height="140"/>
+          <rect x="380" y="114" width="40" height="140"/>
+          <rect x="130" y="254" width="340" height="24" rx="4"/>
+        </g>
+      </svg>
+    </a>
+    <span class="brand-name">Columnwise</span>
+    <span class="brand-tagline">Pipeline workspace</span>
+  </div>
+
+  <div class="header-status">
+    @if (offline()) {
+      <span class="badge badge-offline">You’re offline — everything still works, nothing can leave your device</span>
+    } @else {
+      <span class="badge">Processed in your browser — nothing is uploaded</span>
+    }
+    @if (installAvailable()) {
+      <button type="button" class="btn btn-outline btn-install" (click)="install()">Install Columnwise</button>
+    }
+    <app-license-badge />
+  </div>
+</header>
+
+<main class="workspace">
+  @if (showTaskPicker()) {
+    <app-task-picker (dismissed)="dismissTaskPicker()" />
+  } @else {
+    <app-file-manager />
+
+    <div class="pipeline-name-bar">
+      <label for="pipeline-name" class="visually-hidden">Pipeline name</label>
+      <input
+        id="pipeline-name"
+        type="text"
+        [value]="store.pipelineMeta().name"
+        (change)="renamePipeline($any($event.target).value)"
+        placeholder="Untitled pipeline"
+      />
+    </div>
+
+    <app-pipeline-builder />
+
+    <section class="export-import-row">
+      <app-export-panel />
+      <app-import-panel />
+    </section>
+
+    <app-saved-pipelines-panel />
+  }
+</main>
+
+<footer class="app-footer">
+  <p>
+    Everything here runs entirely in your browser, with no file-size limit — nothing is ever uploaded. A license
+    is only required to reproduce results from an imported pipeline spec; loading files and building your own
+    pipeline is always free. We count page visits anonymously, but your data is never sent —
+    <button type="button" class="btn-text" (click)="openCookieSettings()">cookie settings</button>.
+  </p>
+</footer>

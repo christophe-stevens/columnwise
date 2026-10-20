@@ -1,0 +1,51 @@
+import { SourceRef } from './source.model';
+import { Step } from './step.model';
+import { Table } from './table.model';
+
+export interface PipelineMeta {
+  name: string;
+  createdAt: string;
+  columnwiseVersion: string;
+}
+
+export interface Pipeline {
+  id: string;
+  version: string;
+  meta: PipelineMeta;
+  /** Declared shape only — actual row data is reattached by the user at import time. */
+  sources: SourceRef[];
+  steps: Step[];
+}
+
+export interface JoinDiagnostics {
+  cardinalityHolds: boolean;
+  cardinalityWarning: string | null;
+  expectedOutputRowCount: number;
+  unmatchedLeftRowCount: number;
+  unmatchedRightRowCount: number;
+  matchedPairs: number;
+}
+
+export interface DeriveDiagnostics {
+  quarantinedRowCount: number;
+}
+
+export type StepDiagnostics = JoinDiagnostics | DeriveDiagnostics;
+
+export interface ExecutedStep {
+  stepId: string;
+  output: Table;
+  diagnostics?: StepDiagnostics;
+  /** Rows quarantined by this step (currently only produced by derive steps). */
+  quarantine?: Table;
+  /** Set when this step (or an upstream step it depends on) could not run. */
+  error?: string;
+  blocked?: boolean;
+}
+
+export interface PipelineRunResult {
+  /** Keyed by step id. */
+  steps: Map<string, ExecutedStep>;
+  /** The output table of the last step in pipeline order, if any ran successfully. */
+  finalTable: Table | null;
+}

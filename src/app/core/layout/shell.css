@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: var(--cream);
+}
+
+.app-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand-mark-link {
+  display: inline-flex;
+  color: inherit;
+}
+
+.brand-mark-link:hover,
+.brand-mark-link:focus-visible {
+  opacity: 0.8;
+}
+
+.brand-name {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.brand-tagline {
+  font-size: 0.8rem;
+  color: #c7cce0;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  padding-left: 0.6rem;
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #fdf5e0;
+  color: var(--gold-dark);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.badge-offline {
+  background: #e4f3e6;
+  color: #226b3a;
+  border-color: #226b3a;
+}
+
+.btn-install {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.btn-install:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.workspace {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pipeline-name-bar input {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  border: 1px solid transparent;
+  background: transparent;
+  padding: 0.2rem 0.4rem;
+}
+.pipeline-name-bar input:hover,
+.pipeline-name-bar input:focus {
+  border-color: var(--line);
+  background: var(--paper);
+  outline: none;
+}
+
+.export-import-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 860px) {
+  .export-import-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.app-footer {
+  padding: 0.85rem 1.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,48 @@
+@if (executed(); as ex) {
+  @if (ex.blocked) {
+    <p class="error">{{ ex.error }}</p>
+  } @else {
+    <div class="preview-stats">
+      <span class="type-chip">{{ ex.output.rows.length.toLocaleString() }} rows</span>
+      <span class="type-chip">{{ ex.output.columns.length }} columns</span>
+      @if (ex.quarantine && ex.quarantine.rows.length) {
+        <span class="type-chip warn">{{ ex.quarantine.rows.length.toLocaleString() }} quarantined</span>
+      }
+      @if (ex.output.rows.length) {
+        <button type="button" class="btn-text preview-toggle" (click)="toggleTable()">
+          {{ showTable() ? 'Hide preview' : 'Show preview (' + previewRows().length + ' rows)' }}
+        </button>
+      }
+    </div>
+
+    @if (showTable() && ex.output.rows.length) {
+      <div class="table-scroll preview-table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              @for (col of ex.output.columns; track col.name) {
+                <th scope="col">{{ col.name }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of previewRows(); track $index) {
+              <tr>
+                @for (cell of row; track $index) {
+                  <td>{{ cell.value === null ? '—' : cell.value }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (ex.output.rows.length > previewRows().length) {
+        <p class="table-more-note">Showing the first {{ previewRows().length }} of {{ ex.output.rows.length.toLocaleString() }} rows.</p>
+      }
+    } @else if (!ex.output.rows.length) {
+      <p class="empty-state">This step produced no rows.</p>
+    }
+  }
+} @else {
+  <p class="empty-state">Not run yet.</p>
+}

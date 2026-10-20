@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Columnwise pipeline export format (v1). Documents the shape/enums of a pipeline spec;
+  because a browser has no native XSD validator, the app itself (XmlParserService) is
+  responsible for enforcing the conditional required-ness noted below — this file is a
+  versioned, human-and-tool-readable contract, not a runtime guarantee.
+
+  Conditional requirements the app enforces beyond what XSD can express:
+    - type="derive"   requires targetColumn, expression, quarantineOnError (mode/dropColumns optional)
+    - type="join"     requires left, right, cardinality, joinType, confirmed, <leftKeys>, <rightKeys>
+    - type="aggregate" requires <groupBy> and at least one <metric>
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:element name="columnwisePipeline">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="meta" type="MetaType"/>
+        <xs:element name="sources" type="SourcesType"/>
+        <xs:element name="steps" type="StepsType"/>
+        <xs:element name="integrity" type="IntegrityType"/>
+      </xs:sequence>
+      <xs:attribute name="id" type="xs:string" use="required"/>
+      <xs:attribute name="version" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="MetaType">
+    <xs:attribute name="name" type="xs:string" use="required"/>
+    <xs:attribute name="createdAt" type="xs:dateTime" use="required"/>
+    <xs:attribute name="columnwiseVersion" type="xs:string" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="SourcesType">
+    <xs:sequence>
+      <xs:element name="source" type="SourceType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SourceType">
+    <xs:sequence>
+      <xs:element name="columns">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="column" minOccurs="0" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:attribute name="name" type="xs:string" use="required"/>
+                <xs:attribute name="type" type="ColumnTypeEnum" use="required"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="name" type="xs:string" use="required"/>
+    <xs:attribute name="expectedRowCount" type="xs:nonNegativeInteger" use="required"/>
+    <xs:attribute name="expectedColumnCount" type="xs:nonNegativeInteger" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="ColumnTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="numeric"/>
+      <xs:enumeration value="date"/>
+      <xs:enumeration value="boolean"/>
+      <xs:enumeration value="string"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="StepsType">
+    <xs:sequence>
+      <xs:element name="step" type="StepType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!--
+    A <step> is one of derive/join/aggregate, distinguished by @type. All type-specific
+    attributes/children are modeled as optional here (minOccurs="0") since XSD cannot cleanly
+    express "required iff @type = X" — see the conditional-requirements note above.
+  -->
+  <xs:complexType name="StepType">
+    <xs:sequence>
+      <!-- join -->
+      <xs:element name="leftKeys" type="KeyListType" minOccurs="0"/>
+      <xs:element name="rightKeys" type="KeyListType" minOccurs="0"/>
+      <!-- aggregate -->
+      <xs:element name="groupBy" type="ColumnListType" minOccurs="0"/>
+      <xs:element name="metric" type="MetricType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="name" type="xs:string" use="optional"/>
+    <xs:attribute name="type" type="StepTypeEnum" use="required"/>
+
+    <!-- derive -->
+    <xs:attribute name="input" type="xs:string" use="optional"/>
+    <xs:attribute name="mode" type="DeriveModeEnum" use="optional"/>
+    <xs:attribute name="targetColumn" type="xs:string" use="optional"/>
+    <xs:attribute name="expression" type="xs:string" use="optional"/>
+    <xs:attribute name="dropColumns" type="xs:string" use="optional"/>
+    <xs:attribute name="quarantineOnError" type="xs:boolean" use="optional"/>
+
+    <!-- join -->
+    <xs:attribute name="left" type="xs:string" use="optional"/>
+    <xs:attribute name="right" type="xs:string" use="optional"/>
+    <xs:attribute name="cardinality" type="CardinalityEnum" use="optional"/>
+    <xs:attribute name="joinType" type="JoinTypeEnum" use="optional"/>
+    <xs:attribute name="confirmed" type="xs:boolean" use="optional"/>
+  </xs:complexType>
+
+  <xs:simpleType name="StepTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="derive"/>
+      <xs:enumeration value="join"/>
+      <xs:enumeration value="aggregate"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DeriveModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="newColumn"/>
+      <xs:enumeration value="transformInPlace"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CardinalityEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="one-to-one"/>
+      <xs:enumeration value="one-to-many"/>
+      <xs:enumeration value="many-to-one"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="JoinTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="inner"/>
+      <xs:enumeration value="left"/>
+      <xs:enumeration value="right"/>
+      <xs:enumeration value="full"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="KeyListType">
+    <xs:sequence>
+      <xs:element name="key" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="name" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ColumnListType">
+    <xs:sequence>
+      <xs:element name="column" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="name" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="MetricType">
+    <xs:attribute name="column" type="xs:string" use="required"/>
+    <!-- comma-separated list drawn from: sum, count, countDistinct, mean, median, ci95 -->
+    <xs:attribute name="aggregations" type="xs:string" use="required"/>
+    <xs:attribute name="ciDisplay" type="CiDisplayEnum" use="optional"/>
+  </xs:complexType>
+
+  <xs:simpleType name="CiDisplayEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="twoColumns"/>
+      <xs:enumeration value="oneFormatted"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="IntegrityType">
+    <!-- algorithm="none" + empty hash when crypto.subtle is unavailable (e.g. non-secure context) -->
+    <xs:attribute name="algorithm" type="xs:string" use="required"/>
+    <xs:attribute name="hash" type="xs:string" use="required"/>
+  </xs:complexType>
+
+</xs:schema>

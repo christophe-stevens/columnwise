@@ -1,0 +1,82 @@
+<div class="field-row">
+  <div class="field">
+    <label for="derive-mode">Mode</label>
+    <select id="derive-mode" [value]="draftMode()" (change)="draftMode.set($any($event.target).value)">
+      <option value="newColumn">Create a new column</option>
+      <option value="transformInPlace">Transform an existing column</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="derive-target">{{ draftMode() === 'newColumn' ? 'New column name' : 'Column to transform' }}</label>
+    @if (draftMode() === 'newColumn') {
+      <input
+        id="derive-target"
+        type="text"
+        [value]="draftTargetColumnName()"
+        (input)="draftTargetColumnName.set($any($event.target).value)"
+        placeholder="e.g. total"
+      />
+    } @else {
+      <select id="derive-target" [value]="draftTargetColumnName()" (change)="draftTargetColumnName.set($any($event.target).value)">
+        @for (col of availableColumns(); track col) {
+          <option [value]="col">{{ col }}</option>
+        }
+      </select>
+    }
+  </div>
+</div>
+
+<div class="field expression-field">
+  <label for="derive-expression">Expression</label>
+  <textarea
+    id="derive-expression"
+    rows="2"
+    [value]="draftExpression()"
+    (input)="onExpressionInput($event)"
+    placeholder="e.g. ROUND(price * qty, 2)"
+  ></textarea>
+  @if (suggestions().length) {
+    <ul class="suggestion-list">
+      @for (s of suggestions(); track s.label + s.kind) {
+        <li>
+          <button type="button" (click)="pickSuggestion(s)">
+            <span class="suggestion-kind">{{ s.kind }}</span> {{ s.label }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <p class="field-hint">
+    Columns: {{ availableColumns().join(', ') || '(none)' }}. Functions: CONCAT, SPLIT, LEFT, RIGHT, MID, UPPER, LOWER, TRIM, LEN, ROUND, ABS, IF.
+  </p>
+  @if (expressionError()) {
+    <p class="error">{{ expressionError() }}</p>
+  }
+</div>
+
+@if (draftMode() === 'newColumn' && availableColumns().length) {
+  <div class="field">
+    <label>Drop source column(s) after deriving</label>
+    <div class="checkbox-list">
+      @for (col of availableColumns(); track col) {
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="draftDropColumns().includes(col)" (change)="toggleDropColumn(col, $any($event.target).checked)" />
+          {{ col }}
+        </label>
+      }
+    </div>
+  </div>
+}
+
+<div class="field">
+  <label class="checkbox-label">
+    <input type="checkbox" [checked]="draftQuarantine()" (change)="draftQuarantine.set($any($event.target).checked)" />
+    Quarantine rows where the expression fails, instead of dropping them
+  </label>
+</div>
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

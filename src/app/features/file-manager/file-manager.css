@@ -1,0 +1,26 @@
+.types-cell {
+  max-width: 420px;
+  max-height: 2.4rem;
+  overflow: hidden;
+}
+
+.type-chip-more {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.sheet-picker {
+  background: #f5f6fb;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.sheet-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}

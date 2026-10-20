@@ -1,0 +1,54 @@
+<div class="field">
+  <label>Group by</label>
+  <div class="checkbox-list">
+    @for (col of availableColumns(); track col) {
+      <label class="checkbox-label">
+        <input type="checkbox" [checked]="draftGroupBy().includes(col)" (change)="toggleGroupBy(col, $any($event.target).checked)" />
+        {{ col }}
+      </label>
+    }
+  </div>
+</div>
+
+<div class="metrics">
+  <label>Metrics</label>
+  @for (metric of draftMetrics(); track $index; let metricIndex = $index) {
+    <div class="metric-row">
+      <select [value]="metric.column" (change)="setMetricColumn(metricIndex, $any($event.target).value)">
+        @for (col of availableColumns(); track col) {
+          <option [value]="col">{{ col }}</option>
+        }
+      </select>
+
+      <div class="checkbox-list">
+        @for (kind of aggKinds; track kind) {
+          <label class="checkbox-label">
+            <input
+              type="checkbox"
+              [checked]="metric.aggregations.includes(kind)"
+              (change)="toggleMetricAgg(metricIndex, kind, $any($event.target).checked)"
+            />
+            {{ aggKindLabels[kind] }}
+          </label>
+        }
+      </div>
+
+      @if (metric.aggregations.includes('ci95')) {
+        <select [value]="metric.ciDisplay ?? 'twoColumns'" (change)="setCiDisplay(metricIndex, $any($event.target).value)">
+          <option value="twoColumns">CI as lower/upper columns</option>
+          <option value="oneFormatted">CI as one formatted column</option>
+        </select>
+      }
+
+      <button type="button" class="btn-text" (click)="removeMetric(metricIndex)">Remove</button>
+    </div>
+  }
+
+  <button type="button" class="btn btn-outline" [disabled]="!availableColumns().length" (click)="addMetric()">+ Add metric</button>
+</div>
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

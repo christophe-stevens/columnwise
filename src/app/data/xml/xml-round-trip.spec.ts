@@ -1,0 +1,149 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { XmlSerializerService } from './xml-serializer.service';
+import { XmlParserService, XmlParseError } from './xml-parser.service';
+import { HashService } from './hash.service';
+import { Pipeline } from '../models/pipeline.model';
+import { DeriveStep, JoinStep, AggregateStep } from '../models/step.model';
+
+function buildSamplePipeline(): Pipeline {
+  const derive: DeriveStep = {
+    id: 's1',
+    type: 'derive',
+    input: { kind: 'source', sourceId: 'src1' },
+    mode: 'newColumn',
+    targetColumnName: 'total',
+    expression: 'ROUND(price * qty, 2)',
+    dropSourceColumns: [],
+    quarantineOnError: true
+  };
+
+  const join: JoinStep = {
+    id: 's2',
+    type: 'join',
+    left: { kind: 'step', stepId: 's1' },
+    right: { kind: 'source', sourceId: 'src2' },
+    leftKeys: ['custId'],
+    rightKeys: ['id'],
+    cardinality: 'many-to-one',
+    joinType: 'left',
+    confirmed: true
+  };
+
+  const aggregate: AggregateStep = {
+    id: 's3',
+    type: 'aggregate',
+    input: { kind: 'step', stepId: 's2' },
+    groupBy: ['region'],
+    metrics: [{ column: 'total', aggregations: ['sum', 'mean', 'ci95'], ciDisplay: 'twoColumns' }]
+  };
+
+  return {
+    id: 'pl-1',
+    version: '1.0',
+    meta: { name: 'Sales Rollup', createdAt: '2026-07-28T00:00:00.000Z', columnwiseVersion: '1.0.0' },
+    sources: [
+      {
+        id: 'src1',
+        name: 'orders.csv',
+        expectedRowCount: 4210,
+        expectedColumnCount: 4,
+        expectedColumns: [
+          { name: 'orderId', type: 'string' },
+          { name: 'custId', type: 'string' },
+          { name: 'price', type: 'numeric' },
+          { name: 'qty', type: 'numeric' }
+        ]
+      },
+      {
+        id: 'src2',
+        name: 'customers.csv',
+        expectedRowCount: 900,
+        expectedColumnCount: 2,
+        expectedColumns: [
+          { name: 'id', type: 'string' },
+          { name: 'region', type: 'string' }
+        ]
+      }
+    ],
+    steps: [derive, join, aggregate]
+  };
+}
+
+describe('XML round trip', () => {
+  const hashService = new HashService();
+  const serializer = new XmlSerializerService(hashService);
+  const parser = new XmlParserService(hashService);
+  let xml: string;
+
+  beforeEach(async () => {
+    xml = await serializer.serialize(buildSamplePipeline());
+  });
+
+  it('produces well-formed XML with the expected root and structure', () => {
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    expect(doc.querySelector('parsererror')).toBeNull();
+    expect(doc.documentElement.tagName).toBe('columnwisePipeline');
+    expect(doc.querySelectorAll('source').length).toBe(2);
+    expect(doc.querySelectorAll('step').length).toBe(3);
+    expect(doc.querySelector('integrity')).not.toBeNull();
+  });
+
+  it('round-trips to a deeply equal Pipeline object', () => {
+    const original = buildSamplePipeline();
+    const reparsed = parser.parse(xml);
+    expect(reparsed).toEqual(original);
+  });
+
+  it('preserves step order and per-step-type fields exactly', () => {
+    const reparsed = parser.parse(xml);
+    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate']);
+
+    const derive = reparsed.steps[0] as DeriveStep;
+    expect(derive.expression).toBe('ROUND(price * qty, 2)');
+    expect(derive.quarantineOnError).toBe(true);
+
+    const join = reparsed.steps[1] as JoinStep;
+    expect(join.leftKeys).toEqual(['custId']);
+    expect(join.cardinality).toBe('many-to-one');
+
+    const aggregate = reparsed.steps[2] as AggregateStep;
+    expect(aggregate.metrics[0].aggregations).toEqual(['sum', 'mean', 'ci95']);
+    expect(aggregate.metrics[0].ciDisplay).toBe('twoColumns');
+  });
+
+  it('rejects malformed XML', () => {
+    expect(() => parser.parse('<not-even-xml')).toThrow(XmlParseError);
+  });
+
+  it('rejects a step with a forward reference', () => {
+    // s2 (join) legitimately references left="step:s1"; rewriting it to reference the
+    // later step s3 (aggregate) makes it a forward reference, which must be rejected.
+    const badXml = xml.replace('left="step:s1"', 'left="step:s3"');
+    expect(badXml).not.toBe(xml);
+    expect(() => parser.parse(badXml)).toThrow(XmlParseError);
+  });
+
+  it('rejects an unknown step type', () => {
+    const badXml = xml.replace('type="derive"', 'type="transmogrify"');
+    expect(() => parser.parse(badXml)).toThrow(XmlParseError);
+  });
+
+  it('verifies integrity when a hash is present, or reports null when it is not checkable', async () => {
+    const hashService = new HashService();
+    const verdict = await parser.verifyIntegrity(xml);
+    if (hashService.isAvailable()) {
+      expect(verdict).toBe(true);
+    } else {
+      expect(verdict).toBeNull();
+    }
+  });
+
+  it('detects a tampered hash when integrity checking is available', async () => {
+    const hashService = new HashService();
+    if (!hashService.isAvailable()) return; // nothing to verify in this environment
+    const tampered = xml.replace('name="Sales Rollup"', 'name="Sales Rollup (tampered)"');
+    const verdict = await parser.verifyIntegrity(tampered);
+    expect(verdict).toBe(false);
+  });
+});

@@ -1,0 +1,11 @@
+id,salutation,task_count,task_countDistinct,duration_mean
+1,John Corry,1,1,1
+2,Paul Bult,3,2,15.67
+3,Marc Zulk,3,2,25.33
+4,Berenice Czawy,3,2,7.67
+5,Nicole Colinard,1,1,6
+6,Julie Colinard,1,1,2
+7,Thibault Etienne,1,1,13
+8,Zenji Stevens,2,2,11
+9,Kaisan Stevens,2,2,17.5
+10,Soraya Stevens,2,2,16.5

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>CSV Column Splitter â Split One Column Into Several, Free &amp; In-Browser | Columnwise</title>
+<meta name="description" content="Split a CSV column into parts (e.g. a full name into first/last, or a date into year/month/day) using SPLIT, LEFT, RIGHT and MID â entirely in your browser, no upload.">
+<link rel="canonical" href="https://columnwise.app/tools/csv-column-splitter/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Columnwise">
+<meta property="og:title" content="CSV Column Splitter â Split One Column Into Several">
+<meta property="og:description" content="Split a CSV column into parts using SPLIT, LEFT, RIGHT and MID â entirely in your browser, no upload.">
+<meta property="og:url" content="https://columnwise.app/tools/csv-column-splitter/">
+<meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV Column Splitter â Split One Column Into Several">
+<meta name="twitter:description" content="Split a CSV column into parts entirely in your browser, no upload.">
+<meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
+
+<link rel="icon" type="image/x-icon" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1a2b5c">
+
+<link rel="stylesheet" href="../../styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Columnwise â CSV column splitter",
+  "url": "https://columnwise.app/tools/csv-column-splitter/",
+  "description": "Split a CSV column into parts using a whitelisted expression builder (SPLIT, LEFT, RIGHT, MID, CONCAT) â entirely client-side, no arbitrary code execution.",
+  "applicationCategory": ["BusinessApplication", "DeveloperApplication"],
+  "operatingSystem": "Web",
+  "image": "https://columnwise.app/android-chrome-512x512.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Columnwise", "item": "https://columnwise.app/" },
+    { "@type": "ListItem", "position": 2, "name": "CSV column splitter", "item": "https://columnwise.app/tools/csv-column-splitter/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to split a CSV column into several columns",
+  "step": [
+    { "@type": "HowToStep", "name": "Load your file", "text": "One CSV/TSV/XLSX is enough â splitting a column doesn't need a second file." },
+    { "@type": "HowToStep", "name": "Add a derive step", "text": "Already set up if you arrived here from this page â choose \"create a new column.\"" },
+    { "@type": "HowToStep", "name": "Write an expression", "text": "Using SPLIT, LEFT, RIGHT or MID â autocomplete suggests column names and functions as you type." },
+    { "@type": "HowToStep", "name": "Repeat for each part", "text": "E.g. one derive step for first name, another for last name." },
+    { "@type": "HowToStep", "name": "Optionally drop the original column", "text": "Once you've derived what you need from it, right from the same step." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Columnwise home">
+      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="130" y="90" width="340" height="24" rx="4"/>
+          <rect x="180" y="114" width="40" height="140"/>
+          <rect x="280" y="114" width="40" height="140"/>
+          <rect x="380" y="114" width="40" height="140"/>
+          <rect x="130" y="254" width="340" height="24" rx="4"/>
+        </g>
+      </svg>
+      <span class="brand-name">Columnwise</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="/app/?template=split">Open the workspace</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free CSV tool</p>
+      <h1>How to split a CSV column into several columns</h1>
+      <p class="hero-sub">A full name that should be two columns. A date packed into one field. An ID with a prefix you don't need. Columnwise's expression builder splits a column using a small whitelisted function set â no macros, no arbitrary code, nothing that can reach outside the row it's evaluating.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/app/?template=split">Open the workspace â free, no signup</a>
+      </div>
+      <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> â your file stays on your machine.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <!-- PLACEHOLDER: swap for a real embed once a demo video exists, e.g.
+           <iframe class="video-embed" src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+             title="Splitting a CSV column in Columnwise" loading="lazy" allowfullscreen></iframe> -->
+      <div class="video-embed video-embed-placeholder" role="img" aria-label="Demo video placeholder">
+        <p>60-second demo video â coming soon</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>How it works</h2>
+      <ol class="how-to-list">
+        <li><strong>Load your file.</strong> One CSV/TSV/XLSX is enough â splitting a column doesn't need a second file.</li>
+        <li><strong>Add a derive step</strong> (already set up if you arrived here from this page) and choose "create a new column."</li>
+        <li><strong>Write an expression</strong> using <code>SPLIT</code>, <code>LEFT</code>, <code>RIGHT</code> or <code>MID</code> â autocomplete suggests column names and functions as you type.</li>
+        <li><strong>Repeat</strong> for each part you want to extract (e.g. one derive step for first name, another for last name).</li>
+        <li><strong>Optionally drop the original column</strong> once you've derived what you need from it, right from the same step.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Worked example</h2>
+      <div class="worked-example">
+        <h3>Splitting "full_name" into first and last name</h3>
+        <p>Given a <code>full_name</code> column like <code>"Ada Lovelace"</code>:</p>
+        <pre>SPLIT(full_name, " ", 1)   â "Ada"
+SPLIT(full_name, " ", 2)   â "Lovelace"</pre>
+        <p><code>SPLIT(text, delimiter, part)</code> splits on a literal delimiter (not a regex, on purpose â predictable and safe) and returns the 1-indexed part you ask for. A part number past the end returns nothing rather than an error, so one oddly-formatted row won't block the whole column.</p>
+        <p>Fixed-width extraction works the same way â pulling a product code's first 3 characters:</p>
+        <pre>LEFT(sku, 3)               â first 3 characters
+RIGHT(sku, 4)              â last 4 characters
+MID(sku, 5, 2)             â 2 characters starting at position 5</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Your file never leaves your computer</h2>
+      <p>The split runs entirely in your browser tab, read via the File API and transformed in memory. There's no macro or scripting language here that could reach outside the row it's evaluating, and no upload step â open your browser's Network tab while you use it and you won't see a single request carrying your file's contents (the only network activity you might see at all is a Google Analytics page-view ping, if you've accepted analytics â never your data). Same guarantee as every other free tool here.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Related tools</h2>
+      <nav class="related-tools" aria-label="Related tools">
+        <a href="/tools/merge-two-csv-files/">Merge two CSV files</a>
+        <a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate a CSV</a>
+        <a href="/tools/xlsx-to-csv/">Convert XLSX to CSV</a>
+        <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows in a CSV</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Split your column now</h2>
+      <p>No signup, no upload â the workspace opens with a derive step ready.</p>
+      <a class="btn btn-gold" href="/app/?template=split">Open the workspace</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Columnwise. The free tools run entirely in your browser.</p>
+    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent — <a href="#" onclick="columnwiseOpenCookieSettings(event)">cookie settings</a>.</p>
+    <nav aria-label="Footer">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../dev-link-fix.js" defer></script>
+<script src="../../consent.js" defer></script>
+</body>
+</html>

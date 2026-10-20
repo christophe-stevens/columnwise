@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Function sections live as anchors on the hub page (e.g. /#type-inference) until each one
+  graduates to its own /tools/<slug>/ page — add a <url> entry here when that happens, and
+  drop the corresponding anchor reliance from the hub's copy.
+
+  transpose-csv is deliberately not listed yet: no Transpose step exists in the workspace,
+  and shipping the page before the feature would be exactly the thin/bait-and-switch content
+  this sitemap is meant to avoid. Add it once the feature ships.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://columnwise.app/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/merge-two-csv-files/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/csv-column-splitter/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/group-by-aggregate-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/xlsx-to-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/find-duplicate-rows-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

@@ -1,0 +1,27 @@
+<section class="panel" aria-labelledby="pipeline-heading">
+  <div class="panel-header-row">
+    <h2 id="pipeline-heading">Pipeline</h2>
+    <div class="add-step-menu">
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addDeriveStep()">+ Derive</button>
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addJoinStep()">+ Join</button>
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addAggregateStep()">+ Aggregate</button>
+    </div>
+  </div>
+  <p class="hint">Steps run in order, top to bottom. Each consumes the output of an earlier step or a loaded source. Editing a step re-runs everything after it automatically.</p>
+
+  @if (!store.sources().length) {
+    <p class="empty-state">Add a file above before building a pipeline.</p>
+  } @else if (!store.steps().length) {
+    <p class="empty-state">No steps yet — add one above.</p>
+  }
+
+  @if (atFreeStepLimit()) {
+    <p class="field-hint">Free version is limited to {{ stepLimit }} pipeline steps — enter a license key in the header to add more.</p>
+  }
+
+  <div class="step-list">
+    @for (step of store.steps(); track step.id; let i = $index) {
+      <app-step-list-item [step]="step" [index]="i" [total]="store.steps().length" />
+    }
+  </div>
+</section>

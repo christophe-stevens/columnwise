@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Convert XLSX to CSV â Free, In-Browser, Multi-Sheet Support | Columnwise</title>
+<meta name="description" content="Open an Excel .xlsx file, pick a sheet, and export it as CSV â entirely in your browser, no upload. Handles multiple sheets and blank header rows.">
+<link rel="canonical" href="https://columnwise.app/tools/xlsx-to-csv/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Columnwise">
+<meta property="og:title" content="Convert XLSX to CSV â Free, In-Browser">
+<meta property="og:description" content="Open an Excel file, pick a sheet, and export it as CSV â entirely in your browser, no upload.">
+<meta property="og:url" content="https://columnwise.app/tools/xlsx-to-csv/">
+<meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert XLSX to CSV â Free, In-Browser">
+<meta name="twitter:description" content="Open an Excel file and export it as CSV entirely in your browser, no upload.">
+<meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
+
+<link rel="icon" type="image/x-icon" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1a2b5c">
+
+<link rel="stylesheet" href="../../styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Columnwise â XLSX to CSV",
+  "url": "https://columnwise.app/tools/xlsx-to-csv/",
+  "description": "Reads Excel .xlsx/.xls workbooks client-side (via SheetJS), lets you pick a sheet, and exports the result as CSV â no upload, works with multi-sheet workbooks.",
+  "applicationCategory": ["BusinessApplication", "DeveloperApplication"],
+  "operatingSystem": "Web",
+  "image": "https://columnwise.app/android-chrome-512x512.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Columnwise", "item": "https://columnwise.app/" },
+    { "@type": "ListItem", "position": 2, "name": "XLSX to CSV", "item": "https://columnwise.app/tools/xlsx-to-csv/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to convert an XLSX file to CSV",
+  "step": [
+    { "@type": "HowToStep", "name": "Drop in your .xlsx or .xls file", "text": "The same way you'd add a CSV â same file picker, same drag-and-drop zone." },
+    { "@type": "HowToStep", "name": "Pick a sheet", "text": "If the workbook has more than one â each sheet you select becomes its own source, named \"workbook.xlsx â SheetName.\"" },
+    { "@type": "HowToStep", "name": "Check the detected columns and types", "text": "Columnwise skips leading blank rows automatically before treating a row as the header." },
+    { "@type": "HowToStep", "name": "Build whatever pipeline you need", "text": "Derive, join, aggregate â all optional." },
+    { "@type": "HowToStep", "name": "Export as CSV", "text": "From the export panel once you're happy with the result." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Columnwise home">
+      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="130" y="90" width="340" height="24" rx="4"/>
+          <rect x="180" y="114" width="40" height="140"/>
+          <rect x="280" y="114" width="40" height="140"/>
+          <rect x="380" y="114" width="40" height="140"/>
+          <rect x="130" y="254" width="340" height="24" rx="4"/>
+        </g>
+      </svg>
+      <span class="brand-name">Columnwise</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="/app/">Open the workspace</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free CSV tool</p>
+      <h1>How to convert an XLSX file to CSV</h1>
+      <p class="hero-sub">Most messy data actually arrives as Excel, not CSV. Columnwise reads .xlsx/.xls workbooks directly in your browser (via SheetJS), lets you pick which sheet if there's more than one, and exports whatever you build as clean CSV â no Excel install, no upload.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/app/">Open the workspace â free, no signup</a>
+      </div>
+      <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> â your workbook stays on your machine.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>How it works</h2>
+      <ol class="how-to-list">
+        <li><strong>Drop in your .xlsx or .xls file</strong> the same way you'd add a CSV â same file picker, same drag-and-drop zone.</li>
+        <li><strong>Pick a sheet</strong> if the workbook has more than one â each sheet you select becomes its own source, named "workbook.xlsx â SheetName."</li>
+        <li><strong>Check the detected columns and types</strong> â Columnwise skips leading blank rows automatically before treating a row as the header, a common pattern in real spreadsheets.</li>
+        <li><strong>Build whatever pipeline you need</strong> (or none at all) â derive, join, aggregate â all optional.</li>
+        <li><strong>Export as CSV</strong> from the export panel once you're happy with the result.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Worked example</h2>
+      <div class="worked-example">
+        <h3>A workbook with a title row above the real header</h3>
+        <p>A common Excel export pattern: row 1 is a report title or blank, row 2 is blank, and the real header starts at row 3. Columnwise detects this â it scans for the first row that has <em>any</em> non-empty cell and treats that as the header, rather than blindly assuming row 1 is always it. Merged cells and cells left blank by a merge come through as empty values, handled the same way a blank CSV cell would be.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Your workbook never leaves your computer</h2>
+      <p>SheetJS parses the file entirely client-side â it's loaded on demand (only when you actually open an .xlsx file, so it doesn't slow down anyone using CSV) but never sends the file anywhere. Same guarantee as every other free tool here: open DevTools' Network tab and verify it yourself â the only request you might see at all is a Google Analytics page-view ping, if you've accepted analytics, and that never carries your file either.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Related tools</h2>
+      <nav class="related-tools" aria-label="Related tools">
+        <a href="/tools/merge-two-csv-files/">Merge two CSV files</a>
+        <a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate a CSV</a>
+        <a href="/tools/csv-column-splitter/">Split a CSV column into parts</a>
+        <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows in a CSV</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Convert your file now</h2>
+      <p>No signup, no upload, no Excel required.</p>
+      <a class="btn btn-gold" href="/app/">Open the workspace</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Columnwise. The free tools run entirely in your browser.</p>
+    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent — <a href="#" onclick="columnwiseOpenCookieSettings(event)">cookie settings</a>.</p>
+    <nav aria-label="Footer">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../dev-link-fix.js" defer></script>
+<script src="../../consent.js" defer></script>
+</body>
+</html>

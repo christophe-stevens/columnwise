@@ -1,0 +1,40 @@
+<article class="step-card" [class.blocked]="status().cls === 'blocked'">
+  <header class="step-card-header" (click)="toggle()">
+    <div class="step-title">
+      <span class="step-index">{{ index() + 1 }}</span>
+      <span class="step-type-label">{{ step().type }}</span>
+      <span class="step-summary">{{ summary() }}</span>
+    </div>
+    <div class="step-actions">
+      <span class="status-badge" [class]="status().cls">{{ status().text }}</span>
+      <button type="button" class="icon-btn" [disabled]="index() === 0" (click)="moveUp($event)" aria-label="Move step up">
+        <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="icon-btn" [disabled]="index() === total() - 1" (click)="moveDown($event)" aria-label="Move step down">
+        <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="icon-btn" (click)="remove($event)" aria-label="Delete step">
+        <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  @if (expanded()) {
+    <div class="step-body" (click)="$event.stopPropagation()">
+      @if (executedStep()?.error) {
+        <p class="error">{{ executedStep()!.error }}</p>
+      }
+      @switch (step().type) {
+        @case ('derive') {
+          <app-derive-step-editor [step]="asDerive()" />
+        }
+        @case ('join') {
+          <app-join-step-editor [step]="asJoin()" />
+        }
+        @case ('aggregate') {
+          <app-aggregate-step-editor [step]="asAggregate()" />
+        }
+      }
+    </div>
+  }
+</article>

@@ -45,11 +45,15 @@ jobs:
             landing/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_WEB_ROOT }}/"
 
       - name: Deploy the workspace app
-        # --delete here is deliberate and safe: DEPLOY_APP_PATH holds nothing but this
-        # build's own output, so old hashed chunk files from a previous build (which would
-        # otherwise never get cleaned up, since every build hashes filenames differently)
-        # are removed on every deploy.
+        # --delete-after (not the default --delete-during) is deliberate: DEPLOY_APP_PATH
+        # holds nothing but this build's own output, so old hashed chunk files from a
+        # previous build (which would otherwise never get cleaned up, since every build
+        # hashes filenames differently) are removed on every deploy. --delete-during can
+        # race its own deletion sweep against the temp file it's about to rename into place
+        # for the *next* file in the same run, deleting it out from under itself — exactly
+        # the "stat ... failed: No such file or directory" / exit code 23 this replaces.
+        # Deferring every deletion until after all files have landed removes that race.
         run: |
-          rsync -avz --delete \
+          rsync -avz --delete-after \
             -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
             dist/ColumnWise/browser/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_APP_PATH }}/"

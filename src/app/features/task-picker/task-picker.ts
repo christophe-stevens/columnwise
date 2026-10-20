@@ -11,11 +11,11 @@ interface Task {
 
 /** null kind = no pipeline step to pre-configure (e.g. a plain format conversion). */
 const TASKS: readonly Task[] = [
-  { kind: 'merge', title: 'Combine two files', description: 'Match rows across two files — like adding visit dates to a patient list.' },
+  { kind: 'merge', title: 'Combine two files', description: 'Match rows across two files, like adding visit dates to a patient list.' },
   { kind: 'split', title: 'Tidy a messy export', description: 'Clean up a column, or split one column into several.' },
   { kind: 'aggregate', title: 'Summarise by group', description: 'Totals, counts or averages grouped by a column.' },
   { kind: 'key-check', title: 'Check for duplicates', description: 'Find rows that share the same ID when they shouldn’t.' },
-  { kind: null, title: 'Convert a file', description: 'Turn a CSV into Excel, or the other way round — no setup needed.' }
+  { kind: null, title: 'Convert a file', description: 'Turn a CSV into Excel, or the other way round. No setup needed.' }
 ];
 
 @Component({

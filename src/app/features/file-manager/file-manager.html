@@ -9,7 +9,7 @@
         {{ ' ' }}and{{ ' ' }}
       }
     }
-    — two small sample files to merge, derive a BMI column on, and aggregate by gender.
+    : two small sample files to merge, derive a BMI column on, and aggregate by gender.
   </p>
 
   @if (pendingTemplate.pending(); as kind) {
@@ -47,7 +47,7 @@
 
   @if (pendingWorkbook(); as pw) {
     <div class="sheet-picker">
-      <p class="field-hint">"{{ pw.fileName }}" has {{ pw.sheets.length }} sheets — pick which to add (each becomes its own source):</p>
+      <p class="field-hint">"{{ pw.fileName }}" has {{ pw.sheets.length }} sheets. Pick which to add (each becomes its own source):</p>
       <div class="checkbox-list">
         @for (sheet of pw.sheets; track sheet.name) {
           <label class="checkbox-label">

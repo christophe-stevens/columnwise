@@ -12,11 +12,11 @@
   @if (!store.sources().length) {
     <p class="empty-state">Add a file above before building a pipeline.</p>
   } @else if (!store.steps().length) {
-    <p class="empty-state">No steps yet — add one above.</p>
+    <p class="empty-state">No steps yet. Add one above.</p>
   }
 
   @if (atFreeStepLimit()) {
-    <p class="field-hint">Free version is limited to {{ stepLimit }} pipeline steps — enter a license key in the header to add more.</p>
+    <p class="field-hint">Free version is limited to {{ stepLimit }} pipeline steps. Enter a license key in the header to add more.</p>
   }
 
   <div class="step-list">

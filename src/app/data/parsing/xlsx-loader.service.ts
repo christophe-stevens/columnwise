@@ -74,7 +74,7 @@ export class XlsxLoaderService {
 
         return {
           id: generateId(),
-          name: multiSheet ? `${name} — ${sheetName}` : name,
+          name: multiSheet ? `${name}: ${sheetName}` : name,
           addedAt: new Date().toISOString(),
           delimiter: ',',
           table: buildSourceTable(header, dataRows, typeInference),

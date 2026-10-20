@@ -12,7 +12,7 @@
       <input type="file" accept=".xml" class="visually-hidden" (change)="onSpecSelected($event)" />
     </label>
   } @else {
-    <p class="field-hint">"{{ pendingPipeline()!.meta.name }}" — reattach each source file below.</p>
+    <p class="field-hint">"{{ pendingPipeline()!.meta.name }}": reattach each source file below.</p>
 
     <ul class="reattach-list">
       @for (ref of pendingPipeline()!.sources; track ref.id) {
@@ -34,7 +34,7 @@
       }
     </ul>
 
-    <p class="field-hint">Reproducing the result needs a license (loading files and building your own pipeline up to the free step limit is always free) — see the license panel in the header.</p>
+    <p class="field-hint">Reproducing the result needs a license (loading files and building your own pipeline up to the free step limit is always free). See the license panel in the header.</p>
 
     <div class="import-actions">
       <button type="button" class="btn btn-outline" (click)="cancel()">Cancel</button>

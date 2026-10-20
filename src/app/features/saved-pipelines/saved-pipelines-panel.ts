@@ -79,7 +79,7 @@ export class SavedPipelinesPanel {
   protected load(id: string): void {
     const pipeline = this.saved.load(id);
     if (!pipeline) {
-      this.error.set('Could not load that recipe — it may be corrupted.');
+      this.error.set('Could not load that recipe. It may be corrupted.');
       return;
     }
     this.handoff.send(pipeline);

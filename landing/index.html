@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Columnwise — Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required</title>
-<meta name="description" content="Columnwise cleans, profiles and harmonises CSV/TSV data entirely in your browser. Delimiter detection, type inference, statistical profiling, key-aware joins and a reproducible transformation spec — your files are never uploaded.">
+<title>Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required</title>
+<meta name="description" content="Columnwise cleans, profiles and harmonises CSV/TSV data entirely in your browser. Delimiter detection, type inference, statistical profiling, key-aware joins and a reproducible transformation spec. Your files are never uploaded.">
 <link rel="canonical" href="https://columnwise.app/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Columnwise">
-<meta property="og:title" content="Columnwise — Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
+<meta property="og:title" content="Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
 <meta property="og:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Delimiter detection, type inference, statistical profiling, cardinality-aware joins and a reproducible transformation spec.">
 <meta property="og:url" content="https://columnwise.app/">
 <meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
@@ -19,8 +19,8 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Columnwise — Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
-<meta name="twitter:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Runs entirely in your browser — nothing is uploaded.">
+<meta name="twitter:title" content="Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
+<meta name="twitter:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Runs entirely in your browser. Nothing is uploaded.">
 <meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
 
 <!-- Favicons -->
@@ -55,7 +55,7 @@
   "@type": "SoftwareApplication",
   "name": "Columnwise",
   "url": "https://columnwise.app/",
-  "description": "Columnwise is a browser-based data profiling and harmonisation tool. Delimiter detection, column type inference, statistical profiling, cardinality-aware joins, an expression builder and a downloadable, re-runnable transformation spec — all processed client-side, with files never uploaded to a server.",
+  "description": "Columnwise is a browser-based data profiling and harmonisation tool. Delimiter detection, column type inference, statistical profiling, cardinality-aware joins, an expression builder and a downloadable, re-runnable transformation spec. All processed client-side, with files never uploaded to a server.",
   "applicationCategory": ["BusinessApplication", "DeveloperApplication"],
   "operatingSystem": "Web",
   "image": "https://columnwise.app/android-chrome-512x512.png",
@@ -81,7 +81,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="#top" aria-label="Columnwise home">
-      <!-- Inlined (not <img>) so currentColor can pick up the header's white text color —
+      <!-- Inlined (not <img>) so currentColor can pick up the header's white text color.
            SVG source of truth is /columnwise.svg. -->
       <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
         <g fill="currentColor">
@@ -110,10 +110,10 @@
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Client-side data profiling &amp; harmonisation</p>
-        <h1>Clean, profile and harmonise your data — without it ever leaving your computer.</h1>
-        <p class="hero-sub">Columnwise runs entirely in your browser for its free tools. Drop in a CSV or TSV, get instant delimiter detection, type inference and statistical profiling — no upload, no account, no waiting on a server.</p>
+        <h1>Clean, profile and harmonise your data without it ever leaving your computer.</h1>
+        <p class="hero-sub">Columnwise runs entirely in your browser: drop in a CSV or TSV and get instant delimiter detection, type inference and statistical profiling. No upload, no account, no server wait.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="/app/">Open the workspace — free, no signup</a>
+          <a class="btn btn-gold" href="/app/">Open the workspace (free, no signup)</a>
           <a class="btn btn-ghost" href="#demo">Try the file reader first</a>
         </div>
         <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> for every free tool on this page, including the full pipeline workspace.</p>
@@ -127,7 +127,7 @@
           <span class="video-play-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
           </span>
-          <span class="video-caption">▶ Still works offline — 0:35</span>
+          <span class="video-caption">▶ Still works offline (0:35)</span>
         </button>
       </div>
     </div>
@@ -136,7 +136,7 @@
   <section id="demo" class="demo" aria-labelledby="demo-heading">
     <div class="wrap">
       <h2 id="demo-heading">A quick taste, right on this page: no signup, no install</h2>
-      <p class="section-lede">This small reader is a preview of the client-side approach — the full pipeline workspace (joins, aggregations, an expression builder, a re-runnable spec) is the actual product, one click away. Everything below happens on your device using the browser's File API. Nothing is sent anywhere — <a href="#network-tab-note">here's how to verify that yourself</a>.</p>
+      <p class="section-lede">This reader previews the client-side approach. The full pipeline workspace (joins, aggregations, an expression builder, a re-runnable spec) is the actual product, one click away. Everything below runs on your device via the browser's File API; nothing is sent anywhere. <a href="#network-tab-note">Here's how to verify that yourself</a>.</p>
 
       <div class="demo-panel">
         <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dropzone-hint">
@@ -149,22 +149,22 @@
           <input type="file" id="fileInput" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" class="visually-hidden">
         </div>
 
-        <p class="badge badge-gold" id="processedBadge" hidden>✓ Processed in your browser — nothing was uploaded</p>
+        <p class="badge badge-gold" id="processedBadge" hidden>✓ Processed in your browser, nothing uploaded</p>
 
-        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. If you've accepted analytics below, you'll see one small Google Analytics ping for this page view — and nothing else. Choose a file, and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab.</p>
+        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. If you've accepted analytics below, you'll see one small Google Analytics ping for this page view, and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab.</p>
 
         <div id="demoError" class="demo-error" role="alert" hidden></div>
 
         <div id="demoResults" class="demo-results" hidden>
           <dl class="stat-grid">
-            <div><dt>Detected delimiter</dt><dd id="statDelimiter">—</dd></div>
-            <div><dt>Rows</dt><dd id="statRows">—</dd></div>
-            <div><dt>Columns</dt><dd id="statCols">—</dd></div>
-            <div><dt>File size</dt><dd id="statSize">—</dd></div>
+            <div><dt>Detected delimiter</dt><dd id="statDelimiter">–</dd></div>
+            <div><dt>Rows</dt><dd id="statRows">–</dd></div>
+            <div><dt>Columns</dt><dd id="statCols">–</dd></div>
+            <div><dt>File size</dt><dd id="statSize">–</dd></div>
           </dl>
 
-          <h3>Detected columns — confirm or correct the type</h3>
-          <p class="section-note">Columnwise guesses a type per column. If it guessed wrong, pick the right one — the quarantine count below updates immediately, using the same logic that will drive the downloadable rejects file and transformation spec.</p>
+          <h3>Detected columns: confirm or correct the type</h3>
+          <p class="section-note">Columnwise guesses a type per column. Pick the right one if it guessed wrong; the quarantine count below updates immediately, using the same logic that drives the downloadable rejects file and transformation spec.</p>
           <div class="table-scroll">
             <table id="typesTable" class="data-table">
               <thead><tr><th scope="col">Column</th><th scope="col">Type</th></tr></thead>
@@ -173,11 +173,11 @@
           </div>
 
           <h3>Transform summary</h3>
-          <p class="section-note">A preview of what a downloadable, re-runnable transformation spec will record: the delimiter used, the type applied per column, and every row that doesn't conform — quarantined, not silently dropped.</p>
+          <p class="section-note">A preview of what a downloadable, re-runnable transformation spec records: the delimiter used, the type applied per column, and every row that doesn't conform, quarantined rather than silently dropped.</p>
           <dl class="stat-grid">
-            <div><dt>Delimiter used</dt><dd id="tfDelimiter">—</dd></div>
-            <div><dt>Rows kept</dt><dd id="tfKept">—</dd></div>
-            <div><dt>Rows quarantined</dt><dd id="tfQuarantined">—</dd></div>
+            <div><dt>Delimiter used</dt><dd id="tfDelimiter">–</dd></div>
+            <div><dt>Rows kept</dt><dd id="tfKept">–</dd></div>
+            <div><dt>Rows quarantined</dt><dd id="tfQuarantined">–</dd></div>
           </dl>
           <div id="quarantineSection" hidden>
             <h4>Why rows were quarantined <span id="quarantineShownNote"></span></h4>
@@ -196,7 +196,7 @@
           </div>
 
           <div class="demo-to-tool-cta">
-            <p>This reader is a taster. The full pipeline workspace adds joins, aggregations, an expression builder and a downloadable, re-runnable transformation spec — still entirely in your browser.</p>
+            <p>This reader is a taster. The full pipeline workspace adds joins, aggregations, an expression builder and a downloadable, re-runnable transformation spec, still entirely in your browser.</p>
             <a class="btn btn-gold" href="/app/">Open the workspace</a>
           </div>
         </div>
@@ -210,11 +210,11 @@
       <div class="pillar-grid">
         <article class="pillar">
           <h3>Private by architecture, not by policy</h3>
-          <p>The free tools don't route your data through a server to begin with — there's no upload step to trust, and no privacy policy to take on faith. Parsing, profiling and transforming all run in your browser's own memory.</p>
+          <p>The free tools never route your data through a server: there's no upload step to trust, and no privacy policy to take on faith. Parsing, profiling and transforming all run in your browser's own memory.</p>
         </article>
         <article class="pillar">
           <h3>Reproducible</h3>
-          <p>Every cleaning and transformation step is captured as a downloadable, re-runnable spec — not a one-off manual edit you can't retrace. Hand it to a colleague, re-run it on next month's export, or audit exactly what changed.</p>
+          <p>Every cleaning and transformation step is captured as a downloadable, re-runnable spec, not a one-off manual edit you can't retrace. Hand it to a colleague, re-run it next month, or audit exactly what changed.</p>
         </article>
         <article class="pillar">
           <h3>Researcher-grade</h3>
@@ -227,20 +227,20 @@
   <section id="functions" class="functions" aria-labelledby="functions-heading">
     <div class="wrap">
       <h2 id="functions-heading">Everything Columnwise does with your data</h2>
-      <p class="section-lede">Most of this is live today in the <a href="/app/">pipeline workspace</a> — the quick reader demo above only shows the first two.</p>
+      <p class="section-lede">Most of this is live today in the <a href="/app/">pipeline workspace</a>; the quick reader demo above only shows the first two.</p>
 
       <div class="function-list">
 
         <article id="delimiter-detector" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>Delimiter, encoding and header auto-detection</h3>
-          <p>Columnwise inspects a sample of the file to detect the delimiter (comma, tab, semicolon, pipe), text encoding and whether the first row is a header — the same logic powering the demo above.</p>
+          <p>Columnwise inspects a sample of the file to detect the delimiter (comma, tab, semicolon, pipe), text encoding and whether the first row is a header: the same logic powering the demo above.</p>
         </article>
 
         <article id="xlsx-support" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>XLSX/XLS reading, with a sheet picker</h3>
-          <p>Open Excel workbooks directly — pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Feeds the exact same pipeline as CSV.</p>
+          <p>Open Excel workbooks directly: pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Feeds the exact same pipeline as CSV.</p>
           <p class="function-card-links"><a href="/tools/xlsx-to-csv/">Convert XLSX to CSV →</a></p>
         </article>
 
@@ -253,14 +253,14 @@
         <article id="key-detection-joins" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>Cardinality-aware joins with pre-merge duplication warnings</h3>
-          <p>Assert one-to-one, one-to-many or many-to-one before you merge two files — Columnwise checks real key uniqueness against that assertion and warns you, with the exact extra-row count, before a mismatched cardinality quietly inflates your data.</p>
+          <p>Assert one-to-one, one-to-many or many-to-one before merging two files. Columnwise checks real key uniqueness against that assertion and warns you, with the exact extra-row count, before a mismatched cardinality quietly inflates your data.</p>
           <p class="function-card-links"><a href="/tools/merge-two-csv-files/">Merge two CSV files →</a> <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows →</a></p>
         </article>
 
         <article id="expression-builder" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>Derived fields and expression builder</h3>
-          <p>Build derived columns with a safe, whitelisted expression syntax — no arbitrary code execution (no <code>eval</code>, ever), so formulas stay auditable and sandboxed.</p>
+          <p>Build derived columns with a safe, whitelisted expression syntax: no arbitrary code execution (no <code>eval</code>, ever), so formulas stay auditable and sandboxed.</p>
           <p class="function-card-links"><a href="/tools/csv-column-splitter/">Split &amp; combine columns →</a></p>
         </article>
 
@@ -274,7 +274,7 @@
         <article id="transformation-spec" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>Downloadable, re-runnable transformation spec</h3>
-          <p>Every cleaning step is recorded as a portable XML spec you can download, version, share and re-run — so your pipeline is reproducible and auditable, not a memory of what you clicked.</p>
+          <p>Every cleaning step is recorded as a portable XML spec you can download, version, share and re-run, so your pipeline stays reproducible and auditable, not a memory of what you clicked.</p>
         </article>
 
       </div>
@@ -299,7 +299,7 @@
               <th scope="row">Excel / spreadsheets</th>
               <td>Stays local</td>
               <td>Manual, error-prone at scale</td>
-              <td>Rarely — edits aren't tracked</td>
+              <td>Rarely (edits aren't tracked)</td>
             </tr>
             <tr>
               <th scope="row">Heavyweight ETL platforms</th>
@@ -317,7 +317,7 @@
               <th scope="row">Columnwise</th>
               <td>Runs entirely in your browser (free tools)</td>
               <td>Low effort, intelligent defaults</td>
-              <td>Yes — downloadable, re-runnable spec</td>
+              <td>Yes (downloadable, re-runnable spec)</td>
             </tr>
           </tbody>
         </table>
@@ -327,7 +327,7 @@
 
   <section id="final-cta" class="cta-final">
     <div class="wrap">
-      <h2>Try it on your own file — right now</h2>
+      <h2>Try it on your own file, right now</h2>
       <p>No signup, no upload. Open the full workspace, or try the in-page reader first.</p>
       <div class="cta-final-actions">
         <a class="btn btn-gold" href="/app/">Open the workspace</a>
@@ -340,9 +340,9 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>&copy; 2026 Columnwise. The free tools on this page — and the full workspace — run entirely in your browser, with no file-size limit. A license is only required to reproduce results from an imported pipeline spec.</p>
-    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent —
-      <a href="#" onclick="columnwiseOpenCookieSettings(event)">cookie settings</a>.</p>
+    <p>&copy; 2026 Columnwise. The free tools on this page, and the full workspace, run entirely in your browser with no file-size limit. A license is only required to reproduce results from an imported pipeline spec.</p>
+    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent.
+      <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a>.</p>
     <nav aria-label="Footer">
       <a href="#demo">File reader</a>
       <a href="#functions">Functions</a>

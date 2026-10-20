@@ -171,7 +171,7 @@ function checkCardinality(
   const dupCount = violation.dupKeys.length;
   const warning =
     `You asserted ${cardinality} but the ${violation.side} key has ${dupCount} duplicate value${dupCount === 1 ? '' : 's'} ` +
-    `(e.g. "${exampleKey}") — this join will produce ${extraRows} extra row${extraRows === 1 ? '' : 's'}.`;
+    `(e.g. "${exampleKey}"). This join will produce ${extraRows} extra row${extraRows === 1 ? '' : 's'}.`;
 
   return { holds: false, warning };
 }

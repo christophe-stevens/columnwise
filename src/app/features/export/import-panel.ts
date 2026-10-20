@@ -153,7 +153,7 @@ export class ImportPanel {
     const verdict = await this.license.checkNow();
     this.checkingLicense.set(false);
     if (!isLicenseUsable(verdict)) {
-      this.error.set('A valid license is required to reproduce an imported pipeline — see the license panel below to enter one.');
+      this.error.set('A valid license is required to reproduce an imported pipeline. See the license panel below to enter one.');
       return;
     }
 

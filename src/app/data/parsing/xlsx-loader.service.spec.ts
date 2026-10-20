@@ -68,11 +68,11 @@ describe('XlsxLoaderService', () => {
     expect(result.sheets.map((s) => s.name)).toEqual(['Orders', 'Customers']);
 
     const ordersSource = result.sheets[0].buildSource();
-    expect(ordersSource.name).toBe('test.xlsx — Orders');
+    expect(ordersSource.name).toBe('test.xlsx: Orders');
     expect(ordersSource.table.columns.map((c) => c.name)).toEqual(['orderId', 'total']);
 
     const customersSource = result.sheets[1].buildSource();
-    expect(customersSource.name).toBe('test.xlsx — Customers');
+    expect(customersSource.name).toBe('test.xlsx: Customers');
     expect(customersSource.table.columns.map((c) => c.name)).toEqual(['id', 'region']);
   });
 

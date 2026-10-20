@@ -2,16 +2,16 @@
   @switch (license.status()) {
     @case ('valid') {
       <button type="button" class="badge license-pill ok" (click)="toggle()">
-        Licensed ({{ license.payload()?.tier }}) — expires {{ formattedExpiry() }}
+        Licensed ({{ license.payload()?.tier }}), expires {{ formattedExpiry() }}
       </button>
     }
     @case ('expiring-soon') {
       <button type="button" class="badge license-pill warn" (click)="toggle()">
-        Licensed — expires in {{ daysUntilExpiry() }} day{{ daysUntilExpiry() === 1 ? '' : 's' }}
+        Licensed, expires in {{ daysUntilExpiry() }} day{{ daysUntilExpiry() === 1 ? '' : 's' }}
       </button>
     }
     @case ('expired') {
-      <button type="button" class="badge license-pill bad" (click)="toggle()">License expired — renew</button>
+      <button type="button" class="badge license-pill bad" (click)="toggle()">License expired, renew</button>
     }
     @case ('invalid') {
       <button type="button" class="badge license-pill bad" (click)="toggle()">License key not recognised</button>
@@ -20,7 +20,7 @@
       <button type="button" class="badge license-pill bad" (click)="toggle()">Cannot verify a license here</button>
     }
     @default {
-      <button type="button" class="badge license-pill" (click)="toggle()">No license — free tools only</button>
+      <button type="button" class="badge license-pill" (click)="toggle()">No license, free tools only</button>
     }
   }
 
@@ -44,9 +44,9 @@
           </button>
         </div>
         <p class="field-hint">
-          <a href="https://stevenscape253.gumroad.com/l/sevendays" target="_blank" rel="noopener" (click)="trackPurchaseClick('trial')">£5 — try it for 7 days</a> ·
-          <a href="https://stevenscape253.gumroad.com/l/oneyear" target="_blank" rel="noopener" (click)="trackPurchaseClick('annual')">£15 — one year</a>
-          (two separate purchases — the trial isn't credited toward the annual price)
+          <a href="https://stevenscape253.gumroad.com/l/sevendays" target="_blank" rel="noopener" (click)="trackPurchaseClick('trial')">£5: try it for 7 days</a> ·
+          <a href="https://stevenscape253.gumroad.com/l/oneyear" target="_blank" rel="noopener" (click)="trackPurchaseClick('annual')">£15: one year</a>
+          (two separate purchases; the trial isn't credited toward the annual price)
         </p>
       } @else if (license.status() === 'valid' || license.status() === 'expiring-soon') {
         <button type="button" class="btn-text" (click)="clear()">Remove license key</button>

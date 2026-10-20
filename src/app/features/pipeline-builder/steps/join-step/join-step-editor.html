@@ -44,7 +44,7 @@
 
 <div class="field-row">
   <div class="field">
-    <label for="join-cardinality">Cardinality (asserted — validated below)</label>
+    <label for="join-cardinality">Cardinality (asserted, validated below)</label>
     <select id="join-cardinality" [value]="draftCardinality()" (change)="setCardinality($any($event.target).value)">
       <option value="one-to-one">One-to-one</option>
       <option value="one-to-many">One-to-many</option>

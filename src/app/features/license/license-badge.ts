@@ -6,7 +6,7 @@ const STATUS_LABELS: Record<string, string> = {
   checking: 'Checking…',
   invalid: 'License key not recognised',
   unavailable: 'Cannot verify a license in this browser context',
-  expired: 'License expired — renew to reproduce imported pipelines'
+  expired: 'License expired, renew to reproduce imported pipelines'
 };
 
 @Component({

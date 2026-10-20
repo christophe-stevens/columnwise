@@ -31,8 +31,8 @@ export function shouldMaterializeTemplate(
 }
 
 export const TEMPLATE_BANNER_TEXT: Record<TemplateKind, string> = {
-  merge: 'Add two files to get started — we’ll set up your merge step for you.',
-  split: 'Add a file to get started — we’ll set up a derive step for you.',
-  aggregate: 'Add a file to get started — we’ll set up a group-by step for you.',
-  'key-check': 'Add a file to get started — we’ll set up a duplicate-key check for you.'
+  merge: 'Add two files to get started; we’ll set up your merge step for you.',
+  split: 'Add a file to get started; we’ll set up a derive step for you.',
+  aggregate: 'Add a file to get started; we’ll set up a group-by step for you.',
+  'key-check': 'Add a file to get started; we’ll set up a duplicate-key check for you.'
 };

@@ -107,7 +107,7 @@ export const FUNCTION_TABLE: Record<string, FunctionSpec> = {
 
 export const FUNCTION_NAMES = Object.keys(FUNCTION_TABLE);
 
-export const BINARY_OPERATOR_WHITELIST = new Set(['+', '-', '*', '/', '%', '==', '!=', '<', '<=', '>', '>=']);
+export const BINARY_OPERATOR_WHITELIST = new Set(['+', '-', '*', '/', '%', '^', '==', '!=', '<', '<=', '>', '>=']);
 export const LOGICAL_OPERATOR_WHITELIST = new Set(['&&', '||']);
 export const UNARY_OPERATOR_WHITELIST = new Set(['-', '!']);
 

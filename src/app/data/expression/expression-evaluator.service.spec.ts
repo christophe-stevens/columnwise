@@ -22,6 +22,17 @@ describe('ExpressionEvaluatorService', () => {
       expect(evaluate('price / qty', { price: 9, qty: 0 })).toBeNull();
     });
 
+    it('evaluates ^ as exponentiation, not bitwise XOR', () => {
+      expect(evaluate('price ^ qty', { price: 2, qty: 3 })).toBe(8);
+    });
+
+    it('binds ^ tighter than * and / (e.g. a BMI-style formula)', () => {
+      // Must read as price / (qty ^ 2), not (price / qty) ^ 2 — jsep's default precedence
+      // table treats '^' as XOR, which binds looser than '/' and would silently give the
+      // wrong answer here (2.5 instead of 10) without the precedence override.
+      expect(evaluate('price / qty ^ 2', { price: 40, qty: 2 })).toBe(10);
+    });
+
     it('evaluates comparison operators', () => {
       expect(evaluate('price > qty', { price: 10, qty: 3 })).toBe(true);
       expect(evaluate('price <= qty', { price: 10, qty: 3 })).toBe(false);

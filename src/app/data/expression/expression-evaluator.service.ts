@@ -10,6 +10,14 @@ import {
   isTruthy
 } from './expression-tokens';
 
+// jsep's default precedence table treats '^' as bitwise XOR (precedence 4, lower than '*'/'/'
+// at 10), so "weight / height ^ 2" would silently parse as "(weight / height) ^ 2" rather than
+// "weight / (height ^ 2)" — wrong math with no error, exactly the kind of silent mistake this
+// evaluator is built to avoid. Rebind '^' to bind tighter than '*'/'/' (same precedence as
+// jsep's own '**', which this whitelist doesn't expose, favouring Excel's '^' convention for
+// a non-programmer audience instead).
+jsep.addBinaryOp('^', 11);
+
 export class ExpressionValidationError extends Error {}
 
 /** Opaque wrapper around a validated AST — construct only via ExpressionEvaluatorService.parse. */
@@ -207,6 +215,11 @@ function evaluateBinary(operator: string, left: CellValue, right: CellValue): Ce
       const r = Number(right);
       return r === 0 ? null : nanToNull(Number(left) / r);
     }
+    // Note: jsep tokenizes '^' as XOR's operator string by convention, but this evaluator
+    // never defers to native JS operator semantics — '^' means exponentiation here (Excel's
+    // convention, matching this whitelist's non-programmer audience), not bitwise XOR.
+    case '^':
+      return nanToNull(Math.pow(Number(left), Number(right)));
     case '%': {
       const r = Number(right);
       return r === 0 ? null : nanToNull(Number(left) % r);

@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { PipelineStore } from '../../../../data/store/pipeline-store';
 import { DeriveStep } from '../../../../data/models/step.model';
 import { ExpressionEvaluatorService } from '../../../../data/expression/expression-evaluator.service';
@@ -31,20 +31,37 @@ export class DeriveStepEditor {
   protected readonly suggestions = signal<ExpressionSuggestion[]>([]);
   protected readonly expressionError = signal<string | null>(null);
 
+  private readonly exprTextarea = viewChild<ElementRef<HTMLTextAreaElement>>('exprTextarea');
+  /** Last cursor position seen while typing — a suggestion click blurs the textarea before
+   *  its own click handler runs, so live el.selectionStart can't be trusted at pick time. */
+  private cursorPos = 0;
+
   protected onExpressionInput(event: Event): void {
     const el = event.target as HTMLTextAreaElement;
     this.draftExpression.set(el.value);
-    this.suggestions.set(getExpressionSuggestions(el.value, el.selectionStart ?? el.value.length, this.availableColumns()));
+    this.cursorPos = el.selectionStart ?? el.value.length;
+    this.suggestions.set(getExpressionSuggestions(el.value, this.cursorPos, this.availableColumns()));
     this.expressionError.set(null);
   }
 
   protected pickSuggestion(s: ExpressionSuggestion): void {
     const text = this.draftExpression();
-    const match = /[A-Za-z0-9_]*$/.exec(text);
-    const start = match ? text.length - match[0].length : text.length;
+    const textBeforeCursor = text.slice(0, this.cursorPos);
+    const match = /[A-Za-z0-9_]*$/.exec(textBeforeCursor);
+    const start = match ? this.cursorPos - match[0].length : this.cursorPos;
     const insertion = s.label + (s.kind === 'function' ? '(' : '');
-    this.draftExpression.set(text.slice(0, start) + insertion);
+    const newCursor = start + insertion.length;
+
+    this.draftExpression.set(text.slice(0, start) + insertion + text.slice(this.cursorPos));
+    this.cursorPos = newCursor;
     this.suggestions.set([]);
+
+    queueMicrotask(() => {
+      const el = this.exprTextarea()?.nativeElement;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(newCursor, newCursor);
+    });
   }
 
   protected toggleDropColumn(name: string, checked: boolean): void {

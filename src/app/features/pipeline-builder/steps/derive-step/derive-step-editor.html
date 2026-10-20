@@ -29,6 +29,7 @@
 <div class="field expression-field">
   <label for="derive-expression">Expression</label>
   <textarea
+    #exprTextarea
     id="derive-expression"
     rows="2"
     [value]="draftExpression()"
@@ -47,7 +48,7 @@
     </ul>
   }
   <p class="field-hint">
-    Columns: {{ availableColumns().join(', ') || '(none)' }}. Functions: CONCAT, SPLIT, LEFT, RIGHT, MID, UPPER, LOWER, TRIM, LEN, ROUND, ABS, IF.
+    Columns: {{ availableColumns().join(', ') || '(none)' }}. Functions: CONCAT, SPLIT, LEFT, RIGHT, MID, UPPER, LOWER, TRIM, LEN, ROUND, ABS, IF. Operators: + - * / % ^ (power), plus comparisons and &amp;&amp; / ||.
   </p>
   @if (expressionError()) {
     <p class="error">{{ expressionError() }}</p>

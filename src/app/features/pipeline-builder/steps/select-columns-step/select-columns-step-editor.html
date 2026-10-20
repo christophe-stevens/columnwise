@@ -1,0 +1,25 @@
+<div class="field">
+  <label for="select-columns-mode">Mode</label>
+  <select id="select-columns-mode" [value]="draftMode()" (change)="draftMode.set($any($event.target).value)">
+    <option value="keep">Keep only selected columns</option>
+    <option value="drop">Drop selected columns</option>
+  </select>
+</div>
+
+<div class="field">
+  <label>Columns</label>
+  <div class="checkbox-list">
+    @for (col of availableColumns(); track col) {
+      <label class="checkbox-label">
+        <input type="checkbox" [checked]="draftColumns().includes(col)" (change)="toggleColumn(col, $any($event.target).checked)" />
+        {{ col }}
+      </label>
+    }
+  </div>
+</div>
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

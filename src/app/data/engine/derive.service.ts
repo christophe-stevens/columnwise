@@ -4,6 +4,7 @@ import { Table } from '../models/table.model';
 import { DeriveStep } from '../models/step.model';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
+import { rowToRecord } from './row-record';
 
 export interface DeriveResult {
   output: Table;
@@ -79,12 +80,4 @@ export class DeriveService {
     const [info] = this.typeInference.inferColumnTypes([name], asRows);
     return info;
   }
-}
-
-function rowToRecord(columns: ColumnInfo[], row: Cell[]): Record<string, CellValue> {
-  const record: Record<string, CellValue> = {};
-  columns.forEach((col, i) => {
-    record[col.name] = row[i]?.value ?? null;
-  });
-  return record;
 }

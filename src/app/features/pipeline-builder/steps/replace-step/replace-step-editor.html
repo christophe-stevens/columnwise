@@ -1,0 +1,78 @@
+<div class="field-row">
+  <div class="field">
+    <label for="replace-scope">Apply to</label>
+    <select id="replace-scope" [value]="draftScope()" (change)="draftScope.set($any($event.target).value)">
+      <option value="allColumns">All columns</option>
+      <option value="oneColumn">One column</option>
+    </select>
+  </div>
+  @if (draftScope() === 'oneColumn') {
+    <div class="field">
+      <label for="replace-column">Column</label>
+      <select id="replace-column" [value]="draftColumn()" (change)="draftColumn.set($any($event.target).value)">
+        <option value="" disabled>Choose a column</option>
+        @for (col of availableColumns(); track col) {
+          <option [value]="col">{{ col }}</option>
+        }
+      </select>
+    </div>
+  }
+  <div class="field">
+    <label for="replace-match-mode">Match</label>
+    <select id="replace-match-mode" [value]="draftMatchMode()" (change)="draftMatchMode.set($any($event.target).value)">
+      <option value="wholeCell">Whole cell</option>
+      <option value="substring">Text within cell</option>
+    </select>
+  </div>
+</div>
+
+<div class="field">
+  <label class="checkbox-label">
+    <input type="checkbox" [checked]="draftCaseSensitive()" (change)="draftCaseSensitive.set($any($event.target).checked)" />
+    Case-sensitive
+  </label>
+</div>
+
+@if (draftMatchMode() === 'substring' && draftPairs().length > 1) {
+  <p class="field-hint">Pairs are applied in order, top to bottom — each one operates on the result of the one above it.</p>
+}
+
+<div class="field">
+  <label>Replace</label>
+  <div class="table-scroll pairs-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">From</th>
+          <th scope="col">To</th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (pair of draftPairs(); track $index; let i = $index) {
+          <tr>
+            <td><input type="text" [value]="pair.from" (input)="updatePair(i, 'from', $any($event.target).value)" /></td>
+            <td><input type="text" [value]="pair.to" (input)="updatePair(i, 'to', $any($event.target).value)" /></td>
+            <td><button type="button" class="btn-text" (click)="removePair(i)">Remove</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="pairs-actions">
+    <button type="button" class="btn btn-outline" (click)="addPair()">+ Add pair</button>
+    <button type="button" class="btn btn-outline" [disabled]="!canLoadDistinctValues()" (click)="loadDistinctValues()">
+      Load distinct values from this column
+    </button>
+  </div>
+</div>
+
+@if (diagnostics() !== null) {
+  <p class="field-hint">{{ diagnostics()!.toLocaleString() }} cell(s) changed by this step.</p>
+}
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

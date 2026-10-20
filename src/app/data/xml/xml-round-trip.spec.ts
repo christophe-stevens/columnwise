@@ -3,7 +3,7 @@ import { XmlSerializerService } from './xml-serializer.service';
 import { XmlParserService, XmlParseError } from './xml-parser.service';
 import { HashService } from './hash.service';
 import { Pipeline } from '../models/pipeline.model';
-import { DeriveStep, JoinStep, AggregateStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../models/step.model';
 
 function buildSamplePipeline(): Pipeline {
   const derive: DeriveStep = {
@@ -37,6 +37,37 @@ function buildSamplePipeline(): Pipeline {
     metrics: [{ column: 'total', aggregations: ['sum', 'mean', 'ci95'], ciDisplay: 'twoColumns' }]
   };
 
+  const selectColumns: SelectColumnsStep = {
+    id: 's4',
+    type: 'selectColumns',
+    input: { kind: 'step', stepId: 's3' },
+    mode: 'keep',
+    columns: ['region', 'total_sum']
+  };
+
+  const filter: FilterStep = {
+    id: 's5',
+    type: 'filter',
+    input: { kind: 'step', stepId: 's4' },
+    mode: 'column',
+    column: 'total_sum',
+    operator: 'gt',
+    compareValue: '100',
+    caseSensitive: false,
+    expression: ''
+  };
+
+  const replace: ReplaceStep = {
+    id: 's6',
+    type: 'replace',
+    input: { kind: 'step', stepId: 's5' },
+    scope: 'oneColumn',
+    column: 'region',
+    matchMode: 'wholeCell',
+    caseSensitive: true,
+    pairs: [{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]
+  };
+
   return {
     id: 'pl-1',
     version: '1.0',
@@ -65,7 +96,7 @@ function buildSamplePipeline(): Pipeline {
         ]
       }
     ],
-    steps: [derive, join, aggregate]
+    steps: [derive, join, aggregate, selectColumns, filter, replace]
   };
 }
 
@@ -85,7 +116,7 @@ describe('XML round trip', () => {
     expect(doc.querySelector('parsererror')).toBeNull();
     expect(doc.documentElement.tagName).toBe('columnwisePipeline');
     expect(doc.querySelectorAll('source').length).toBe(2);
-    expect(doc.querySelectorAll('step').length).toBe(3);
+    expect(doc.querySelectorAll('step').length).toBe(6);
     expect(doc.querySelector('integrity')).not.toBeNull();
   });
 
@@ -97,7 +128,7 @@ describe('XML round trip', () => {
 
   it('preserves step order and per-step-type fields exactly', () => {
     const reparsed = parser.parse(xml);
-    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate']);
+    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace']);
 
     const derive = reparsed.steps[0] as DeriveStep;
     expect(derive.expression).toBe('ROUND(price * qty, 2)');
@@ -110,6 +141,19 @@ describe('XML round trip', () => {
     const aggregate = reparsed.steps[2] as AggregateStep;
     expect(aggregate.metrics[0].aggregations).toEqual(['sum', 'mean', 'ci95']);
     expect(aggregate.metrics[0].ciDisplay).toBe('twoColumns');
+
+    const selectColumns = reparsed.steps[3] as SelectColumnsStep;
+    expect(selectColumns.mode).toBe('keep');
+    expect(selectColumns.columns).toEqual(['region', 'total_sum']);
+
+    const filter = reparsed.steps[4] as FilterStep;
+    expect(filter.operator).toBe('gt');
+    expect(filter.compareValue).toBe('100');
+    expect(filter.caseSensitive).toBe(false);
+
+    const replace = reparsed.steps[5] as ReplaceStep;
+    expect(replace.pairs).toEqual([{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]);
+    expect(replace.matchMode).toBe('wholeCell');
   });
 
   it('rejects malformed XML', () => {
@@ -126,6 +170,12 @@ describe('XML round trip', () => {
 
   it('rejects an unknown step type', () => {
     const badXml = xml.replace('type="derive"', 'type="transmogrify"');
+    expect(() => parser.parse(badXml)).toThrow(XmlParseError);
+  });
+
+  it('rejects a replace step with zero pairs', () => {
+    const badXml = xml.replace(/<pairs>.*?<\/pairs>/s, '<pairs></pairs>');
+    expect(badXml).not.toBe(xml);
     expect(() => parser.parse(badXml)).toThrow(XmlParseError);
   });
 

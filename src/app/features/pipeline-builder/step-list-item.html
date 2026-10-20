@@ -34,6 +34,15 @@
         @case ('aggregate') {
           <app-aggregate-step-editor [step]="asAggregate()" />
         }
+        @case ('selectColumns') {
+          <app-select-columns-step-editor [step]="asSelectColumns()" />
+        }
+        @case ('filter') {
+          <app-filter-step-editor [step]="asFilter()" />
+        }
+        @case ('replace') {
+          <app-replace-step-editor [step]="asReplace()" />
+        }
       }
     </div>
   }

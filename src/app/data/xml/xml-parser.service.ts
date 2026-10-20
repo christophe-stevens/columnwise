@@ -8,8 +8,15 @@ import {
   Cardinality,
   CiDisplay,
   DeriveStep,
+  FilterOperator,
+  FilterStep,
   JoinStep,
   JoinType,
+  ReplaceMatchMode,
+  ReplacePair,
+  ReplaceScope,
+  ReplaceStep,
+  SelectColumnsStep,
   Step,
   StepInputRef
 } from '../models/step.model';
@@ -19,8 +26,26 @@ import { integrityPayload } from './xml-serializer.service';
 export class XmlParseError extends Error {}
 
 const COLUMN_TYPES = ['numeric', 'date', 'boolean', 'string'] as const;
-const STEP_TYPES = ['derive', 'join', 'aggregate'] as const;
+const STEP_TYPES = ['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace'] as const;
 const DERIVE_MODES = ['newColumn', 'transformInPlace'] as const;
+const SELECT_MODES = ['keep', 'drop'] as const;
+const REPLACE_SCOPES: readonly ReplaceScope[] = ['allColumns', 'oneColumn'];
+const REPLACE_MATCH_MODES: readonly ReplaceMatchMode[] = ['wholeCell', 'substring'];
+const FILTER_MODES = ['column', 'expression'] as const;
+const FILTER_OPERATORS: readonly FilterOperator[] = [
+  'eq',
+  'neq',
+  'gt',
+  'lt',
+  'gte',
+  'lte',
+  'contains',
+  'notContains',
+  'startsWith',
+  'endsWith',
+  'isEmpty',
+  'isNotEmpty'
+];
 const CARDINALITIES: readonly Cardinality[] = ['one-to-one', 'one-to-many', 'many-to-one'];
 const JOIN_TYPES: readonly JoinType[] = ['inner', 'left', 'right', 'full'];
 
@@ -146,6 +171,40 @@ function parseStep(stepEl: Element, declaredIds: Set<string>): Step {
     return step;
   }
 
+  if (type === 'selectColumns') {
+    const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
+    assertRefResolves(input, declaredIds, `step ${id} input`);
+    const mode = requireEnum(stepEl, 'selectMode', SELECT_MODES, `step ${id}`);
+    const columns = parseNameList(requireChild(stepEl, 'columns'), 'column');
+    const step: SelectColumnsStep = { id, name, type, input, mode, columns };
+    return step;
+  }
+
+  if (type === 'filter') {
+    const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
+    assertRefResolves(input, declaredIds, `step ${id} input`);
+    const mode = requireEnum(stepEl, 'filterMode', FILTER_MODES, `step ${id}`);
+    const column = requireAttr(stepEl, 'column', `step ${id}`);
+    const operator = requireEnum(stepEl, 'operator', FILTER_OPERATORS, `step ${id}`);
+    const compareValue = requireAttr(stepEl, 'compareValue', `step ${id}`);
+    const caseSensitive = requireAttr(stepEl, 'caseSensitive', `step ${id}`) === 'true';
+    const expression = requireAttr(stepEl, 'expression', `step ${id}`);
+    const step: FilterStep = { id, name, type, input, mode, column, operator, compareValue, caseSensitive, expression };
+    return step;
+  }
+
+  if (type === 'replace') {
+    const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
+    assertRefResolves(input, declaredIds, `step ${id} input`);
+    const scope = requireEnum(stepEl, 'scope', REPLACE_SCOPES, `step ${id}`);
+    const column = requireAttr(stepEl, 'column', `step ${id}`);
+    const matchMode = requireEnum(stepEl, 'matchMode', REPLACE_MATCH_MODES, `step ${id}`);
+    const caseSensitive = requireAttr(stepEl, 'caseSensitive', `step ${id}`) === 'true';
+    const pairs = parsePairList(requireChild(stepEl, 'pairs'), `step ${id}`);
+    const step: ReplaceStep = { id, name, type, input, scope, column, matchMode, caseSensitive, pairs };
+    return step;
+  }
+
   // aggregate
   const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
   assertRefResolves(input, declaredIds, `step ${id} input`);
@@ -184,6 +243,15 @@ function assertRefResolves(ref: StepInputRef, declaredIds: Set<string>, context:
 
 function parseNameList(el: Element, childTag: string): string[] {
   return childElements(el, childTag).map((c) => requireAttr(c, 'name', childTag));
+}
+
+function parsePairList(el: Element, context: string): ReplacePair[] {
+  const pairs = childElements(el, 'pair').map((p) => ({
+    from: requireAttr(p, 'from', `${context} pair`),
+    to: requireAttr(p, 'to', `${context} pair`)
+  }));
+  if (!pairs.length) throw new XmlParseError(`${context}: replace requires at least one <pair>`);
+  return pairs;
 }
 
 function childElements(parent: Element, tag: string): Element[] {

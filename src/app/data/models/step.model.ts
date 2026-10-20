@@ -56,12 +56,73 @@ export interface AggregateStep extends StepBase {
   metrics: AggregateMetric[];
 }
 
-export type Step = DeriveStep | JoinStep | AggregateStep;
+export interface SelectColumnsStep extends StepBase {
+  type: 'selectColumns';
+  input: StepInputRef;
+  mode: 'keep' | 'drop';
+  columns: string[];
+}
+
+export type FilterMode = 'column' | 'expression';
+export type FilterOperator =
+  | 'eq'
+  | 'neq'
+  | 'gt'
+  | 'lt'
+  | 'gte'
+  | 'lte'
+  | 'contains'
+  | 'notContains'
+  | 'startsWith'
+  | 'endsWith'
+  | 'isEmpty'
+  | 'isNotEmpty';
+
+export interface FilterStep extends StepBase {
+  type: 'filter';
+  input: StepInputRef;
+  mode: FilterMode;
+  /** Meaningful only when mode === 'column'. */
+  column: string;
+  operator: FilterOperator;
+  /** Raw text as typed; unused for isEmpty/isNotEmpty. */
+  compareValue: string;
+  /** Applies only to the 4 text operators (contains/notContains/startsWith/endsWith). */
+  caseSensitive: boolean;
+  /** Meaningful only when mode === 'expression'. A row is kept iff this evaluates truthy. */
+  expression: string;
+}
+
+export type ReplaceScope = 'allColumns' | 'oneColumn';
+export type ReplaceMatchMode = 'wholeCell' | 'substring';
+
+export interface ReplacePair {
+  from: string;
+  to: string;
+}
+
+export interface ReplaceStep extends StepBase {
+  type: 'replace';
+  input: StepInputRef;
+  scope: ReplaceScope;
+  /** Meaningful only when scope === 'oneColumn'. */
+  column: string;
+  matchMode: ReplaceMatchMode;
+  caseSensitive: boolean;
+  /** A single find/replace is just pairs.length === 1 — this one shape covers both that case
+   *  and a multi-row equivalence/recode table. */
+  pairs: ReplacePair[];
+}
+
+export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep;
 
 export function stepInputs(step: Step): StepInputRef[] {
   switch (step.type) {
     case 'derive':
     case 'aggregate':
+    case 'selectColumns':
+    case 'filter':
+    case 'replace':
       return [step.input];
     case 'join':
       return [step.left, step.right];

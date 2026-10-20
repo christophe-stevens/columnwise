@@ -1,13 +1,16 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { AggregateStep, DeriveStep, JoinStep, Step } from '../../data/models/step.model';
+import { AggregateStep, DeriveStep, FilterStep, JoinStep, ReplaceStep, SelectColumnsStep, Step } from '../../data/models/step.model';
 import { DeriveStepEditor } from './steps/derive-step/derive-step-editor';
 import { JoinStepEditor } from './steps/join-step/join-step-editor';
 import { AggregateStepEditor } from './steps/aggregate-step/aggregate-step-editor';
+import { SelectColumnsStepEditor } from './steps/select-columns-step/select-columns-step-editor';
+import { FilterStepEditor } from './steps/filter-step/filter-step-editor';
+import { ReplaceStepEditor } from './steps/replace-step/replace-step-editor';
 
 @Component({
   selector: 'app-step-list-item',
-  imports: [DeriveStepEditor, JoinStepEditor, AggregateStepEditor],
+  imports: [DeriveStepEditor, JoinStepEditor, AggregateStepEditor, SelectColumnsStepEditor, FilterStepEditor, ReplaceStepEditor],
   templateUrl: './step-list-item.html',
   styleUrl: './step-list-item.css'
 })
@@ -44,6 +47,13 @@ export class StepListItem {
     const s = this.step();
     if (s.type === 'derive') return `${s.mode === 'newColumn' ? 'Create' : 'Transform'} "${s.targetColumnName || '…'}"`;
     if (s.type === 'join') return `${s.joinType} join, ${s.cardinality}`;
+    if (s.type === 'selectColumns') return `${s.mode === 'keep' ? 'Keep' : 'Drop'} ${s.columns.length} column(s)`;
+    if (s.type === 'filter') {
+      return s.mode === 'column' ? `Keep rows where "${s.column || '…'}" ${s.operator} ${s.compareValue}` : 'Keep rows matching expression';
+    }
+    if (s.type === 'replace') {
+      return `Replace ${s.pairs.length} value(s) in ${s.scope === 'oneColumn' ? s.column || '…' : 'all columns'}`;
+    }
     return s.groupBy.length ? `Group by ${s.groupBy.join(', ')}` : 'No group-by set';
   }
 
@@ -64,5 +74,17 @@ export class StepListItem {
 
   protected asAggregate(): AggregateStep {
     return this.step() as AggregateStep;
+  }
+
+  protected asSelectColumns(): SelectColumnsStep {
+    return this.step() as SelectColumnsStep;
+  }
+
+  protected asFilter(): FilterStep {
+    return this.step() as FilterStep;
+  }
+
+  protected asReplace(): ReplaceStep {
+    return this.step() as ReplaceStep;
   }
 }

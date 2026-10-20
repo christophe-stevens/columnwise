@@ -30,13 +30,23 @@ export interface DeriveDiagnostics {
   quarantinedRowCount: number;
 }
 
-export type StepDiagnostics = JoinDiagnostics | DeriveDiagnostics;
+export interface FilterDiagnostics {
+  excludedRowCount: number;
+}
+
+export interface ReplaceDiagnostics {
+  cellsChanged: number;
+}
+
+export type StepDiagnostics = JoinDiagnostics | DeriveDiagnostics | FilterDiagnostics | ReplaceDiagnostics;
 
 export interface ExecutedStep {
   stepId: string;
   output: Table;
   diagnostics?: StepDiagnostics;
-  /** Rows quarantined by this step (currently only produced by derive steps). */
+  /** Rows excluded by this step, kept inspectable rather than silently dropped: derive (the
+   *  expression failed to evaluate, when quarantineOnError is set) or filter (the row didn't
+   *  match). */
   quarantine?: Table;
   /** Set when this step (or an upstream step it depends on) could not run. */
   error?: string;

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Pipeline, PipelineMeta } from '../models/pipeline.model';
 import { SourceRef } from '../models/source.model';
-import { Step, refKey } from '../models/step.model';
+import { ReplacePair, Step, refKey } from '../models/step.model';
 import { HashService } from './hash.service';
 
 const XML_DECLARATION = '<?xml version="1.0" encoding="UTF-8"?>\n';
@@ -102,6 +102,25 @@ function buildStep(doc: Document, step: Step): Element {
     el.setAttribute('confirmed', String(step.confirmed));
     el.appendChild(buildKeyList(doc, 'leftKeys', step.leftKeys));
     el.appendChild(buildKeyList(doc, 'rightKeys', step.rightKeys));
+  } else if (step.type === 'selectColumns') {
+    el.setAttribute('input', refKey(step.input));
+    el.setAttribute('selectMode', step.mode);
+    el.appendChild(buildColumnList(doc, 'columns', step.columns));
+  } else if (step.type === 'filter') {
+    el.setAttribute('input', refKey(step.input));
+    el.setAttribute('filterMode', step.mode);
+    el.setAttribute('column', step.column);
+    el.setAttribute('operator', step.operator);
+    el.setAttribute('compareValue', step.compareValue);
+    el.setAttribute('caseSensitive', String(step.caseSensitive));
+    el.setAttribute('expression', step.expression);
+  } else if (step.type === 'replace') {
+    el.setAttribute('input', refKey(step.input));
+    el.setAttribute('scope', step.scope);
+    el.setAttribute('column', step.column);
+    el.setAttribute('matchMode', step.matchMode);
+    el.setAttribute('caseSensitive', String(step.caseSensitive));
+    el.appendChild(buildPairList(doc, step.pairs));
   } else {
     el.setAttribute('input', refKey(step.input));
     el.appendChild(buildColumnList(doc, 'groupBy', step.groupBy));
@@ -123,6 +142,17 @@ function buildKeyList(doc: Document, tag: string, names: string[]): Element {
     const keyEl = doc.createElement('key');
     keyEl.setAttribute('name', name);
     el.appendChild(keyEl);
+  }
+  return el;
+}
+
+function buildPairList(doc: Document, pairs: ReplacePair[]): Element {
+  const el = doc.createElement('pairs');
+  for (const pair of pairs) {
+    const pairEl = doc.createElement('pair');
+    pairEl.setAttribute('from', pair.from);
+    pairEl.setAttribute('to', pair.to);
+    el.appendChild(pairEl);
   }
   return el;
 }

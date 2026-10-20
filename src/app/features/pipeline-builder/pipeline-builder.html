@@ -5,6 +5,9 @@
       <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addDeriveStep()">+ Derive</button>
       <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addJoinStep()">+ Join</button>
       <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addAggregateStep()">+ Aggregate</button>
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addSelectColumnsStep()">+ Select columns</button>
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addFilterStep()">+ Filter</button>
+      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addReplaceStep()">+ Replace</button>
     </div>
   </div>
   <p class="hint">Steps run in order, top to bottom. Each consumes the output of an earlier step or a loaded source. Editing a step re-runs everything after it automatically.</p>

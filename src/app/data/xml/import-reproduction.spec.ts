@@ -6,6 +6,9 @@ import { PipelineRunnerService } from '../engine/pipeline-runner.service';
 import { DeriveService } from '../engine/derive.service';
 import { JoinService } from '../engine/join.service';
 import { AggregateService } from '../engine/aggregate.service';
+import { SelectColumnsService } from '../engine/select-columns.service';
+import { FilterService } from '../engine/filter.service';
+import { ReplaceService } from '../engine/replace.service';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
 import { reattachSource } from '../parsing/reattach-source';
@@ -44,7 +47,10 @@ function makeRunner(): PipelineRunnerService {
   return new PipelineRunnerService(
     new DeriveService(new ExpressionEvaluatorService(), new TypeInferenceService()),
     new JoinService(),
-    new AggregateService()
+    new AggregateService(),
+    new SelectColumnsService(),
+    new FilterService(new ExpressionEvaluatorService(), new TypeInferenceService()),
+    new ReplaceService(new TypeInferenceService())
   );
 }
 

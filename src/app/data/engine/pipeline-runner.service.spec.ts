@@ -3,16 +3,22 @@ import { PipelineRunnerService } from './pipeline-runner.service';
 import { DeriveService } from './derive.service';
 import { JoinService } from './join.service';
 import { AggregateService } from './aggregate.service';
+import { SelectColumnsService } from './select-columns.service';
+import { FilterService } from './filter.service';
+import { ReplaceService } from './replace.service';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
 import { Source } from '../models/source.model';
-import { DeriveStep, JoinStep, AggregateStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../models/step.model';
 
 function makeRunner(): PipelineRunnerService {
   return new PipelineRunnerService(
     new DeriveService(new ExpressionEvaluatorService(), new TypeInferenceService()),
     new JoinService(),
-    new AggregateService()
+    new AggregateService(),
+    new SelectColumnsService(),
+    new FilterService(new ExpressionEvaluatorService(), new TypeInferenceService()),
+    new ReplaceService(new TypeInferenceService())
   );
 }
 
@@ -189,6 +195,127 @@ describe('PipelineRunnerService', () => {
     const executed = result.steps.get('s2')!;
     expect(executed.blocked).toBe(true);
     expect(executed.error).toContain('price');
+  });
+
+  it('runs a selectColumns step in drop mode, preserving original column order', () => {
+    const runner = makeRunner();
+    const select: SelectColumnsStep = {
+      id: 's1',
+      type: 'selectColumns',
+      input: { kind: 'source', sourceId: 'src1' },
+      mode: 'drop',
+      columns: ['price']
+    };
+    const result = runner.run([ordersSource()], [select]);
+    const executed = result.steps.get('s1')!;
+    expect(executed.blocked).toBeUndefined();
+    expect(executed.output.columns.map((c) => c.name)).toEqual(['custId', 'qty']);
+  });
+
+  it('runs a selectColumns step in keep mode, preserving original column order regardless of selection order', () => {
+    const runner = makeRunner();
+    const select: SelectColumnsStep = {
+      id: 's1',
+      type: 'selectColumns',
+      input: { kind: 'source', sourceId: 'src1' },
+      mode: 'keep',
+      columns: ['qty', 'custId'] // deliberately out of order
+    };
+    const result = runner.run([ordersSource()], [select]);
+    const executed = result.steps.get('s1')!;
+    expect(executed.output.columns.map((c) => c.name)).toEqual(['custId', 'qty']);
+  });
+
+  it('runs a filter step in column mode, excluding non-matching rows to the quarantine slot', () => {
+    const runner = makeRunner();
+    const filter: FilterStep = {
+      id: 's1',
+      type: 'filter',
+      input: { kind: 'source', sourceId: 'src1' },
+      mode: 'column',
+      column: 'price',
+      operator: 'gt',
+      compareValue: '7',
+      caseSensitive: true,
+      expression: ''
+    };
+    const result = runner.run([ordersSource()], [filter]);
+    const executed = result.steps.get('s1')!;
+    expect(executed.blocked).toBeUndefined();
+    expect(executed.output.rows.length).toBe(1); // price 10 row only
+    expect(executed.quarantine?.rows.length).toBe(1); // price 5 row excluded
+    expect((executed.diagnostics as any).excludedRowCount).toBe(1);
+  });
+
+  it('runs a filter step in expression mode', () => {
+    const runner = makeRunner();
+    const filter: FilterStep = {
+      id: 's1',
+      type: 'filter',
+      input: { kind: 'source', sourceId: 'src1' },
+      mode: 'expression',
+      column: '',
+      operator: 'eq',
+      compareValue: '',
+      caseSensitive: true,
+      expression: 'price > 7'
+    };
+    const result = runner.run([ordersSource()], [filter]);
+    const executed = result.steps.get('s1')!;
+    expect(executed.output.rows.length).toBe(1); // only the price-10 row
+  });
+
+  it('blocks a filter step with no column chosen in column mode', () => {
+    const runner = makeRunner();
+    const filter: FilterStep = {
+      id: 's1',
+      type: 'filter',
+      input: { kind: 'source', sourceId: 'src1' },
+      mode: 'column',
+      column: '',
+      operator: 'eq',
+      compareValue: '',
+      caseSensitive: true,
+      expression: ''
+    };
+    const result = runner.run([ordersSource()], [filter]);
+    expect(result.steps.get('s1')!.blocked).toBe(true);
+  });
+
+  it('runs a replace step that recodes a numeric column to string', () => {
+    const runner = makeRunner();
+    const replace: ReplaceStep = {
+      id: 's1',
+      type: 'replace',
+      input: { kind: 'source', sourceId: 'src1' },
+      scope: 'oneColumn',
+      column: 'custId',
+      matchMode: 'wholeCell',
+      caseSensitive: true,
+      pairs: [{ from: '1', to: 'Ada' }, { from: '2', to: 'Grace' }]
+    };
+    const result = runner.run([ordersSource()], [replace]);
+    const executed = result.steps.get('s1')!;
+    const idx = executed.output.columns.findIndex((c) => c.name === 'custId');
+    expect(executed.output.columns[idx].type).toBe('string');
+    expect(executed.output.rows.map((r) => r[idx].value)).toEqual(['Ada', 'Grace']);
+    expect((executed.diagnostics as any).cellsChanged).toBe(2);
+  });
+
+  it('blocks a replace step with no pairs', () => {
+    const runner = makeRunner();
+    const replace: ReplaceStep = {
+      id: 's1',
+      type: 'replace',
+      input: { kind: 'source', sourceId: 'src1' },
+      scope: 'allColumns',
+      column: '',
+      matchMode: 'wholeCell',
+      caseSensitive: true,
+      pairs: []
+    };
+    const result = runner.run([ordersSource()], [replace]);
+    expect(result.steps.get('s1')!.blocked).toBe(true);
   });
 
   it('blocks a step whose input source was never loaded', () => {

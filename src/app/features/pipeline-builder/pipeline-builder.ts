@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { Cardinality, DeriveStep, JoinStep, AggregateStep } from '../../data/models/step.model';
+import { Cardinality, DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../../data/models/step.model';
 import { defaultInputRef, listAvailableInputs, refEquals } from '../../data/engine/resolve-input';
 import { generateId } from '../../data/util/id';
 import { PendingTemplateService } from '../../core/pending-template.service';
@@ -100,6 +100,52 @@ export class PipelineBuilder {
     const input = defaultInputRef(this.store.sources(), this.store.steps());
     if (!input) return;
     const step: AggregateStep = { id: generateId(), type: 'aggregate', input, groupBy: [], metrics: [] };
+    this.store.addStep(step);
+    this.store.selectedStepId.set(step.id);
+  }
+
+  protected addSelectColumnsStep(): void {
+    if (this.atFreeStepLimit()) return;
+    const input = defaultInputRef(this.store.sources(), this.store.steps());
+    if (!input) return;
+    const step: SelectColumnsStep = { id: generateId(), type: 'selectColumns', input, mode: 'drop', columns: [] };
+    this.store.addStep(step);
+    this.store.selectedStepId.set(step.id);
+  }
+
+  protected addFilterStep(): void {
+    if (this.atFreeStepLimit()) return;
+    const input = defaultInputRef(this.store.sources(), this.store.steps());
+    if (!input) return;
+    const step: FilterStep = {
+      id: generateId(),
+      type: 'filter',
+      input,
+      mode: 'column',
+      column: '',
+      operator: 'eq',
+      compareValue: '',
+      caseSensitive: true,
+      expression: ''
+    };
+    this.store.addStep(step);
+    this.store.selectedStepId.set(step.id);
+  }
+
+  protected addReplaceStep(): void {
+    if (this.atFreeStepLimit()) return;
+    const input = defaultInputRef(this.store.sources(), this.store.steps());
+    if (!input) return;
+    const step: ReplaceStep = {
+      id: generateId(),
+      type: 'replace',
+      input,
+      scope: 'allColumns',
+      column: '',
+      matchMode: 'wholeCell',
+      caseSensitive: true,
+      pairs: [{ from: '', to: '' }]
+    };
     this.store.addStep(step);
     this.store.selectedStepId.set(step.id);
   }

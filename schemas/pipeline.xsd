@@ -9,6 +9,12 @@
     - type="derive"   requires targetColumn, expression, quarantineOnError (mode/dropColumns optional)
     - type="join"     requires left, right, cardinality, joinType, confirmed, <leftKeys>, <rightKeys>
     - type="aggregate" requires <groupBy> and at least one <metric>
+    - type="selectColumns" requires selectMode and <columns>
+    - type="filter"   requires filterMode, column, operator, compareValue, caseSensitive, expression
+                       (column/operator/compareValue meaningful only when filterMode="column";
+                       expression meaningful only when filterMode="expression")
+    - type="replace"  requires scope, column, matchMode, caseSensitive, and at least one <pairs><pair>
+                       (column meaningful only when scope="oneColumn")
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
 
@@ -86,6 +92,10 @@
       <!-- aggregate -->
       <xs:element name="groupBy" type="ColumnListType" minOccurs="0"/>
       <xs:element name="metric" type="MetricType" minOccurs="0" maxOccurs="unbounded"/>
+      <!-- selectColumns -->
+      <xs:element name="columns" type="ColumnListType" minOccurs="0"/>
+      <!-- replace -->
+      <xs:element name="pairs" type="PairListType" minOccurs="0"/>
     </xs:sequence>
     <xs:attribute name="id" type="xs:string" use="required"/>
     <xs:attribute name="name" type="xs:string" use="optional"/>
@@ -105,6 +115,20 @@
     <xs:attribute name="cardinality" type="CardinalityEnum" use="optional"/>
     <xs:attribute name="joinType" type="JoinTypeEnum" use="optional"/>
     <xs:attribute name="confirmed" type="xs:boolean" use="optional"/>
+
+    <!-- selectColumns -->
+    <xs:attribute name="selectMode" type="SelectModeEnum" use="optional"/>
+
+    <!-- filter -->
+    <xs:attribute name="filterMode" type="FilterModeEnum" use="optional"/>
+    <xs:attribute name="column" type="xs:string" use="optional"/>
+    <xs:attribute name="operator" type="FilterOperatorEnum" use="optional"/>
+    <xs:attribute name="compareValue" type="xs:string" use="optional"/>
+    <xs:attribute name="caseSensitive" type="xs:boolean" use="optional"/>
+
+    <!-- replace -->
+    <xs:attribute name="scope" type="ReplaceScopeEnum" use="optional"/>
+    <xs:attribute name="matchMode" type="ReplaceMatchModeEnum" use="optional"/>
   </xs:complexType>
 
   <xs:simpleType name="StepTypeEnum">
@@ -112,6 +136,9 @@
       <xs:enumeration value="derive"/>
       <xs:enumeration value="join"/>
       <xs:enumeration value="aggregate"/>
+      <xs:enumeration value="selectColumns"/>
+      <xs:enumeration value="filter"/>
+      <xs:enumeration value="replace"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -119,6 +146,37 @@
     <xs:restriction base="xs:string">
       <xs:enumeration value="newColumn"/>
       <xs:enumeration value="transformInPlace"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SelectModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="keep"/>
+      <xs:enumeration value="drop"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FilterModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="column"/>
+      <xs:enumeration value="expression"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FilterOperatorEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="eq"/>
+      <xs:enumeration value="neq"/>
+      <xs:enumeration value="gt"/>
+      <xs:enumeration value="lt"/>
+      <xs:enumeration value="gte"/>
+      <xs:enumeration value="lte"/>
+      <xs:enumeration value="contains"/>
+      <xs:enumeration value="notContains"/>
+      <xs:enumeration value="startsWith"/>
+      <xs:enumeration value="endsWith"/>
+      <xs:enumeration value="isEmpty"/>
+      <xs:enumeration value="isNotEmpty"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -172,6 +230,31 @@
       <xs:enumeration value="oneFormatted"/>
     </xs:restriction>
   </xs:simpleType>
+
+  <xs:simpleType name="ReplaceScopeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="allColumns"/>
+      <xs:enumeration value="oneColumn"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ReplaceMatchModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="wholeCell"/>
+      <xs:enumeration value="substring"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="PairListType">
+    <xs:sequence>
+      <xs:element name="pair" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="from" type="xs:string" use="required"/>
+          <xs:attribute name="to" type="xs:string" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
 
   <xs:complexType name="IntegrityType">
     <!-- algorithm="none" + empty hash when crypto.subtle is unavailable (e.g. non-secure context) -->

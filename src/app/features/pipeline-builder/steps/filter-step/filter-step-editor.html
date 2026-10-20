@@ -1,0 +1,77 @@
+<div class="field">
+  <label for="filter-mode">Mode</label>
+  <select id="filter-mode" [value]="draftMode()" (change)="draftMode.set($any($event.target).value)">
+    <option value="column">Based on one column</option>
+    <option value="expression">Based on a formula (if)</option>
+  </select>
+</div>
+
+@if (draftMode() === 'column') {
+  <div class="field-row">
+    <div class="field">
+      <label for="filter-column">Column</label>
+      <select id="filter-column" [value]="draftColumn()" (change)="onColumnChange($any($event.target).value)">
+        <option value="" disabled>Choose a column</option>
+        @for (col of availableColumnNames(); track col) {
+          <option [value]="col">{{ col }}</option>
+        }
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-operator">Keep rows where the value</label>
+      <select id="filter-operator" [value]="draftOperator()" (change)="draftOperator.set($any($event.target).value)">
+        @for (op of availableOperators(); track op) {
+          <option [value]="op">{{ operatorLabels[op] }}</option>
+        }
+      </select>
+    </div>
+    @if (showCompareValue()) {
+      <div class="field">
+        <label for="filter-value">Value</label>
+        <input id="filter-value" type="text" [value]="draftCompareValue()" (input)="draftCompareValue.set($any($event.target).value)" />
+      </div>
+    }
+  </div>
+  @if (showCaseSensitive()) {
+    <div class="field">
+      <label class="checkbox-label">
+        <input type="checkbox" [checked]="draftCaseSensitive()" (change)="draftCaseSensitive.set($any($event.target).checked)" />
+        Case-sensitive
+      </label>
+    </div>
+  }
+} @else {
+  <div class="field expression-field">
+    <label for="filter-expression">Keep rows where this is true</label>
+    <textarea
+      #exprTextarea
+      id="filter-expression"
+      rows="2"
+      [value]="draftExpression()"
+      (input)="onExpressionInput($event)"
+      placeholder="e.g. price > 100 && active"
+    ></textarea>
+    @if (suggestions().length) {
+      <ul class="suggestion-list">
+        @for (s of suggestions(); track s.label + s.kind) {
+          <li>
+            <button type="button" (click)="pickSuggestion(s)">
+              <span class="suggestion-kind">{{ s.kind }}</span> {{ s.label }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    <p class="field-hint">Columns: {{ availableColumnNames().join(', ') || '(none)' }}.</p>
+  </div>
+}
+
+@if (expressionError()) {
+  <p class="error">{{ expressionError() }}</p>
+}
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

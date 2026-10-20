@@ -1,0 +1,13 @@
+.pairs-scroll {
+  max-height: 260px;
+}
+
+.pairs-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+td input {
+  width: 100%;
+}

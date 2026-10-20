@@ -6,6 +6,9 @@ import { ExecutedStep, PipelineRunResult, StepDiagnostics } from '../models/pipe
 import { DeriveService } from './derive.service';
 import { JoinService } from './join.service';
 import { AggregateService } from './aggregate.service';
+import { SelectColumnsService } from './select-columns.service';
+import { FilterService } from './filter.service';
+import { ReplaceService } from './replace.service';
 
 interface StepRunOutcome {
   output: Table;
@@ -26,7 +29,10 @@ export class PipelineRunnerService {
   constructor(
     private readonly deriveService: DeriveService,
     private readonly joinService: JoinService,
-    private readonly aggregateService: AggregateService
+    private readonly aggregateService: AggregateService,
+    private readonly selectColumnsService: SelectColumnsService,
+    private readonly filterService: FilterService,
+    private readonly replaceService: ReplaceService
   ) {}
 
   run(sources: Source[], steps: Step[]): PipelineRunResult {
@@ -118,6 +124,32 @@ export class PipelineRunnerService {
 
       const output = this.joinService.execute(left, right, step.leftKeys, step.rightKeys, step.joinType);
       return { output, diagnostics };
+    }
+
+    if (step.type === 'selectColumns') {
+      const input = tables.get(refKey(step.input))!;
+      const output = this.selectColumnsService.execute(input, step);
+      return { output };
+    }
+
+    if (step.type === 'filter') {
+      const input = tables.get(refKey(step.input))!;
+      const unconfigured = step.mode === 'column' ? !step.column : !step.expression.trim();
+      if (unconfigured) return { output: emptyTable(), blocked: true };
+      const result = this.filterService.execute(input, step);
+      return {
+        output: result.output,
+        quarantine: result.excluded,
+        diagnostics: { excludedRowCount: result.excluded.rows.length }
+      };
+    }
+
+    if (step.type === 'replace') {
+      const input = tables.get(refKey(step.input))!;
+      const unconfigured = !step.pairs.length || (step.scope === 'oneColumn' && !step.column);
+      if (unconfigured) return { output: emptyTable(), blocked: true };
+      const result = this.replaceService.execute(input, step);
+      return { output: result.output, diagnostics: { cellsChanged: result.cellsChanged } };
     }
 
     // aggregate

@@ -4,7 +4,7 @@
   graduates to its own /tools/<slug>/ page — add a <url> entry here when that happens, and
   drop the corresponding anchor reliance from the hub's copy.
 
-  transpose-csv is deliberately not listed yet: no Transpose step exists in the workspace,
+  transposed-csv is deliberately not listed yet: no Transpose step exists in the workspace,
   and shipping the page before the feature would be exactly the thin/bait-and-switch content
   this sitemap is meant to avoid. Add it once the feature ships.
 -->

@@ -17,7 +17,8 @@ export type AnalyticsEvent =
   | 'recipe_saved'
   | 'license_purchase_clicked'
   | 'license_key_activated'
-  | 'pwa_installed';
+  | 'pwa_installed'
+  | 'begin_checkout';
 
 declare global {
   interface Window {
@@ -52,7 +53,7 @@ export class AnalyticsService {
     this.loadGtag();
   }
 
-  trackEvent(name: AnalyticsEvent, params?: Record<string, string>): void {
+  trackEvent(name: AnalyticsEvent, params?: Record<string, string | number>): void {
     if (this.consent.choice() !== 'granted' || !window.gtag) return;
     window.gtag('event', name, params);
   }

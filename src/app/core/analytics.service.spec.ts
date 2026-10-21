@@ -58,4 +58,15 @@ describe('AnalyticsService', () => {
 
     expect(gtagSpy).toHaveBeenCalledWith('event', 'recipe_downloaded', undefined);
   });
+
+  it('forwards numeric event params (e.g. a checkout value) unchanged', () => {
+    const consent = new ConsentService();
+    consent.grant();
+    const svc = new AnalyticsService(consent);
+    const gtagSpy = vi.spyOn(window, 'gtag' as never);
+
+    svc.trackEvent('begin_checkout', { currency: 'GBP', value: 39, plan: 'annual' });
+
+    expect(gtagSpy).toHaveBeenCalledWith('event', 'begin_checkout', { currency: 'GBP', value: 39, plan: 'annual' });
+  });
 });

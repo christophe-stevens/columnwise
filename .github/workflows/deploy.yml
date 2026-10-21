@@ -38,6 +38,23 @@ jobs:
       - name: Trust the server's host key
         run: ssh-keyscan -p "${{ secrets.DEPLOY_PORT }}" "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
+      - name: Cache-bust landing static assets
+        # The server sends styles.css/*.js with `Cache-Control: immutable, max-age=31536000`
+        # (right for the Angular app's hashed chunk filenames, wrong here: these filenames
+        # never change, so a browser that cached an old version keeps it for up to a year
+        # after a deploy changes the file). Appending the commit SHA as a query string makes
+        # each deploy's asset URL unique, so there's a new cache entry to fetch every time.
+        run: |
+          SHA=$(git rev-parse --short HEAD)
+          find landing -name '*.html' -exec sed -i \
+            -e "s/styles\.css\"/styles.css?v=${SHA}\"/g" \
+            -e "s/dev-link-fix\.js\"/dev-link-fix.js?v=${SHA}\"/g" \
+            -e "s/consent\.js\"/consent.js?v=${SHA}\"/g" \
+            -e "s/app\.js\"/app.js?v=${SHA}\"/g" \
+            -e "s/video-offline\.js\"/video-offline.js?v=${SHA}\"/g" \
+            -e "s/checkout-tracking\.js\"/checkout-tracking.js?v=${SHA}\"/g" \
+            {} +
+
       - name: Deploy the landing site
         run: |
           rsync -avz --exclude='.git*' \

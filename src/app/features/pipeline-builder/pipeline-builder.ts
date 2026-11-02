@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { Cardinality, DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../../data/models/step.model';
+import { Cardinality, DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep } from '../../data/models/step.model';
 import { defaultInputRef, listAvailableInputs, refEquals } from '../../data/engine/resolve-input';
 import { generateId } from '../../data/util/id';
 import { PendingTemplateService } from '../../core/pending-template.service';
@@ -47,6 +47,9 @@ export class PipelineBuilder {
         case 'key-check':
           // Strictest assertion — most likely to immediately surface a duplicate-key warning.
           this.addJoinStep('one-to-one');
+          break;
+        case 'dedupe':
+          this.addDedupeStep();
           break;
       }
       this.pendingTemplate.clear();
@@ -146,6 +149,17 @@ export class PipelineBuilder {
       caseSensitive: true,
       pairs: [{ from: '', to: '' }]
     };
+    this.store.addStep(step);
+    this.store.selectedStepId.set(step.id);
+  }
+
+  protected addDedupeStep(): void {
+    if (this.atFreeStepLimit()) return;
+    const input = defaultInputRef(this.store.sources(), this.store.steps());
+    if (!input) return;
+    // Exact-duplicate removal works immediately with no further setup, so the step is useful
+    // the moment it's added; narrowing the comparison is an opt-in refinement.
+    const step: DedupeStep = { id: generateId(), type: 'dedupe', input, compareMode: 'allColumns', columns: [], keep: 'first' };
     this.store.addStep(step);
     this.store.selectedStepId.set(step.id);
   }

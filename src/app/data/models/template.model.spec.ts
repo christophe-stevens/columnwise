@@ -7,6 +7,7 @@ describe('parseTemplateParam', () => {
     expect(parseTemplateParam('split')).toBe('split');
     expect(parseTemplateParam('aggregate')).toBe('aggregate');
     expect(parseTemplateParam('key-check')).toBe('key-check');
+    expect(parseTemplateParam('dedupe')).toBe('dedupe');
   });
 
   it('returns null for missing, empty, or unknown values, never throws', () => {
@@ -27,6 +28,7 @@ describe('requiredSourceCount', () => {
     expect(requiredSourceCount('split')).toBe(1);
     expect(requiredSourceCount('aggregate')).toBe(1);
     expect(requiredSourceCount('key-check')).toBe(1);
+    expect(requiredSourceCount('dedupe')).toBe(1);
   });
 });
 

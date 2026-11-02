@@ -43,6 +43,9 @@
         @case ('replace') {
           <app-replace-step-editor [step]="asReplace()" />
         }
+        @case ('dedupe') {
+          <app-dedupe-step-editor [step]="asDedupe()" />
+        }
       }
     </div>
   }

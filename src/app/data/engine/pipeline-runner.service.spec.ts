@@ -6,10 +6,11 @@ import { AggregateService } from './aggregate.service';
 import { SelectColumnsService } from './select-columns.service';
 import { FilterService } from './filter.service';
 import { ReplaceService } from './replace.service';
+import { DedupeService } from './dedupe.service';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
 import { Source } from '../models/source.model';
-import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep } from '../models/step.model';
 
 function makeRunner(): PipelineRunnerService {
   return new PipelineRunnerService(
@@ -18,7 +19,8 @@ function makeRunner(): PipelineRunnerService {
     new AggregateService(),
     new SelectColumnsService(),
     new FilterService(new ExpressionEvaluatorService(), new TypeInferenceService()),
-    new ReplaceService(new TypeInferenceService())
+    new ReplaceService(new TypeInferenceService()),
+    new DedupeService()
   );
 }
 
@@ -315,6 +317,39 @@ describe('PipelineRunnerService', () => {
       pairs: []
     };
     const result = runner.run([ordersSource()], [replace]);
+    expect(result.steps.get('s1')!.blocked).toBe(true);
+  });
+
+  it('runs a dedupe step, sending removed duplicates to the quarantine slot', () => {
+    const runner = makeRunner();
+    const source = ordersSource();
+    source.table.rows.push([{ raw: '1', value: 1 }, { raw: '', value: null }, { raw: '9', value: 9 }]);
+    const dedupe: DedupeStep = {
+      id: 's1',
+      type: 'dedupe',
+      input: { kind: 'source', sourceId: 'src1' },
+      compareMode: 'onlyThese',
+      columns: ['custId'],
+      keep: 'mostComplete'
+    };
+    const result = runner.run([source], [dedupe]);
+    const executed = result.steps.get('s1')!;
+    expect(executed.output.rows.map((r) => r[1].raw)).toEqual(['10', '5']);
+    expect(executed.quarantine!.rows.length).toBe(1);
+    expect(executed.diagnostics).toEqual({ removedRowCount: 1, duplicateGroupCount: 1 });
+  });
+
+  it('blocks a dedupe step that compares no columns', () => {
+    const runner = makeRunner();
+    const dedupe: DedupeStep = {
+      id: 's1',
+      type: 'dedupe',
+      input: { kind: 'source', sourceId: 'src1' },
+      compareMode: 'onlyThese',
+      columns: [],
+      keep: 'first'
+    };
+    const result = runner.run([ordersSource()], [dedupe]);
     expect(result.steps.get('s1')!.blocked).toBe(true);
   });
 

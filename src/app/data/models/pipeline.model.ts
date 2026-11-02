@@ -38,15 +38,27 @@ export interface ReplaceDiagnostics {
   cellsChanged: number;
 }
 
-export type StepDiagnostics = JoinDiagnostics | DeriveDiagnostics | FilterDiagnostics | ReplaceDiagnostics;
+export interface DedupeDiagnostics {
+  /** Rows removed as duplicates (kept inspectable in the step's quarantine slot). */
+  removedRowCount: number;
+  /** Distinct row identities that occurred more than once. */
+  duplicateGroupCount: number;
+}
+
+export type StepDiagnostics =
+  | JoinDiagnostics
+  | DeriveDiagnostics
+  | FilterDiagnostics
+  | ReplaceDiagnostics
+  | DedupeDiagnostics;
 
 export interface ExecutedStep {
   stepId: string;
   output: Table;
   diagnostics?: StepDiagnostics;
   /** Rows excluded by this step, kept inspectable rather than silently dropped: derive (the
-   *  expression failed to evaluate, when quarantineOnError is set) or filter (the row didn't
-   *  match). */
+   *  expression failed to evaluate, when quarantineOnError is set), filter (the row didn't
+   *  match) or dedupe (the row duplicated the one that was kept). */
   quarantine?: Table;
   /** Set when this step (or an upstream step it depends on) could not run. */
   error?: string;

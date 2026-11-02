@@ -114,7 +114,22 @@ export interface ReplaceStep extends StepBase {
   pairs: ReplacePair[];
 }
 
-export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep;
+/** Which columns decide whether two rows are "the same row". */
+export type DedupeCompareMode = 'allColumns' | 'allExcept' | 'onlyThese';
+/** Which row of a duplicate group survives. Completeness is counted over the columns that are
+ *  *not* compared — the compared ones are identical across the group by definition. */
+export type DedupeKeep = 'first' | 'mostComplete' | 'leastComplete';
+
+export interface DedupeStep extends StepBase {
+  type: 'dedupe';
+  input: StepInputRef;
+  compareMode: DedupeCompareMode;
+  /** Columns left out of (allExcept) or making up (onlyThese) the comparison; unused for allColumns. */
+  columns: string[];
+  keep: DedupeKeep;
+}
+
+export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep;
 
 export function stepInputs(step: Step): StepInputRef[] {
   switch (step.type) {
@@ -123,6 +138,7 @@ export function stepInputs(step: Step): StepInputRef[] {
     case 'selectColumns':
     case 'filter':
     case 'replace':
+    case 'dedupe':
       return [step.input];
     case 'join':
       return [step.left, step.right];

@@ -7,6 +7,9 @@ import {
   AggregateStep,
   Cardinality,
   CiDisplay,
+  DedupeCompareMode,
+  DedupeKeep,
+  DedupeStep,
   DeriveStep,
   FilterOperator,
   FilterStep,
@@ -26,7 +29,9 @@ import { integrityPayload } from './xml-serializer.service';
 export class XmlParseError extends Error {}
 
 const COLUMN_TYPES = ['numeric', 'date', 'boolean', 'string'] as const;
-const STEP_TYPES = ['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace'] as const;
+const STEP_TYPES = ['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe'] as const;
+const DEDUPE_COMPARE_MODES: readonly DedupeCompareMode[] = ['allColumns', 'allExcept', 'onlyThese'];
+const DEDUPE_KEEPS: readonly DedupeKeep[] = ['first', 'mostComplete', 'leastComplete'];
 const DERIVE_MODES = ['newColumn', 'transformInPlace'] as const;
 const SELECT_MODES = ['keep', 'drop'] as const;
 const REPLACE_SCOPES: readonly ReplaceScope[] = ['allColumns', 'oneColumn'];
@@ -202,6 +207,16 @@ function parseStep(stepEl: Element, declaredIds: Set<string>): Step {
     const caseSensitive = requireAttr(stepEl, 'caseSensitive', `step ${id}`) === 'true';
     const pairs = parsePairList(requireChild(stepEl, 'pairs'), `step ${id}`);
     const step: ReplaceStep = { id, name, type, input, scope, column, matchMode, caseSensitive, pairs };
+    return step;
+  }
+
+  if (type === 'dedupe') {
+    const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
+    assertRefResolves(input, declaredIds, `step ${id} input`);
+    const compareMode = requireEnum(stepEl, 'compareMode', DEDUPE_COMPARE_MODES, `step ${id}`);
+    const keep = requireEnum(stepEl, 'keep', DEDUPE_KEEPS, `step ${id}`);
+    const columns = parseNameList(requireChild(stepEl, 'columns'), 'column');
+    const step: DedupeStep = { id, name, type, input, compareMode, columns, keep };
     return step;
   }
 

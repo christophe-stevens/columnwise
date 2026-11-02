@@ -1,6 +1,6 @@
-export type TemplateKind = 'merge' | 'split' | 'aggregate' | 'key-check';
+export type TemplateKind = 'merge' | 'split' | 'aggregate' | 'key-check' | 'dedupe';
 
-const VALID_KINDS: readonly TemplateKind[] = ['merge', 'split', 'aggregate', 'key-check'];
+const VALID_KINDS: readonly TemplateKind[] = ['merge', 'split', 'aggregate', 'key-check', 'dedupe'];
 
 /** Unknown/typo values are silently ignored (return null) — a bad ?template= param should
  *  never crash the workspace, just fail to preconfigure anything. */
@@ -34,5 +34,6 @@ export const TEMPLATE_BANNER_TEXT: Record<TemplateKind, string> = {
   merge: 'Add two files to get started; we’ll set up your merge step for you.',
   split: 'Add a file to get started; we’ll set up a derive step for you.',
   aggregate: 'Add a file to get started; we’ll set up a group-by step for you.',
-  'key-check': 'Add a file to get started; we’ll set up a duplicate-key check for you.'
+  'key-check': 'Add a file to get started; we’ll set up a duplicate-key check for you.',
+  dedupe: 'Add a file to get started; we’ll set up a remove-duplicates step for you.'
 };

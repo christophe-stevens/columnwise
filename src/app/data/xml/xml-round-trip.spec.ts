@@ -3,7 +3,7 @@ import { XmlSerializerService } from './xml-serializer.service';
 import { XmlParserService, XmlParseError } from './xml-parser.service';
 import { HashService } from './hash.service';
 import { Pipeline } from '../models/pipeline.model';
-import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep } from '../models/step.model';
 
 function buildSamplePipeline(): Pipeline {
   const derive: DeriveStep = {
@@ -68,6 +68,15 @@ function buildSamplePipeline(): Pipeline {
     pairs: [{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]
   };
 
+  const dedupe: DedupeStep = {
+    id: 's7',
+    type: 'dedupe',
+    input: { kind: 'step', stepId: 's6' },
+    compareMode: 'allExcept',
+    columns: ['total_sum'],
+    keep: 'mostComplete'
+  };
+
   return {
     id: 'pl-1',
     version: '1.0',
@@ -96,7 +105,7 @@ function buildSamplePipeline(): Pipeline {
         ]
       }
     ],
-    steps: [derive, join, aggregate, selectColumns, filter, replace]
+    steps: [derive, join, aggregate, selectColumns, filter, replace, dedupe]
   };
 }
 
@@ -116,7 +125,7 @@ describe('XML round trip', () => {
     expect(doc.querySelector('parsererror')).toBeNull();
     expect(doc.documentElement.tagName).toBe('columnwisePipeline');
     expect(doc.querySelectorAll('source').length).toBe(2);
-    expect(doc.querySelectorAll('step').length).toBe(6);
+    expect(doc.querySelectorAll('step').length).toBe(7);
     expect(doc.querySelector('integrity')).not.toBeNull();
   });
 
@@ -128,7 +137,7 @@ describe('XML round trip', () => {
 
   it('preserves step order and per-step-type fields exactly', () => {
     const reparsed = parser.parse(xml);
-    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace']);
+    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe']);
 
     const derive = reparsed.steps[0] as DeriveStep;
     expect(derive.expression).toBe('ROUND(price * qty, 2)');
@@ -154,6 +163,11 @@ describe('XML round trip', () => {
     const replace = reparsed.steps[5] as ReplaceStep;
     expect(replace.pairs).toEqual([{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]);
     expect(replace.matchMode).toBe('wholeCell');
+
+    const dedupe = reparsed.steps[6] as DedupeStep;
+    expect(dedupe.compareMode).toBe('allExcept');
+    expect(dedupe.columns).toEqual(['total_sum']);
+    expect(dedupe.keep).toBe('mostComplete');
   });
 
   it('rejects malformed XML', () => {

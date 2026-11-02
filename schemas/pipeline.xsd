@@ -15,6 +15,9 @@
                        expression meaningful only when filterMode="expression")
     - type="replace"  requires scope, column, matchMode, caseSensitive, and at least one <pairs><pair>
                        (column meaningful only when scope="oneColumn")
+    - type="dedupe"   requires compareMode, keep and <columns>
+                       (<columns> lists the excluded columns for compareMode="allExcept", the
+                       compared columns for compareMode="onlyThese", and is ignored for "allColumns")
 -->
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
 
@@ -92,7 +95,7 @@
       <!-- aggregate -->
       <xs:element name="groupBy" type="ColumnListType" minOccurs="0"/>
       <xs:element name="metric" type="MetricType" minOccurs="0" maxOccurs="unbounded"/>
-      <!-- selectColumns -->
+      <!-- selectColumns, dedupe -->
       <xs:element name="columns" type="ColumnListType" minOccurs="0"/>
       <!-- replace -->
       <xs:element name="pairs" type="PairListType" minOccurs="0"/>
@@ -129,6 +132,10 @@
     <!-- replace -->
     <xs:attribute name="scope" type="ReplaceScopeEnum" use="optional"/>
     <xs:attribute name="matchMode" type="ReplaceMatchModeEnum" use="optional"/>
+
+    <!-- dedupe -->
+    <xs:attribute name="compareMode" type="DedupeCompareModeEnum" use="optional"/>
+    <xs:attribute name="keep" type="DedupeKeepEnum" use="optional"/>
   </xs:complexType>
 
   <xs:simpleType name="StepTypeEnum">
@@ -139,6 +146,23 @@
       <xs:enumeration value="selectColumns"/>
       <xs:enumeration value="filter"/>
       <xs:enumeration value="replace"/>
+      <xs:enumeration value="dedupe"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DedupeCompareModeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="allColumns"/>
+      <xs:enumeration value="allExcept"/>
+      <xs:enumeration value="onlyThese"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DedupeKeepEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="first"/>
+      <xs:enumeration value="mostComplete"/>
+      <xs:enumeration value="leastComplete"/>
     </xs:restriction>
   </xs:simpleType>
 

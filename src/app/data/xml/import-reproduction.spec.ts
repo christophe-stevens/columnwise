@@ -9,6 +9,7 @@ import { AggregateService } from '../engine/aggregate.service';
 import { SelectColumnsService } from '../engine/select-columns.service';
 import { FilterService } from '../engine/filter.service';
 import { ReplaceService } from '../engine/replace.service';
+import { DedupeService } from '../engine/dedupe.service';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
 import { reattachSource } from '../parsing/reattach-source';
@@ -50,7 +51,8 @@ function makeRunner(): PipelineRunnerService {
     new AggregateService(),
     new SelectColumnsService(),
     new FilterService(new ExpressionEvaluatorService(), new TypeInferenceService()),
-    new ReplaceService(new TypeInferenceService())
+    new ReplaceService(new TypeInferenceService()),
+    new DedupeService()
   );
 }
 

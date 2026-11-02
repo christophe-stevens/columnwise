@@ -1,16 +1,25 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { AggregateStep, DeriveStep, FilterStep, JoinStep, ReplaceStep, SelectColumnsStep, Step } from '../../data/models/step.model';
+import { AggregateStep, DedupeStep, DeriveStep, FilterStep, JoinStep, ReplaceStep, SelectColumnsStep, Step } from '../../data/models/step.model';
 import { DeriveStepEditor } from './steps/derive-step/derive-step-editor';
 import { JoinStepEditor } from './steps/join-step/join-step-editor';
 import { AggregateStepEditor } from './steps/aggregate-step/aggregate-step-editor';
 import { SelectColumnsStepEditor } from './steps/select-columns-step/select-columns-step-editor';
 import { FilterStepEditor } from './steps/filter-step/filter-step-editor';
 import { ReplaceStepEditor } from './steps/replace-step/replace-step-editor';
+import { DedupeStepEditor } from './steps/dedupe-step/dedupe-step-editor';
 
 @Component({
   selector: 'app-step-list-item',
-  imports: [DeriveStepEditor, JoinStepEditor, AggregateStepEditor, SelectColumnsStepEditor, FilterStepEditor, ReplaceStepEditor],
+  imports: [
+    DeriveStepEditor,
+    JoinStepEditor,
+    AggregateStepEditor,
+    SelectColumnsStepEditor,
+    FilterStepEditor,
+    ReplaceStepEditor,
+    DedupeStepEditor
+  ],
   templateUrl: './step-list-item.html',
   styleUrl: './step-list-item.css'
 })
@@ -54,6 +63,11 @@ export class StepListItem {
     if (s.type === 'replace') {
       return `Replace ${s.pairs.length} value(s) in ${s.scope === 'oneColumn' ? s.column || '…' : 'all columns'}`;
     }
+    if (s.type === 'dedupe') {
+      if (s.compareMode === 'allColumns') return 'Remove exact duplicate rows';
+      if (s.compareMode === 'onlyThese') return `Remove duplicates on ${s.columns.join(', ') || '…'}`;
+      return `Remove duplicates on all columns except ${s.columns.length}`;
+    }
     return s.groupBy.length ? `Group by ${s.groupBy.join(', ')}` : 'No group-by set';
   }
 
@@ -86,5 +100,9 @@ export class StepListItem {
 
   protected asReplace(): ReplaceStep {
     return this.step() as ReplaceStep;
+  }
+
+  protected asDedupe(): DedupeStep {
+    return this.step() as DedupeStep;
   }
 }

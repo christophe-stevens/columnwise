@@ -121,6 +121,11 @@ function buildStep(doc: Document, step: Step): Element {
     el.setAttribute('matchMode', step.matchMode);
     el.setAttribute('caseSensitive', String(step.caseSensitive));
     el.appendChild(buildPairList(doc, step.pairs));
+  } else if (step.type === 'dedupe') {
+    el.setAttribute('input', refKey(step.input));
+    el.setAttribute('compareMode', step.compareMode);
+    el.setAttribute('keep', step.keep);
+    el.appendChild(buildColumnList(doc, 'columns', step.columns));
   } else {
     el.setAttribute('input', refKey(step.input));
     el.appendChild(buildColumnList(doc, 'groupBy', step.groupBy));

@@ -1,0 +1,48 @@
+<div class="field">
+  <label for="dedupe-compare-mode">Rows count as duplicates when they match on</label>
+  <select id="dedupe-compare-mode" [value]="draftCompareMode()" (change)="draftCompareMode.set($any($event.target).value)">
+    <option value="allColumns">All columns (exact duplicate rows)</option>
+    <option value="allExcept">All columns except the ones ticked below</option>
+    <option value="onlyThese">Only the columns ticked below</option>
+  </select>
+</div>
+
+@if (draftCompareMode() !== 'allColumns') {
+  <div class="field">
+    <label>{{ draftCompareMode() === 'onlyThese' ? 'Compare on' : 'Ignore when comparing' }}</label>
+    <div class="checkbox-list">
+      @for (col of availableColumns(); track col) {
+        <label class="checkbox-label">
+          <input type="checkbox" [checked]="draftColumns().includes(col)" (change)="toggleColumn(col, $any($event.target).checked)" />
+          {{ col }}
+        </label>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="dedupe-keep">From each group of duplicates, keep</label>
+    <select id="dedupe-keep" [value]="draftKeep()" (change)="draftKeep.set($any($event.target).value)">
+      <option value="first">The first row</option>
+      <option value="mostComplete">The most complete row (fewest empty cells)</option>
+      <option value="leastComplete">The least complete row (most empty cells)</option>
+    </select>
+    @if (draftKeep() !== 'first') {
+      <p class="field-hint">Completeness is counted over the columns that aren’t compared. Ties go to the earliest row.</p>
+    }
+  </div>
+} @else {
+  <p class="field-hint">Rows must match in every column, so they’re identical — the first copy is kept.</p>
+}
+
+@if (diagnostics(); as d) {
+  <p class="field-hint">
+    {{ d.removedRowCount.toLocaleString() }} duplicate row(s) removed from {{ d.duplicateGroupCount.toLocaleString() }} group(s). Removed rows are kept in this step’s quarantine.
+  </p>
+}
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+<div class="preview-wrap">
+  <app-step-preview [step]="step()" />
+</div>

@@ -15,6 +15,7 @@ const TASKS: readonly Task[] = [
   { kind: 'split', title: 'Tidy a messy export', description: 'Clean up a column, or split one column into several.' },
   { kind: 'aggregate', title: 'Summarise by group', description: 'Totals, counts or averages grouped by a column.' },
   { kind: 'key-check', title: 'Check for duplicates', description: 'Find rows that share the same ID when they shouldn’t.' },
+  { kind: 'dedupe', title: 'Remove duplicates', description: 'Drop repeated rows, keeping the most complete copy of each.' },
   { kind: null, title: 'Convert a file', description: 'Turn a CSV into Excel, or the other way round. No setup needed.' }
 ];
 

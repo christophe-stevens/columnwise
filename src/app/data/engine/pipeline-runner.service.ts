@@ -9,6 +9,7 @@ import { AggregateService } from './aggregate.service';
 import { SelectColumnsService } from './select-columns.service';
 import { FilterService } from './filter.service';
 import { ReplaceService } from './replace.service';
+import { DedupeService, comparedColumnIndexes } from './dedupe.service';
 
 interface StepRunOutcome {
   output: Table;
@@ -32,7 +33,8 @@ export class PipelineRunnerService {
     private readonly aggregateService: AggregateService,
     private readonly selectColumnsService: SelectColumnsService,
     private readonly filterService: FilterService,
-    private readonly replaceService: ReplaceService
+    private readonly replaceService: ReplaceService,
+    private readonly dedupeService: DedupeService
   ) {}
 
   run(sources: Source[], steps: Step[]): PipelineRunResult {
@@ -150,6 +152,19 @@ export class PipelineRunnerService {
       if (unconfigured) return { output: emptyTable(), blocked: true };
       const result = this.replaceService.execute(input, step);
       return { output: result.output, diagnostics: { cellsChanged: result.cellsChanged } };
+    }
+
+    if (step.type === 'dedupe') {
+      const input = tables.get(refKey(step.input))!;
+      // "Only these" with nothing ticked (or "all except" with everything ticked) compares no
+      // columns, which would collapse the whole table into one row — treat it as unconfigured.
+      if (input.columns.length && !comparedColumnIndexes(input, step).length) return { output: emptyTable(), blocked: true };
+      const result = this.dedupeService.execute(input, step);
+      return {
+        output: result.output,
+        quarantine: result.removed,
+        diagnostics: { removedRowCount: result.removed.rows.length, duplicateGroupCount: result.duplicateGroupCount }
+      };
     }
 
     // aggregate

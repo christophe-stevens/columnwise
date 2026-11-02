@@ -43,6 +43,8 @@ export interface DedupeDiagnostics {
   removedRowCount: number;
   /** Distinct row identities that occurred more than once. */
   duplicateGroupCount: number;
+  /** Rows kept as-is because a key column was blank (only-these-columns mode). */
+  blankKeyRowCount: number;
 }
 
 export type StepDiagnostics =

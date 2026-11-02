@@ -127,6 +127,8 @@ export interface DedupeStep extends StepBase {
   /** Columns left out of (allExcept) or making up (onlyThese) the comparison; unused for allColumns. */
   columns: string[];
   keep: DedupeKeep;
+  /** When true, compared values match regardless of letter case and leading/trailing spaces. */
+  ignoreCaseAndSpaces: boolean;
 }
 
 export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep;

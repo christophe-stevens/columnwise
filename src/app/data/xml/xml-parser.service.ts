@@ -216,7 +216,9 @@ function parseStep(stepEl: Element, declaredIds: Set<string>): Step {
     const compareMode = requireEnum(stepEl, 'compareMode', DEDUPE_COMPARE_MODES, `step ${id}`);
     const keep = requireEnum(stepEl, 'keep', DEDUPE_KEEPS, `step ${id}`);
     const columns = parseNameList(requireChild(stepEl, 'columns'), 'column');
-    const step: DedupeStep = { id, name, type, input, compareMode, columns, keep };
+    // Optional so specs exported before the option existed still reproduce: they matched exactly.
+    const ignoreCaseAndSpaces = stepEl.getAttribute('ignoreCaseAndSpaces') === 'true';
+    const step: DedupeStep = { id, name, type, input, compareMode, columns, keep, ignoreCaseAndSpaces };
     return step;
   }
 

@@ -159,7 +159,15 @@ export class PipelineBuilder {
     if (!input) return;
     // Exact-duplicate removal works immediately with no further setup, so the step is useful
     // the moment it's added; narrowing the comparison is an opt-in refinement.
-    const step: DedupeStep = { id: generateId(), type: 'dedupe', input, compareMode: 'allColumns', columns: [], keep: 'first' };
+    const step: DedupeStep = {
+      id: generateId(),
+      type: 'dedupe',
+      input,
+      compareMode: 'allColumns',
+      columns: [],
+      keep: 'first',
+      ignoreCaseAndSpaces: true
+    };
     this.store.addStep(step);
     this.store.selectedStepId.set(step.id);
   }

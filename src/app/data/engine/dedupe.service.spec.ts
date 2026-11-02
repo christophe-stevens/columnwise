@@ -22,6 +22,7 @@ function step(overrides: Partial<DedupeStep>): DedupeStep {
     compareMode: 'allColumns',
     columns: [],
     keep: 'first',
+    ignoreCaseAndSpaces: false,
     ...overrides
   };
 }
@@ -47,7 +48,7 @@ describe('DedupeService', () => {
     expect(result.duplicateGroupCount).toBe(1);
   });
 
-  it('compares raw text exactly (case and whitespace count)', () => {
+  it('compares raw text exactly when ignoreCaseAndSpaces is off', () => {
     const input = table([
       ['1', 'a@x', '', ''],
       ['1', 'A@x', '', ''],
@@ -129,6 +130,75 @@ describe('DedupeService', () => {
     ]);
     const result = service.execute(input, step({ compareMode: 'onlyThese', columns: ['id', 'renamed_away'] }));
     expect(result.output.rows.length).toBe(1);
+  });
+
+  it('ignoreCaseAndSpaces matches values that differ only in case or surrounding spaces', () => {
+    const input = table([
+      ['1', 'John@X.com', '555', ''],
+      ['2', ' john@x.com  ', '', ''],
+      ['3', 'jo hn@x.com', '', '']
+    ]);
+    const result = service.execute(input, step({ compareMode: 'onlyThese', columns: ['email'], ignoreCaseAndSpaces: true }));
+    expect(raws(result.output).map((r) => r[0])).toEqual(['1', '3']);
+    // The kept row's original text is untouched — normalisation is for matching only.
+    expect(raws(result.output)[0][1]).toBe('John@X.com');
+  });
+
+  it('never merges rows whose key is blank in only-these-columns mode', () => {
+    const input = table([
+      ['1', '', '555', ''],
+      ['2', '  ', '', ''],
+      ['3', '', '', 'York'],
+      ['4', 'a@x', '', ''],
+      ['5', 'a@x', '', '']
+    ]);
+    const result = service.execute(input, step({ compareMode: 'onlyThese', columns: ['email'] }));
+    expect(raws(result.output).map((r) => r[0])).toEqual(['1', '2', '3', '4']);
+    expect(result.blankKeyRowCount).toBe(3);
+    expect(result.duplicateGroupCount).toBe(1);
+  });
+
+  it('treats a row as having a blank key if any one key column is blank', () => {
+    const input = table([
+      ['Ada', '', '1815-12-10', ''],
+      ['Ada', '', '', ''],
+      ['Ada', '', '', '']
+    ]);
+    const result = service.execute(input, step({ compareMode: 'onlyThese', columns: ['id', 'phone'] }));
+    expect(result.output.rows.length).toBe(3);
+    expect(result.blankKeyRowCount).toBe(2);
+  });
+
+  it('still removes exact duplicate rows that contain blank cells in all-columns mode', () => {
+    const input = table([
+      ['1', '', '', ''],
+      ['1', '', '', '']
+    ]);
+    expect(service.execute(input, step({})).output.rows.length).toBe(1);
+  });
+
+  it('supports a multi-column key such as name + date of birth', () => {
+    // Columns reused as: id=name, email=dob.
+    const input = table([
+      ['Ada Lovelace', '1815-12-10', '', 'London'],
+      ['Ada Lovelace', '1815-12-11', '', ''],
+      ['Ada Lovelace', '1815-12-10', '555', 'London'],
+      ['Grace Hopper', '1815-12-10', '', '']
+    ]);
+    const result = service.execute(input, step({ compareMode: 'onlyThese', columns: ['id', 'email'], keep: 'mostComplete' }));
+    expect(raws(result.output)).toEqual([
+      ['Ada Lovelace', '1815-12-11', '', ''],
+      ['Ada Lovelace', '1815-12-10', '555', 'London'],
+      ['Grace Hopper', '1815-12-10', '', '']
+    ]);
+  });
+
+  it('does not confuse key values that contain the separator-like characters', () => {
+    const input = table([
+      ['a","b', 'c', '', ''],
+      ['a', '","b","c', '', '']
+    ]);
+    expect(service.execute(input, step({ compareMode: 'onlyThese', columns: ['id', 'email'] })).output.rows.length).toBe(2);
   });
 
   it('leaves a table with no duplicates untouched', () => {

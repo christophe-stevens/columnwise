@@ -64,7 +64,7 @@
     { "@type": "HowToStep", "name": "Load your file", "text": "Drag in a CSV, TSV or XLSX file. A Remove duplicates step is added automatically and already removes exact duplicate rows." },
     { "@type": "HowToStep", "name": "Choose what counts as a duplicate", "text": "Match on all columns, on all columns except a few you tick (e.g. a timestamp or row number), or on only the few columns you tick (e.g. an email address)." },
     { "@type": "HowToStep", "name": "Choose which copy to keep", "text": "Keep the first row, the most complete row (fewest empty cells) or the least complete row of each duplicate group." },
-    { "@type": "HowToStep", "name": "Check and export", "text": "See how many rows were removed, inspect them in the step's quarantine, then export the cleaned file." }
+    { "@type": "HowToStep", "name": "Check and export", "text": "See rows in, rows out and rows removed, download the removed rows as their own CSV if you want to check them, then export the cleaned file." }
   ]
 }
 </script>
@@ -122,7 +122,7 @@
           </ul>
         </li>
         <li><strong>Choose which copy to keep.</strong> The first row, the <em>most complete</em> row (fewest empty cells in the columns you didn't compare on) or the <em>least complete</em> row. Ties go to the row that appears first.</li>
-        <li><strong>Check and export.</strong> You see how many rows were removed and from how many duplicate groups. The removed rows aren't thrown away; they sit in the step's quarantine, so you can check them before you export.</li>
+        <li><strong>Check and export.</strong> You see how many rows were removed and from how many duplicate groups. The removed rows aren't thrown away: they sit in the step's quarantine and can be downloaded as a separate CSV.</li>
       </ol>
     </div>
   </section>
@@ -162,7 +162,10 @@
   <section class="tool-section">
     <div class="wrap wrap-narrow">
       <h2>Exactly what counts as a match</h2>
-      <p>Cells are compared on their exact text, so <code>Ada@example.com</code> and <code>ada@example.com</code> are different values, and so is a value with a trailing space. If your duplicates differ only in case or spacing, put a <em>Replace</em> or <em>Derive</em> step in front to clean the column first. A cell that holds nothing but whitespace counts as empty when Columnwise works out which row is most complete.</p>
+      <p><strong>Case and stray spaces are ignored by default.</strong> <code>John@X.com </code> and <code>john@x.com</code> count as the same email. The row you keep still has its original text; the comparison is the only thing that's relaxed. Untick the option if case matters in your data, for example in case-sensitive product codes.</p>
+      <p><strong>Blank keys are never merged.</strong> When you compare on only a few columns, those columns act as the record's ID. A row with an empty email, or with a name but no date of birth, isn't a duplicate of another row with the same gap, because you can't tell they're the same record. Those rows are kept as they are, and the step tells you how many there were.</p>
+      <p><strong>Keys can span several columns.</strong> Tick <code>name</code> and <code>date_of_birth</code> together, as is common in research data, and two rows only match when both agree.</p>
+      <p><strong>Nothing disappears unaccounted for.</strong> The step shows rows in, rows out and rows removed. The removed rows can be downloaded as their own CSV from the export panel. Saved recipes re-run with the same settings and give the same result, whether the file is a CSV or an Excel workbook.</p>
       <p>Just want to know whether a file <em>has</em> duplicate IDs, without changing it? Use the <a href="/tools/find-duplicate-rows-csv/">duplicate-key check</a> instead.</p>
     </div>
   </section>

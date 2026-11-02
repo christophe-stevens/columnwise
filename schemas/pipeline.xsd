@@ -15,7 +15,8 @@
                        expression meaningful only when filterMode="expression")
     - type="replace"  requires scope, column, matchMode, caseSensitive, and at least one <pairs><pair>
                        (column meaningful only when scope="oneColumn")
-    - type="dedupe"   requires compareMode, keep and <columns>
+    - type="dedupe"   requires compareMode, keep and <columns>; ignoreCaseAndSpaces is optional
+                       and defaults to false (exact matching) when absent
                        (<columns> lists the excluded columns for compareMode="allExcept", the
                        compared columns for compareMode="onlyThese", and is ignored for "allColumns")
 -->
@@ -136,6 +137,7 @@
     <!-- dedupe -->
     <xs:attribute name="compareMode" type="DedupeCompareModeEnum" use="optional"/>
     <xs:attribute name="keep" type="DedupeKeepEnum" use="optional"/>
+    <xs:attribute name="ignoreCaseAndSpaces" type="xs:boolean" use="optional"/>
   </xs:complexType>
 
   <xs:simpleType name="StepTypeEnum">

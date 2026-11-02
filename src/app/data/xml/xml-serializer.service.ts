@@ -125,6 +125,7 @@ function buildStep(doc: Document, step: Step): Element {
     el.setAttribute('input', refKey(step.input));
     el.setAttribute('compareMode', step.compareMode);
     el.setAttribute('keep', step.keep);
+    el.setAttribute('ignoreCaseAndSpaces', String(step.ignoreCaseAndSpaces));
     el.appendChild(buildColumnList(doc, 'columns', step.columns));
   } else {
     el.setAttribute('input', refKey(step.input));

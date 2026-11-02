@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import * as XLSX from 'xlsx';
 import { XmlSerializerService } from './xml-serializer.service';
 import { XmlParserService } from './xml-parser.service';
 import { HashService } from './hash.service';
@@ -13,8 +14,12 @@ import { DedupeService } from '../engine/dedupe.service';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { TypeInferenceService } from '../parsing/type-inference.service';
 import { reattachSource } from '../parsing/reattach-source';
+import { FileLoaderService } from '../parsing/file-loader.service';
+import { XlsxLoaderService } from '../parsing/xlsx-loader.service';
+import { CsvParserService } from '../parsing/csv-parser.service';
 import { Source, toSourceRef } from '../models/source.model';
-import { DeriveStep } from '../models/step.model';
+import { DedupeStep, DeriveStep } from '../models/step.model';
+import { Table } from '../models/table.model';
 import { Pipeline } from '../models/pipeline.model';
 
 /**
@@ -102,5 +107,83 @@ describe('export -> import -> reattach -> re-run', () => {
     expect(executed.error).toBeUndefined();
     const nameColIdx = executed.output.columns.findIndex((c) => c.name === 'full_name');
     expect(executed.output.rows.map((r) => r[nameColIdx].value)).toEqual(['Ada Lovelace', 'Grace Hopper']);
+  });
+});
+
+describe('dedupe: CSV vs XLSX, and export -> import -> re-run', () => {
+  const ROWS: string[][] = [
+    ['name', 'dob', 'email', 'phone'],
+    ['Ada Lovelace', '1815-12-10', 'Ada@Example.com', ''],
+    ['Grace Hopper', '1906-12-09', 'grace@example.com', '555-0102'],
+    ['Ada Lovelace', '1815-12-10', ' ada@example.com', '555-0101'],
+    ['Ada Lovelace', '1815-12-11', 'ada@example.com', ''],
+    ['', '', '', '555-0199'],
+    ['', '', '', '555-0199']
+  ];
+
+  function csvFile(): File {
+    const text = ROWS.map((r) => r.join(',')).join('\n') + '\n';
+    return new File([text], 'people.csv', { type: 'text/csv' });
+  }
+
+  function xlsxFile(): File {
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(ROWS), 'Sheet1');
+    const buffer = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
+    return new File([buffer], 'people.xlsx');
+  }
+
+  const raws = (t: Table) => t.rows.map((r) => r.map((c) => c.raw));
+
+  it('gives identical results for a CSV and an XLSX of the same data, before and after a saved-recipe re-run', async () => {
+    const typeInference = new TypeInferenceService();
+    const csvLoad = await new FileLoaderService(new CsvParserService(), typeInference).load(csvFile());
+    const xlsxLoad = await new XlsxLoaderService(typeInference).readWorkbook(xlsxFile());
+    if (!csvLoad.ok || !xlsxLoad.ok) throw new Error('fixture failed to load');
+    const csvSource = csvLoad.source;
+    const xlsxSource = xlsxLoad.sheets[0].buildSource();
+
+    const dedupe: DedupeStep = {
+      id: 's1',
+      type: 'dedupe',
+      input: { kind: 'source', sourceId: csvSource.id },
+      compareMode: 'onlyThese',
+      columns: ['name', 'dob'],
+      keep: 'mostComplete',
+      ignoreCaseAndSpaces: true
+    };
+    const runner = makeRunner();
+    const run = (source: Source, steps = [dedupe]) => runner.run([{ ...source, id: csvSource.id }], steps).steps.get('s1')!;
+
+    const fromCsv = run(csvSource);
+    expect(raws(fromCsv.output)).toEqual([
+      ['Grace Hopper', '1906-12-09', 'grace@example.com', '555-0102'],
+      ['Ada Lovelace', '1815-12-10', ' ada@example.com', '555-0101'],
+      ['Ada Lovelace', '1815-12-11', 'ada@example.com', ''],
+      ['', '', '', '555-0199'],
+      ['', '', '', '555-0199']
+    ]);
+    expect(fromCsv.diagnostics).toEqual({ removedRowCount: 1, duplicateGroupCount: 1, blankKeyRowCount: 2 });
+    expect(fromCsv.output.rows.length + fromCsv.quarantine!.rows.length).toBe(ROWS.length - 1);
+
+    const fromXlsx = run(xlsxSource);
+    expect(raws(fromXlsx.output)).toEqual(raws(fromCsv.output));
+    expect(raws(fromXlsx.quarantine!)).toEqual(raws(fromCsv.quarantine!));
+
+    const hashService = new HashService();
+    const pipeline: Pipeline = {
+      id: 'pl-dedupe',
+      version: '1.0',
+      meta: { name: 'People', createdAt: '2026-11-02T00:00:00.000Z', columnwiseVersion: '1.0.0' },
+      sources: [toSourceRef(csvSource)],
+      steps: [dedupe]
+    };
+    const reimported = new XmlParserService(hashService).parse(await new XmlSerializerService(hashService).serialize(pipeline));
+    for (const source of [csvSource, xlsxSource]) {
+      const attached = reattachSource({ ...source, id: 'fresh-id' }, reimported.sources[0]);
+      const rerun = runner.run([attached], reimported.steps).steps.get('s1')!;
+      expect(raws(rerun.output)).toEqual(raws(fromCsv.output));
+      expect(rerun.diagnostics).toEqual(fromCsv.diagnostics);
+    }
   });
 });

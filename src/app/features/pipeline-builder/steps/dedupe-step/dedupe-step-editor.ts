@@ -22,10 +22,13 @@ export class DedupeStepEditor {
   protected readonly draftCompareMode = linkedSignal(() => this.step().compareMode);
   protected readonly draftColumns = linkedSignal<string[]>(() => this.step().columns);
   protected readonly draftKeep = linkedSignal(() => this.step().keep);
+  protected readonly draftIgnoreCaseAndSpaces = linkedSignal(() => this.step().ignoreCaseAndSpaces);
 
   protected readonly diagnostics = computed(() => {
     const ex = this.store.runResult().steps.get(this.step().id);
-    return ex?.diagnostics && 'removedRowCount' in ex.diagnostics ? ex.diagnostics : null;
+    if (!ex || ex.blocked || !ex.diagnostics || !('removedRowCount' in ex.diagnostics)) return null;
+    const outputRows = ex.output.rows.length;
+    return { ...ex.diagnostics, inputRows: outputRows + ex.diagnostics.removedRowCount, outputRows };
   });
 
   protected toggleColumn(name: string, checked: boolean): void {
@@ -36,7 +39,8 @@ export class DedupeStepEditor {
     this.store.updateStep(this.step().id, {
       compareMode: this.draftCompareMode(),
       columns: this.draftColumns(),
-      keep: this.draftKeep()
+      keep: this.draftKeep(),
+      ignoreCaseAndSpaces: this.draftIgnoreCaseAndSpaces()
     });
   }
 }

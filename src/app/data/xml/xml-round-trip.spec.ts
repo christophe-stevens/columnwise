@@ -74,7 +74,8 @@ function buildSamplePipeline(): Pipeline {
     input: { kind: 'step', stepId: 's6' },
     compareMode: 'allExcept',
     columns: ['total_sum'],
-    keep: 'mostComplete'
+    keep: 'mostComplete',
+    ignoreCaseAndSpaces: true
   };
 
   return {
@@ -168,6 +169,7 @@ describe('XML round trip', () => {
     expect(dedupe.compareMode).toBe('allExcept');
     expect(dedupe.columns).toEqual(['total_sum']);
     expect(dedupe.keep).toBe('mostComplete');
+    expect(dedupe.ignoreCaseAndSpaces).toBe(true);
   });
 
   it('rejects malformed XML', () => {
@@ -185,6 +187,13 @@ describe('XML round trip', () => {
   it('rejects an unknown step type', () => {
     const badXml = xml.replace('type="derive"', 'type="transmogrify"');
     expect(() => parser.parse(badXml)).toThrow(XmlParseError);
+  });
+
+  it('reads a dedupe step exported before ignoreCaseAndSpaces existed as exact matching', () => {
+    const legacyXml = xml.replace(/ ignoreCaseAndSpaces="true"/, '');
+    expect(legacyXml).not.toBe(xml);
+    const dedupe = parser.parse(legacyXml).steps[6] as DedupeStep;
+    expect(dedupe.ignoreCaseAndSpaces).toBe(false);
   });
 
   it('rejects a replace step with zero pairs', () => {

@@ -163,7 +163,11 @@ export class PipelineRunnerService {
       return {
         output: result.output,
         quarantine: result.removed,
-        diagnostics: { removedRowCount: result.removed.rows.length, duplicateGroupCount: result.duplicateGroupCount }
+        diagnostics: {
+          removedRowCount: result.removed.rows.length,
+          duplicateGroupCount: result.duplicateGroupCount,
+          blankKeyRowCount: result.blankKeyRowCount
+        }
       };
     }
 

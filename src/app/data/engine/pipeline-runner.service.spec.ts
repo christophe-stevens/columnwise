@@ -330,13 +330,14 @@ describe('PipelineRunnerService', () => {
       input: { kind: 'source', sourceId: 'src1' },
       compareMode: 'onlyThese',
       columns: ['custId'],
-      keep: 'mostComplete'
+      keep: 'mostComplete',
+      ignoreCaseAndSpaces: true
     };
     const result = runner.run([source], [dedupe]);
     const executed = result.steps.get('s1')!;
     expect(executed.output.rows.map((r) => r[1].raw)).toEqual(['10', '5']);
     expect(executed.quarantine!.rows.length).toBe(1);
-    expect(executed.diagnostics).toEqual({ removedRowCount: 1, duplicateGroupCount: 1 });
+    expect(executed.diagnostics).toEqual({ removedRowCount: 1, duplicateGroupCount: 1, blankKeyRowCount: 0 });
   });
 
   it('blocks a dedupe step that compares no columns', () => {
@@ -347,7 +348,8 @@ describe('PipelineRunnerService', () => {
       input: { kind: 'source', sourceId: 'src1' },
       compareMode: 'onlyThese',
       columns: [],
-      keep: 'first'
+      keep: 'first',
+      ignoreCaseAndSpaces: true
     };
     const result = runner.run([ordersSource()], [dedupe]);
     expect(result.steps.get('s1')!.blocked).toBe(true);

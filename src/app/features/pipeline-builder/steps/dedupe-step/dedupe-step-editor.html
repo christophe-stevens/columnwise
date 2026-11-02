@@ -7,6 +7,13 @@
   </select>
 </div>
 
+<div class="field">
+  <label class="checkbox-label">
+    <input type="checkbox" [checked]="draftIgnoreCaseAndSpaces()" (change)="draftIgnoreCaseAndSpaces.set($any($event.target).checked)" />
+    Ignore letter case and leading/trailing spaces (“John&#64;X.com ” matches “john&#64;x.com”)
+  </label>
+</div>
+
 @if (draftCompareMode() !== 'allColumns') {
   <div class="field">
     <label>{{ draftCompareMode() === 'onlyThese' ? 'Compare on' : 'Ignore when comparing' }}</label>
@@ -27,17 +34,25 @@
       <option value="mostComplete">The most complete row (fewest empty cells)</option>
       <option value="leastComplete">The least complete row (most empty cells)</option>
     </select>
+    @if (draftCompareMode() === 'onlyThese') {
+      <p class="field-hint">Rows with a blank in any ticked column are never treated as duplicates. They’re kept as they are.</p>
+    }
     @if (draftKeep() !== 'first') {
       <p class="field-hint">Completeness is counted over the columns that aren’t compared. Ties go to the earliest row.</p>
     }
   </div>
 } @else {
-  <p class="field-hint">Rows must match in every column, so they’re identical — the first copy is kept.</p>
+  <p class="field-hint">Rows must match in every column, so the first copy is kept.</p>
 }
 
 @if (diagnostics(); as d) {
   <p class="field-hint">
-    {{ d.removedRowCount.toLocaleString() }} duplicate row(s) removed from {{ d.duplicateGroupCount.toLocaleString() }} group(s). Removed rows are kept in this step’s quarantine.
+    {{ d.inputRows.toLocaleString() }} rows in → {{ d.outputRows.toLocaleString() }} rows out.
+    {{ d.removedRowCount.toLocaleString() }} duplicate row(s) removed from {{ d.duplicateGroupCount.toLocaleString() }} group(s).
+    @if (d.blankKeyRowCount) {
+      {{ d.blankKeyRowCount.toLocaleString() }} row(s) with a blank key kept as they are.
+    }
+    Removed rows are in this step’s quarantine and can be downloaded from the export panel.
   </p>
 }
 

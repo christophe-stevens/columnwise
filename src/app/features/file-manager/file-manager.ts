@@ -5,6 +5,7 @@ import { TypeInferenceService } from '../../data/parsing/type-inference.service'
 import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { XptLoaderService } from '../../data/parsing/xpt-loader.service';
+import { SavLoaderService } from '../../data/parsing/sav-loader.service';
 import { DatasetCandidate } from '../../data/parsing/dataset-candidate';
 import { PendingTemplateService } from '../../core/pending-template.service';
 import { TEMPLATE_BANNER_TEXT } from '../../data/models/template.model';
@@ -24,6 +25,7 @@ interface PendingCandidates {
 const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 const XPT_EXTENSIONS = new Set(['.xpt']);
+const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
 
 /** Fabricated, non-real data shipped as static assets (public/sample-data/) so someone can
  *  try a merge/derive/aggregate without hunting down their own file first. */
@@ -41,6 +43,7 @@ export class FileManager {
   private readonly xlsxLoader = inject(XlsxLoaderService);
   private readonly dtaLoader = inject(DtaLoaderService);
   private readonly xptLoader = inject(XptLoaderService);
+  private readonly savLoader = inject(SavLoaderService);
   protected readonly typeInference = inject(TypeInferenceService);
   protected readonly pendingTemplate = inject(PendingTemplateService);
   protected readonly templateBannerText = TEMPLATE_BANNER_TEXT;
@@ -92,6 +95,16 @@ export class FileManager {
 
       if (XPT_EXTENSIONS.has(ext)) {
         const result = await this.xptLoader.load(file);
+        if (!result.ok) {
+          this.error.set(result.error);
+          continue;
+        }
+        this.store.addSource(result.source);
+        continue;
+      }
+
+      if (SAV_EXTENSIONS.has(ext)) {
+        const result = await this.savLoader.load(file);
         if (!result.ok) {
           this.error.set(result.error);
           continue;

@@ -8,12 +8,14 @@ import { reattachSource } from '../../data/parsing/reattach-source';
 import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { XptLoaderService } from '../../data/parsing/xpt-loader.service';
+import { SavLoaderService } from '../../data/parsing/sav-loader.service';
 import { LicenseService, isLicenseUsable } from '../license/license.service';
 import { PipelineHandoffService } from './pipeline-handoff.service';
 
 const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 const XPT_EXTENSIONS = new Set(['.xpt']);
+const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
 
 type ReattachStatus = 'missing' | 'mismatch' | 'ok';
 
@@ -29,6 +31,7 @@ export class ImportPanel {
   private readonly xlsxLoader = inject(XlsxLoaderService);
   private readonly dtaLoader = inject(DtaLoaderService);
   private readonly xptLoader = inject(XptLoaderService);
+  private readonly savLoader = inject(SavLoaderService);
   protected readonly license = inject(LicenseService);
   private readonly handoff = inject(PipelineHandoffService);
 
@@ -128,6 +131,16 @@ export class ImportPanel {
 
     if (XPT_EXTENSIONS.has(ext)) {
       const result = await this.xptLoader.load(file);
+      if (!result.ok) {
+        this.error.set(result.error);
+        return;
+      }
+      this.attach(sourceRef, result.source);
+      return;
+    }
+
+    if (SAV_EXTENSIONS.has(ext)) {
+      const result = await this.savLoader.load(file);
       if (!result.ok) {
         this.error.set(result.error);
         return;

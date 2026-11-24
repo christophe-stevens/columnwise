@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Convert R RDS/RData to CSV — Free, In-Browser, No R Required | Columnwise</title>
+<meta name="description" content="Open an R .rds or .RData file and export a data frame as CSV — entirely in your browser, no R install, no upload. Handles multiple data frames in one file.">
+<link rel="canonical" href="https://columnwise.app/tools/rds-to-csv/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Columnwise">
+<meta property="og:title" content="Convert R RDS/RData to CSV — Free, In-Browser">
+<meta property="og:description" content="Open an R .rds or .RData file and export a data frame as CSV — entirely in your browser, no R install, no upload.">
+<meta property="og:url" content="https://columnwise.app/tools/rds-to-csv/">
+<meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
+<meta property="og:locale" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert R RDS/RData to CSV — Free, In-Browser">
+<meta name="twitter:description" content="Open an R .rds or .RData file and export a data frame as CSV entirely in your browser, no upload.">
+<meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
+
+<link rel="icon" type="image/x-icon" href="../../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<meta name="theme-color" content="#1a2b5c">
+
+<link rel="stylesheet" href="../../styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Columnwise — R RDS/RData to CSV",
+  "url": "https://columnwise.app/tools/rds-to-csv/",
+  "description": "Reads R's native .rds and .RData serialization formats client-side, including data.frame, data.table, matrix and factor objects, and exports the result as CSV — no R install, no upload required.",
+  "applicationCategory": ["BusinessApplication", "DeveloperApplication"],
+  "operatingSystem": "Web",
+  "image": "https://columnwise.app/android-chrome-512x512.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "category": "free" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Columnwise", "item": "https://columnwise.app/" },
+    { "@type": "ListItem", "position": 2, "name": "R RDS/RData to CSV", "item": "https://columnwise.app/tools/rds-to-csv/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to convert an R .rds or .RData file to CSV without R",
+  "step": [
+    { "@type": "HowToStep", "name": "Drop in your .rds or .RData file", "text": "The same drag-and-drop zone you'd use for a CSV." },
+    { "@type": "HowToStep", "name": "Pick a data frame, if there's more than one", "text": "An .RData workspace or a .rds list can hold several data.frame/data.table/matrix objects; each becomes its own candidate to choose from." },
+    { "@type": "HowToStep", "name": "Factors and labelled values resolve to text", "text": "An R factor or haven_labelled column shows its level/label text, not the underlying integer code." },
+    { "@type": "HowToStep", "name": "Build whatever pipeline you need", "text": "Derive, join, aggregate — all optional." },
+    { "@type": "HowToStep", "name": "Export as CSV", "text": "From the export panel once you're happy with the result." }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Columnwise home">
+      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
+        <g fill="currentColor">
+          <rect x="130" y="90" width="340" height="24" rx="4"/>
+          <rect x="180" y="114" width="40" height="140"/>
+          <rect x="280" y="114" width="40" height="140"/>
+          <rect x="380" y="114" width="40" height="140"/>
+          <rect x="130" y="254" width="340" height="24" rx="4"/>
+        </g>
+      </svg>
+      <span class="brand-name">Columnwise</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+    <a class="btn btn-gold header-cta" href="/app/">Open the workspace</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Free R file tool</p>
+      <h1>How to convert an R RDS or RData file to CSV, without R</h1>
+      <p class="hero-sub">Someone on the team sent you a .rds or .RData file and installing R just to export one table feels like overkill. Columnwise reads R's own serialization format directly in your browser — data.frame, data.table, matrix and factor objects, including workspaces or lists with more than one table — and exports whatever you build as clean CSV. No R, no upload.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/app/">Open the workspace — free, no signup</a>
+      </div>
+      <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> — your file stays on your machine.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>How it works</h2>
+      <ol class="how-to-list">
+        <li><strong>Drop in your .rds or .RData file</strong> the same way you'd add a CSV — same file picker, same drag-and-drop zone.</li>
+        <li><strong>Pick a data frame, if there's more than one</strong> — an .RData workspace or a .rds list can hold several data.frame/data.table/matrix objects at its top level; each one becomes its own candidate in a picker, the same picker used for a multi-sheet Excel file.</li>
+        <li><strong>Factors resolve to their level text</strong> — an R factor column shows "Low"/"Medium"/"High", not the integer R stores underneath.</li>
+        <li><strong>Build whatever pipeline you need</strong> (or none at all) — derive, join, aggregate — all optional.</li>
+        <li><strong>Export as CSV</strong> from the export panel once you're happy with the result.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>More than one table in a file</h2>
+      <div class="worked-example">
+        <h3>An .RData workspace is a whole session, not one dataset</h3>
+        <p>Someone's <code>save.image()</code> or a saved list of related data frames can easily bundle several tables into one file. Columnwise only looks at the top level of the file (an object's own class, or — for an unclassed list or workspace — each of its direct children), rather than digging arbitrarily deep, and only recognizes data.frame/data.table/matrix objects as tables. Anything else at the top level, or any type it doesn't recognize, is skipped rather than guessed at; if a .rds file's single root object itself isn't a recognized table type, you'll get a clear error instead of a silently wrong result.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Your file never leaves your computer</h2>
+      <p>The reader parses R's gzip-wrapped XDR serialization format entirely client-side, written directly from R's own serialization internals (cross-checked against the <code>rdata</code> Python package's MIT-licensed source as a reference, not as a dependency) — it never sends your file anywhere, the same guarantee every tool on this site makes. Open DevTools' Network tab and check for yourself: the only request you might see at all is a Google Analytics page-view ping, if you've accepted analytics, and that never carries your file.</p>
+    </div>
+  </section>
+
+  <section class="tool-section">
+    <div class="wrap wrap-narrow">
+      <h2>Related tools</h2>
+      <nav class="related-tools" aria-label="Related tools">
+        <a href="/tools/sas-xpt-to-csv/">Convert SAS XPT to CSV</a>
+        <a href="/tools/spss-sav-to-csv/">Convert SPSS SAV to CSV</a>
+        <a href="/tools/stata-dta-to-csv/">Convert Stata DTA to CSV</a>
+        <a href="/tools/xlsx-to-csv/">Convert XLSX to CSV</a>
+        <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows in a CSV</a>
+        <a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate a CSV</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="wrap">
+      <h2>Convert your file now</h2>
+      <p>No R, no signup, no upload.</p>
+      <a class="btn btn-gold" href="/app/">Open the workspace</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; 2026 Columnwise. The free tools run entirely in your browser.</p>
+    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent. <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a>.</p>
+    <nav aria-label="Footer">
+      <a href="/#functions">Functions</a>
+      <a href="/#pillars">Why Columnwise</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../../dev-link-fix.js" defer></script>
+<script src="../../consent.js" defer></script>
+</body>
+</html>

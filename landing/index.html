@@ -241,14 +241,21 @@
         <article id="xlsx-support" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>XLSX/XLS reading, with a sheet picker</h3>
-          <p>Open Excel workbooks directly: pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Feeds the exact same pipeline as CSV.</p>
+          <p>Open Excel workbooks directly: pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Also spots multiple tables sitting side by side on one sheet. Feeds the exact same pipeline as CSV.</p>
           <p class="function-card-links"><a href="/tools/xlsx-to-csv/">Convert XLSX to CSV →</a></p>
+        </article>
+
+        <article id="stats-format-support" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>SAS, SPSS, Stata and R files — no stats software required</h3>
+          <p>Open .xpt, .sav/.zsav, .dta, .rds and .RData files directly in your browser, with value labels and variable labels resolved to real text instead of raw codes. A multi-table R workspace prompts the same picker as a multi-sheet Excel file.</p>
+          <p class="function-card-links"><a href="/tools/sas-xpt-to-csv/">Convert SAS XPT to CSV →</a> <a href="/tools/spss-sav-to-csv/">Convert SPSS SAV to CSV →</a> <a href="/tools/stata-dta-to-csv/">Convert Stata DTA to CSV →</a> <a href="/tools/rds-to-csv/">Convert R RDS/RData to CSV →</a></p>
         </article>
 
         <article id="type-inference" class="function-card">
           <span class="status-badge status-live">Available now</span>
           <h3>Column data-type inference, with quarantine for non-conforming rows</h3>
-          <p>Each column is classified as numeric, date, boolean or string from its values. Rows that don't conform to the inferred type are quarantined to a rejects file instead of being silently dropped, so nothing disappears without a trace.</p>
+          <p>Each column is classified as numeric, date, boolean or string from its values — including the locale and unit (currency symbol or other suffix) a numeric column is written in. Rows that don't conform to the inferred type are quarantined to a rejects file instead of being silently dropped, so nothing disappears without a trace.</p>
         </article>
 
         <article id="key-detection-joins" class="function-card">

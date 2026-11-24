@@ -21,3 +21,18 @@
   color: var(--ink-soft);
   margin: 0.4rem 0 0;
 }
+
+.step-downloads {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.tiny-download {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+.tiny-download:hover {
+  opacity: 1;
+}

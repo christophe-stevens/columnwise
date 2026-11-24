@@ -1,6 +1,8 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { Step } from '../../data/models/step.model';
+import { Table } from '../../data/models/table.model';
+import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
 
 const PREVIEW_ROW_LIMIT = 10;
 
@@ -25,5 +27,18 @@ export class StepPreview {
 
   protected toggleTable(): void {
     this.showTable.update((v) => !v);
+  }
+
+  private stepLabel(): string {
+    const step = this.step();
+    return step.name || step.type;
+  }
+
+  protected downloadResult(table: Table): void {
+    downloadTextFile(`${slugify(this.stepLabel())}-result.csv`, tableToCsv(table), 'text/csv');
+  }
+
+  protected downloadQuarantine(table: Table): void {
+    downloadTextFile(`${slugify(this.stepLabel())}-quarantine.csv`, tableToCsv(table), 'text/csv');
   }
 }

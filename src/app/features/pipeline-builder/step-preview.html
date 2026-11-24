@@ -42,6 +42,17 @@
     } @else if (!ex.output.rows.length) {
       <p class="empty-state">This step produced no rows.</p>
     }
+
+    @if (ex.output.rows.length || (ex.quarantine && ex.quarantine.rows.length)) {
+      <div class="step-downloads">
+        @if (ex.output.rows.length) {
+          <button type="button" class="btn-text tiny-download" (click)="downloadResult(ex.output)">Download result</button>
+        }
+        @if (ex.quarantine && ex.quarantine.rows.length) {
+          <button type="button" class="btn-text tiny-download" (click)="downloadQuarantine(ex.quarantine)">Download quarantine</button>
+        }
+      </div>
+    }
   }
 } @else {
   <p class="empty-state">Not run yet.</p>

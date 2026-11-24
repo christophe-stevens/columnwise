@@ -121,7 +121,7 @@ export function parseXpt(buffer: ArrayBuffer): XptParseResult {
     const ntype = view.getUint16(0, false);
     const nlng = view.getUint16(4, false);
     const nname = latin1(rec.subarray(8, 16)).trim();
-    const nlabel = latin1(rec.subarray(16, 56)).trim();
+    const nlabel = decodeText(rec.subarray(16, 56)).trim();
     const nform = latin1(rec.subarray(56, 64)).trim();
     const longname = latin1(rec.subarray(88, 120)).trim();
 
@@ -199,7 +199,7 @@ function readVariableLabelOverrides(
     const [index, nameLen, labelLen, formatLen = 0, informatLen = 0] = fields;
     const name = latin1(bytes.subarray(pos, pos + nameLen)).trim();
     pos += nameLen;
-    const label = latin1(bytes.subarray(pos, pos + labelLen)).trim();
+    const label = decodeText(bytes.subarray(pos, pos + labelLen)).trim();
     pos += labelLen;
     pos += formatLen + informatLen; // Format/informat names, not needed downstream.
 
@@ -220,7 +220,7 @@ function decodeRow(row: Uint8Array, variables: XptVariable[]): string[] {
     offset += variable.storageWidth;
 
     if (variable.type === 'string') {
-      cells.push(latin1(slice).replace(/[\s\0]+$/, ''));
+      cells.push(decodeText(slice).replace(/[\s\0]+$/, ''));
       continue;
     }
 
@@ -269,4 +269,17 @@ function latin1(bytes: Uint8Array): string {
   let s = '';
   for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
   return s;
+}
+
+/** XPORT has no declared-encoding field the way SPSS/Stata do, so free text (labels, string
+ *  cell data) could be either plain ASCII, UTF-8 (increasingly the common case for modern
+ *  SAS), or a legacy 8-bit codepage. Tries UTF-8 first and falls back to latin1 (which never
+ *  throws) only when the bytes aren't valid UTF-8 — the same strategy encoding-detector.ts
+ *  uses for CSV/TSV text. */
+function decodeText(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return latin1(bytes);
+  }
 }

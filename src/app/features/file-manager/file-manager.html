@@ -1,8 +1,8 @@
 <section class="panel" aria-labelledby="file-manager-heading">
   <h2 id="file-manager-heading">Files</h2>
   <p class="hint">
-    Add one or more CSV/TSV/Excel (.xlsx/.xlsm/.xls)/Stata (.dta) files. Each becomes a named source other steps can
-    reference. Nothing leaves your browser. No file handy? Try
+    Add one or more CSV/TSV/Excel (.xlsx/.xlsm/.xls)/Stata (.dta)/SAS (.xpt) files. Each becomes a named source other
+    steps can reference. Nothing leaves your browser. No file handy? Try
     @for (name of sampleFiles; track name) {
       <button type="button" class="btn-text" (click)="loadSample(name)">{{ name }}.csv</button>
       @if (!$last) {
@@ -27,12 +27,12 @@
     (click)="fileInput.click()"
     (keydown.enter)="fileInput.click()"
   >
-    <p><strong>Drag &amp; drop</strong> .csv / .tsv / .xlsx / .xlsm / .xls / .dta files here, or <span class="link">choose files</span></p>
+    <p><strong>Drag &amp; drop</strong> .csv / .tsv / .xlsx / .xlsm / .xls / .dta / .xpt files here, or <span class="link">choose files</span></p>
     <input
       #fileInput
       type="file"
       multiple
-      accept=".csv,.tsv,.xlsx,.xlsm,.xls,.dta,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+      accept=".csv,.tsv,.xlsx,.xlsm,.xls,.dta,.xpt,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
       class="visually-hidden"
       (change)="onInputChange($event)"
     />

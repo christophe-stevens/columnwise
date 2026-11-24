@@ -6,6 +6,9 @@ export interface ColumnInfo {
   /** 0-100 confidence in `type`; null when the column had no non-empty sample values. */
   confidence: number | null;
   empty: boolean;
+  /** A descriptive variable label from the source file (SAS/SPSS/Stata all carry one
+   *  separately from the column name); absent for formats that don't have the concept. */
+  label?: string;
 }
 
 export type CellValue = string | number | boolean | null;

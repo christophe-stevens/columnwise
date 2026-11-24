@@ -24,12 +24,21 @@ describe('TypeInferenceService.inferColumnTypes', () => {
     expect(types[2].type).toBe('date');
   });
 
-  it('reports a confidence below 100 for a mixed-type column', () => {
+  it('reports a confidence below 100 for a mixed-type column that still clears the 90% bar', () => {
+    const header = ['val'];
+    // 9/10 numeric = 90% - right at the confidence bar, so it stays numeric (not downgraded).
+    const rows = [['10'], ['20'], ['30'], ['40'], ['50'], ['60'], ['70'], ['80'], ['90'], ['abc']];
+    const types = svc.inferColumnTypes(header, rows);
+    expect(types[0].type).toBe('numeric');
+    expect(types[0].confidence).toBe(90);
+  });
+
+  it('falls back to string when the winning non-string type does not clear the 90% confidence bar', () => {
     const header = ['val'];
     const rows = [['10'], ['abc'], ['20'], ['30']];
     const types = svc.inferColumnTypes(header, rows);
-    expect(types[0].type).toBe('numeric');
-    expect(types[0].confidence).toBe(75);
+    expect(types[0].type).toBe('string');
+    expect(types[0].confidence).toBeNull();
   });
 
   it('marks an all-empty column as empty', () => {
@@ -38,6 +47,29 @@ describe('TypeInferenceService.inferColumnTypes', () => {
     const types = svc.inferColumnTypes(header, rows);
     expect(types[0].empty).toBe(true);
     expect(types[0].confidence).toBeNull();
+  });
+});
+
+describe('TypeInferenceService.rowMatchesColumns', () => {
+  const svc = new TypeInferenceService();
+
+  it('matches when every confident column matches and ignores unconfident/string columns', () => {
+    const columns = [
+      { name: 'n', type: 'numeric' as const, confidence: 95, empty: false },
+      { name: 's', type: 'string' as const, confidence: null, empty: false }
+    ];
+    expect(svc.rowMatchesColumns(['42', 'anything'], columns)).toBe(true);
+  });
+
+  it('fails when a confident column does not match', () => {
+    const columns = [{ name: 'n', type: 'numeric' as const, confidence: 95, empty: false }];
+    expect(svc.rowMatchesColumns(['not a number'], columns)).toBe(false);
+  });
+
+  it('treats an empty cell as matching regardless of column type', () => {
+    const columns = [{ name: 'n', type: 'numeric' as const, confidence: 95, empty: false }];
+    expect(svc.rowMatchesColumns([''], columns)).toBe(true);
+    expect(svc.rowMatchesColumns([undefined as unknown as string], columns)).toBe(true);
   });
 });
 

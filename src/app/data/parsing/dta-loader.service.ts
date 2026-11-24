@@ -68,13 +68,15 @@ export class DtaLoaderService {
 
     const header = rows[0];
     const dataRows = rows.slice(1);
+    const built = buildSourceTable(header, dataRows, this.typeInference);
 
     const source: Source = {
       id: generateId(),
       name,
       addedAt: new Date().toISOString(),
       delimiter: ',',
-      table: buildSourceTable(header, dataRows, this.typeInference),
+      table: built.table,
+      quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
       fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
     };
 

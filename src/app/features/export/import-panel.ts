@@ -10,7 +10,7 @@ import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { LicenseService, isLicenseUsable } from '../license/license.service';
 import { PipelineHandoffService } from './pipeline-handoff.service';
 
-const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls']);
+const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 
 type ReattachStatus = 'missing' | 'mismatch' | 'ok';
@@ -107,7 +107,7 @@ export class ImportPanel {
       // Reattachment already knows the expected shape (unlike a fresh load) — pick whichever
       // sheet's columns match it; if none match (or there's only one sheet), fall back to the
       // first sheet and let the existing status check report a mismatch honestly.
-      const built = result.sheets.map((s) => s.buildSource());
+      const built = result.candidates.map((s) => s.buildSource());
       const bestMatch = built.find((source) => sheetMatchesExpectedColumns(source.table.columns, sourceRef)) ?? built[0];
       this.attach(sourceRef, bestMatch);
       return;

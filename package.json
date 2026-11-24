@@ -20,6 +20,7 @@
     "@angular/service-worker": "^22.0.8",
     "dta": "https://cdn.sheetjs.com/dta-0.0.2/dta-0.0.2.tgz",
     "jsep": "^1.4.0",
+    "pako": "^3.0.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"

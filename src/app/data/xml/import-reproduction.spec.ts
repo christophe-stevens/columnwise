@@ -141,7 +141,7 @@ describe('dedupe: CSV vs XLSX, and export -> import -> re-run', () => {
     const xlsxLoad = await new XlsxLoaderService(typeInference).readWorkbook(xlsxFile());
     if (!csvLoad.ok || !xlsxLoad.ok) throw new Error('fixture failed to load');
     const csvSource = csvLoad.source;
-    const xlsxSource = xlsxLoad.sheets[0].buildSource();
+    const xlsxSource = xlsxLoad.candidates[0].buildSource();
 
     const dedupe: DedupeStep = {
       id: 's1',

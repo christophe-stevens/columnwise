@@ -5,13 +5,18 @@ import { CsvParserService } from './csv-parser.service';
 import { TypeInferenceService } from './type-inference.service';
 import { buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
+import { decodeTextBuffer } from './encoding-detector';
 
 export type FileLoadResult = { ok: true; source: Source } | { ok: false; error: string };
 
 /**
- * Reads a File entirely client-side via the File API (file.text()) and turns it into a
- * Source: detect delimiter, parse, infer column types. No network call is made here or
- * anywhere downstream of it — same guarantee the landing page demonstrates.
+ * Reads a File entirely client-side and turns it into a Source: detect encoding and
+ * delimiter, parse, infer column types. No network call is made here or anywhere downstream
+ * of it — same guarantee the landing page demonstrates.
+ *
+ * Bytes are decoded via decodeTextBuffer() rather than the simpler `file.text()` — that
+ * always assumes UTF-8 and silently replaces anything that isn't with U+FFFD, which is wrong
+ * for the very common case of a CSV exported from Excel/Windows in windows-1252.
  *
  * This service only validates the file in isolation (extension, emptiness).
  */
@@ -34,7 +39,7 @@ export class FileLoaderService {
 
     let text: string;
     try {
-      text = await file.text();
+      text = decodeTextBuffer(await file.arrayBuffer()).text;
     } catch {
       return { ok: false, error: `Could not read "${name}". It may be in an unsupported encoding.` };
     }
@@ -47,13 +52,15 @@ export class FileLoaderService {
 
     const header = rows[0];
     const dataRows = rows.slice(1);
+    const built = buildSourceTable(header, dataRows, this.typeInference);
 
     const source: Source = {
       id: generateId(),
       name,
       addedAt: new Date().toISOString(),
       delimiter,
-      table: buildSourceTable(header, dataRows, this.typeInference),
+      table: built.table,
+      quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
       fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
     };
 

@@ -9,6 +9,9 @@ export interface Source {
   addedAt: string;
   delimiter: Delimiter;
   table: Table;
+  /** Rows dropped at load time because they broke a confidently-typed column (see
+   *  TypeInferenceService.rowMatchesColumns); absent/empty when nothing was quarantined. */
+  quarantine?: Table;
   fileMeta: {
     sizeBytes: number;
     lastModified: number;

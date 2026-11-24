@@ -228,6 +228,11 @@ h3 {
   margin: 0.15rem 0.25rem 0.15rem 0;
   white-space: nowrap;
 }
+.type-chip.warn {
+  background: #fdecea;
+  border-color: #f3c3bd;
+  color: #9a2a1f;
+}
 
 .status-badge {
   display: inline-block;

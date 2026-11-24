@@ -41,8 +41,8 @@ describe('XlsxLoaderService', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
 
-    expect(result.sheets.length).toBe(1);
-    const source = result.sheets[0].buildSource();
+    expect(result.candidates.length).toBe(1);
+    const source = result.candidates[0].buildSource();
     expect(source.name).toBe('test.xlsx');
     expect(source.table.columns.map((c) => c.name)).toEqual(['id', 'name', 'active']);
     expect(source.table.columns.map((c) => c.type)).toEqual(['numeric', 'string', 'boolean']);
@@ -65,13 +65,13 @@ describe('XlsxLoaderService', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
 
-    expect(result.sheets.map((s) => s.name)).toEqual(['Orders', 'Customers']);
+    expect(result.candidates.map((s) => s.name)).toEqual(['Orders', 'Customers']);
 
-    const ordersSource = result.sheets[0].buildSource();
+    const ordersSource = result.candidates[0].buildSource();
     expect(ordersSource.name).toBe('test.xlsx: Orders');
     expect(ordersSource.table.columns.map((c) => c.name)).toEqual(['orderId', 'total']);
 
-    const customersSource = result.sheets[1].buildSource();
+    const customersSource = result.candidates[1].buildSource();
     expect(customersSource.name).toBe('test.xlsx: Customers');
     expect(customersSource.table.columns.map((c) => c.name)).toEqual(['id', 'region']);
   });
@@ -88,7 +88,7 @@ describe('XlsxLoaderService', () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
 
-    const source = result.sheets[0].buildSource();
+    const source = result.candidates[0].buildSource();
     expect(source.table.columns.map((c) => c.name)).toEqual(['id', 'name']);
     expect(source.table.rows.length).toBe(1);
   });

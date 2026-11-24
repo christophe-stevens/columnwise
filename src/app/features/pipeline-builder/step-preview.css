@@ -10,12 +10,6 @@
   margin-left: 0.25rem;
 }
 
-.type-chip.warn {
-  background: #fdecea;
-  border-color: #f3c3bd;
-  color: #9a2a1f;
-}
-
 .preview-table-scroll {
   max-height: 180px;
   overflow-y: auto;

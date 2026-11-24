@@ -2,19 +2,25 @@ import { Component, inject, signal } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { FileLoaderService } from '../../data/parsing/file-loader.service';
 import { TypeInferenceService } from '../../data/parsing/type-inference.service';
-import { XlsxLoaderService, XlsxSheetOption } from '../../data/parsing/xlsx-loader.service';
+import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
+import { DatasetCandidate } from '../../data/parsing/dataset-candidate';
 import { PendingTemplateService } from '../../core/pending-template.service';
 import { TEMPLATE_BANNER_TEXT } from '../../data/models/template.model';
 import { AnalyticsService } from '../../core/analytics.service';
+import { Source } from '../../data/models/source.model';
+import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
 
-interface PendingWorkbook {
+/** Shown whenever a loader reports more than one table inside a single file — an xlsx
+ *  workbook with several sheets today, future multi-dataset formats (xlsx multi-table-per-
+ *  sheet, R .RData/.rds) tomorrow — so this one picker UI serves all of them. */
+interface PendingCandidates {
   fileName: string;
-  sheets: XlsxSheetOption[];
+  candidates: DatasetCandidate[];
   selected: Set<string>;
 }
 
-const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls']);
+const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 
 /** Fabricated, non-real data shipped as static assets (public/sample-data/) so someone can
@@ -41,7 +47,7 @@ export class FileManager {
   protected readonly error = signal<string | null>(null);
   protected readonly dragOver = signal(false);
   protected readonly maxVisibleChips = 6;
-  protected readonly pendingWorkbook = signal<PendingWorkbook | null>(null);
+  protected readonly pendingCandidates = signal<PendingCandidates | null>(null);
   protected readonly sampleFiles = SAMPLE_FILES;
 
   protected async onFilesSelected(fileList: FileList | null): Promise<void> {
@@ -59,13 +65,13 @@ export class FileManager {
           this.error.set(result.error);
           continue;
         }
-        if (result.sheets.length === 1) {
-          this.store.addSource(result.sheets[0].buildSource());
+        if (result.candidates.length === 1) {
+          this.store.addSource(result.candidates[0].buildSource());
         } else {
-          this.pendingWorkbook.set({
+          this.pendingCandidates.set({
             fileName: name,
-            sheets: result.sheets,
-            selected: new Set(result.sheets.map((s) => s.name))
+            candidates: result.candidates,
+            selected: new Set(result.candidates.map((c) => c.name))
           });
         }
         continue;
@@ -117,6 +123,11 @@ export class FileManager {
     this.store.removeSource(sourceId);
   }
 
+  protected downloadQuarantine(source: Source): void {
+    if (!source.quarantine?.rows.length) return;
+    downloadTextFile(`${slugify(source.name)}-quarantine.csv`, tableToCsv(source.quarantine), 'text/csv');
+  }
+
   /** Loads a fabricated sample CSV through the exact same path a real upload takes (so it's
    *  typed/quarantined identically) — fetched as a relative URL so it resolves correctly
    *  wherever this build is actually deployed, same as index.html's own favicon reference. */
@@ -142,28 +153,28 @@ export class FileManager {
     }
   }
 
-  protected toggleSheetSelection(sheetName: string, checked: boolean): void {
-    this.pendingWorkbook.update((pw) => {
-      if (!pw) return pw;
-      const selected = new Set(pw.selected);
-      if (checked) selected.add(sheetName);
-      else selected.delete(sheetName);
-      return { ...pw, selected };
+  protected toggleCandidateSelection(candidateName: string, checked: boolean): void {
+    this.pendingCandidates.update((pc) => {
+      if (!pc) return pc;
+      const selected = new Set(pc.selected);
+      if (checked) selected.add(candidateName);
+      else selected.delete(candidateName);
+      return { ...pc, selected };
     });
   }
 
-  protected addSelectedSheets(): void {
-    const pw = this.pendingWorkbook();
-    if (!pw) return;
+  protected addSelectedCandidates(): void {
+    const pc = this.pendingCandidates();
+    if (!pc) return;
     this.error.set(null);
-    for (const sheet of pw.sheets) {
-      if (!pw.selected.has(sheet.name)) continue;
-      this.store.addSource(sheet.buildSource());
+    for (const candidate of pc.candidates) {
+      if (!pc.selected.has(candidate.name)) continue;
+      this.store.addSource(candidate.buildSource());
     }
-    this.pendingWorkbook.set(null);
+    this.pendingCandidates.set(null);
   }
 
-  protected cancelWorkbook(): void {
-    this.pendingWorkbook.set(null);
+  protected cancelCandidates(): void {
+    this.pendingCandidates.set(null);
   }
 }

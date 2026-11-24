@@ -1,8 +1,8 @@
 <section class="panel" aria-labelledby="file-manager-heading">
   <h2 id="file-manager-heading">Files</h2>
   <p class="hint">
-    Add one or more CSV/TSV/XLSX/Stata (.dta) files. Each becomes a named source other steps can reference. Nothing
-    leaves your browser. No file handy? Try
+    Add one or more CSV/TSV/Excel (.xlsx/.xlsm/.xls)/Stata (.dta) files. Each becomes a named source other steps can
+    reference. Nothing leaves your browser. No file handy? Try
     @for (name of sampleFiles; track name) {
       <button type="button" class="btn-text" (click)="loadSample(name)">{{ name }}.csv</button>
       @if (!$last) {
@@ -27,12 +27,12 @@
     (click)="fileInput.click()"
     (keydown.enter)="fileInput.click()"
   >
-    <p><strong>Drag &amp; drop</strong> .csv / .tsv / .xlsx / .dta files here, or <span class="link">choose files</span></p>
+    <p><strong>Drag &amp; drop</strong> .csv / .tsv / .xlsx / .xlsm / .xls / .dta files here, or <span class="link">choose files</span></p>
     <input
       #fileInput
       type="file"
       multiple
-      accept=".csv,.tsv,.xlsx,.xls,.dta,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+      accept=".csv,.tsv,.xlsx,.xlsm,.xls,.dta,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
       class="visually-hidden"
       (change)="onInputChange($event)"
     />
@@ -45,20 +45,20 @@
     <p class="error" role="alert">{{ error() }}</p>
   }
 
-  @if (pendingWorkbook(); as pw) {
+  @if (pendingCandidates(); as pc) {
     <div class="sheet-picker">
-      <p class="field-hint">"{{ pw.fileName }}" has {{ pw.sheets.length }} sheets. Pick which to add (each becomes its own source):</p>
+      <p class="field-hint">"{{ pc.fileName }}" has {{ pc.candidates.length }} tables. Pick which to add (each becomes its own source):</p>
       <div class="checkbox-list">
-        @for (sheet of pw.sheets; track sheet.name) {
+        @for (candidate of pc.candidates; track candidate.name) {
           <label class="checkbox-label">
-            <input type="checkbox" [checked]="pw.selected.has(sheet.name)" (change)="toggleSheetSelection(sheet.name, $any($event.target).checked)" />
-            {{ sheet.name }}
+            <input type="checkbox" [checked]="pc.selected.has(candidate.name)" (change)="toggleCandidateSelection(candidate.name, $any($event.target).checked)" />
+            {{ candidate.name }}
           </label>
         }
       </div>
       <div class="sheet-picker-actions">
-        <button type="button" class="btn-text" (click)="cancelWorkbook()">Cancel</button>
-        <button type="button" class="btn btn-gold" [disabled]="!pw.selected.size" (click)="addSelectedSheets()">Add selected sheets</button>
+        <button type="button" class="btn-text" (click)="cancelCandidates()">Cancel</button>
+        <button type="button" class="btn btn-gold" [disabled]="!pc.selected.size" (click)="addSelectedCandidates()">Add selected</button>
       </div>
     </div>
   }
@@ -88,8 +88,16 @@
                 @if (source.table.columns.length > maxVisibleChips) {
                   <span class="type-chip type-chip-more">+{{ source.table.columns.length - maxVisibleChips }} more</span>
                 }
+                @if (source.quarantine && source.quarantine.rows.length) {
+                  <span class="type-chip warn">{{ source.quarantine.rows.length.toLocaleString() }} quarantined</span>
+                }
               </td>
-              <td><button type="button" class="btn-text" (click)="removeSource(source.id)">Remove</button></td>
+              <td>
+                @if (source.quarantine && source.quarantine.rows.length) {
+                  <button type="button" class="btn-text" (click)="downloadQuarantine(source)">Download quarantine</button>
+                }
+                <button type="button" class="btn-text" (click)="removeSource(source.id)">Remove</button>
+              </td>
             </tr>
           }
         </tbody>

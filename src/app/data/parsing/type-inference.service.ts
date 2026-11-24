@@ -2,6 +2,11 @@ import { Injectable } from '@angular/core';
 import { CellValue, ColumnInfo, ColumnType } from '../models/column.model';
 
 const SAMPLE_ROWS_FOR_TYPE_INFERENCE = 300;
+/** A non-string type only "counts" at this confidence or above — below it, the column is
+ *  reported as plain text instead of a shaky numeric/date/boolean guess. This is also the
+ *  bar a column must clear before its rare non-matching values get row-quarantined (see
+ *  rowMatchesColumns below) rather than just silently coerced to null in place. */
+const CONFIDENT_TYPE_THRESHOLD = 90;
 
 const BOOLEAN_VALUES: Record<string, true> = { true: true, false: true, yes: true, no: true, y: true, n: true };
 const NUMERIC_RE = /^-?\d+(\.\d+)?$/;
@@ -57,7 +62,26 @@ export class TypeInferenceService {
       });
 
       const confidence = Math.round((winnerCount / nonEmpty) * 100);
+      // A non-string type that doesn't clear the confidence bar isn't a real enough signal to
+      // call the column numeric/date/boolean — report it as text instead of a shaky guess.
+      if (winner !== 'string' && confidence < CONFIDENT_TYPE_THRESHOLD) {
+        return { name, type: 'string', confidence: null, empty: false } satisfies ColumnInfo;
+      }
       return { name, type: winner, confidence, empty: false } satisfies ColumnInfo;
+    });
+  }
+
+  /** True iff every non-empty cell in `row` matches its column's declared type, for columns
+   *  confident enough to matter (see CONFIDENT_TYPE_THRESHOLD — a column inference already
+   *  downgrades to 'string' below that bar, so checking `type !== 'string'` here is exactly
+   *  "is this column confident"). Used to split newly-loaded rows into clean vs quarantined:
+   *  a row quarantines on any confident column it fails, not just the non-matching cell. */
+  rowMatchesColumns(row: string[], columns: ColumnInfo[]): boolean {
+    return columns.every((col, i) => {
+      if (col.type === 'string') return true;
+      const raw = row[i];
+      if (raw === undefined || raw.trim() === '') return true;
+      return this.valueMatchesType(raw.trim(), col.type);
     });
   }
 

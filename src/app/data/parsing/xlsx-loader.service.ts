@@ -3,17 +3,13 @@ import { Source } from '../models/source.model';
 import { TypeInferenceService } from './type-inference.service';
 import { buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
+import { DatasetCandidate, MultiSourceLoadResult } from './dataset-candidate';
 
-export interface XlsxSheetOption {
-  name: string;
-  /** Lazy — only the sheet the user actually picks gets converted to a Source. */
-  buildSource: () => Source;
-}
-
-export type XlsxLoadResult = { ok: true; sheets: XlsxSheetOption[] } | { ok: false; error: string };
+export type XlsxSheetOption = DatasetCandidate;
+export type XlsxLoadResult = MultiSourceLoadResult;
 
 /**
- * Reads .xlsx/.xls workbooks entirely client-side via SheetJS, feeding the exact same
+ * Reads .xlsx/.xlsm/.xls workbooks entirely client-side via SheetJS, feeding the exact same
  * buildSourceTable() model CSV/TSV use — xlsx is just another loader, not a parallel data
  * model. SheetJS itself is loaded via a dynamic import (not a top-level one) so it never
  * lands in the eagerly-loaded app shell — only a user who actually opens an .xlsx file
@@ -26,8 +22,8 @@ export class XlsxLoaderService {
   async readWorkbook(file: File): Promise<XlsxLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
-    if (ext !== '.xlsx' && ext !== '.xls') {
-      return { ok: false, error: `Unsupported file type (${ext || 'unknown'}). Only .xlsx and .xls are supported here.` };
+    if (ext !== '.xlsx' && ext !== '.xls' && ext !== '.xlsm') {
+      return { ok: false, error: `Unsupported file type (${ext || 'unknown'}). Only .xlsx, .xlsm and .xls are supported here.` };
     }
     if (file.size === 0) {
       return { ok: false, error: `"${name}" is empty.` };
@@ -55,7 +51,7 @@ export class XlsxLoaderService {
     const typeInference = this.typeInference;
     const multiSheet = workbook.SheetNames.length > 1;
 
-    const sheets: XlsxSheetOption[] = workbook.SheetNames.map((sheetName) => ({
+    const candidates: DatasetCandidate[] = workbook.SheetNames.map((sheetName) => ({
       name: sheetName,
       buildSource: (): Source => {
         const sheet = workbook.Sheets[sheetName];
@@ -71,18 +67,20 @@ export class XlsxLoaderService {
         const usableRows = firstNonEmptyIdx === -1 ? [] : rows.slice(firstNonEmptyIdx);
         const header = usableRows[0] ?? [];
         const dataRows = usableRows.slice(1);
+        const built = buildSourceTable(header, dataRows, typeInference);
 
         return {
           id: generateId(),
           name: multiSheet ? `${name}: ${sheetName}` : name,
           addedAt: new Date().toISOString(),
           delimiter: ',',
-          table: buildSourceTable(header, dataRows, typeInference),
+          table: built.table,
+          quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
           fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
         };
       }
     }));
 
-    return { ok: true, sheets };
+    return { ok: true, candidates };
   }
 }

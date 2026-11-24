@@ -1,5 +1,5 @@
 import { Table } from '../models/table.model';
-import { TypeInferenceService } from './type-inference.service';
+import { TypeInferenceService, columnFormat } from './type-inference.service';
 
 export interface SourceTableResult {
   table: Table;
@@ -26,7 +26,7 @@ export function buildSourceTable(header: string[], dataRows: string[][], typeInf
     rows.map((row) =>
       columns.map((col, i) => {
         const raw = row[i] ?? '';
-        return { raw, value: typeInference.coerceValue(raw, col.type) };
+        return { raw, value: typeInference.coerceValue(raw, col.type, columnFormat(col)) };
       })
     );
 

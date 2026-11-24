@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Cell, ColumnType } from '../models/column.model';
+import { Cell, ColumnInfo, ColumnType } from '../models/column.model';
 import { Table } from '../models/table.model';
 import { FilterStep } from '../models/step.model';
 import { ExpressionEvaluatorService } from '../expression/expression-evaluator.service';
 import { isTruthy } from '../expression/expression-tokens';
-import { TypeInferenceService } from '../parsing/type-inference.service';
+import { TypeInferenceService, columnFormat } from '../parsing/type-inference.service';
 import { rowToRecord } from './row-record';
 
 export interface FilterResult {
@@ -33,11 +33,12 @@ export class FilterService {
     }
 
     const colIdx = table.columns.findIndex((c) => c.name === step.column);
-    const colType: ColumnType = table.columns[colIdx]?.type ?? 'string';
-    return this.split(table, (row) => this.matchesOperator(row[colIdx], colType, step));
+    const col: ColumnInfo | undefined = table.columns[colIdx];
+    return this.split(table, (row) => this.matchesOperator(row[colIdx], col, step));
   }
 
-  private matchesOperator(cell: Cell | undefined, colType: ColumnType, step: FilterStep): boolean {
+  private matchesOperator(cell: Cell | undefined, col: ColumnInfo | undefined, step: FilterStep): boolean {
+    const colType: ColumnType = col?.type ?? 'string';
     if (!cell) return false;
 
     if (step.operator === 'isEmpty') return cell.raw.trim() === '';
@@ -58,7 +59,7 @@ export class FilterService {
     }
 
     // eq/neq/gt/lt/gte/lte
-    const compareValue = this.typeInference.coerceValue(step.compareValue, colType);
+    const compareValue = this.typeInference.coerceValue(step.compareValue, colType, col && columnFormat(col));
     if (step.operator === 'eq') return cell.value === compareValue;
     if (step.operator === 'neq') return cell.value !== compareValue;
     if (cell.value === null || compareValue === null) return false; // gt/lt/gte/lte: null never compares true

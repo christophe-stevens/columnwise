@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Cell } from '../models/column.model';
 import { Table } from '../models/table.model';
 import { ReplaceStep } from '../models/step.model';
-import { TypeInferenceService } from '../parsing/type-inference.service';
+import { TypeInferenceService, columnFormat } from '../parsing/type-inference.service';
 
 export interface ReplaceResult {
   output: Table;
@@ -45,9 +45,10 @@ export class ReplaceService {
     });
 
     for (const i of targetIdxs) {
-      const type = newColumns[i].type;
+      const col = newColumns[i];
+      const format = columnFormat(col);
       for (const row of newRows) {
-        row[i] = { raw: row[i].raw, value: this.typeInference.coerceValue(row[i].raw, type) };
+        row[i] = { raw: row[i].raw, value: this.typeInference.coerceValue(row[i].raw, col.type, format) };
       }
     }
 

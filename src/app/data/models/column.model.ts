@@ -9,6 +9,16 @@ export interface ColumnInfo {
   /** A descriptive variable label from the source file (SAS/SPSS/Stata all carry one
    *  separately from the column name); absent for formats that don't have the concept. */
   label?: string;
+  /** A consistent non-numeric unit (currency symbol, "%", "kg", ...) stripped from every
+   *  value before parsing; absent when the column has no shared unit. */
+  unit?: string;
+  /** '.' or ',' — only set for numeric columns; absent means the plain '.' default applied
+   *  with no real ambiguity to resolve. */
+  decimalSeparator?: string;
+  thousandsSeparator?: string;
+  /** False when decimalSeparator/thousandsSeparator came from the browser's own locale as a
+   *  tiebreaker rather than from a pattern actually observed in the column's data. */
+  localeDetected?: boolean;
 }
 
 export type CellValue = string | number | boolean | null;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TypeInferenceService } from './type-inference.service';
+import { TypeInferenceService, columnFormat } from './type-inference.service';
 
 describe('TypeInferenceService.inferColumnTypes', () => {
   const svc = new TypeInferenceService();
@@ -47,6 +47,30 @@ describe('TypeInferenceService.inferColumnTypes', () => {
     const types = svc.inferColumnTypes(header, rows);
     expect(types[0].empty).toBe(true);
     expect(types[0].confidence).toBeNull();
+  });
+
+  it('detects a shared currency unit and reports the column as numeric with the unit stripped', () => {
+    const header = ['price'];
+    const rows = [['£12.34'], ['£5.00'], ['£1,234.50']];
+    const types = svc.inferColumnTypes(header, rows);
+    expect(types[0].type).toBe('numeric');
+    expect(types[0].unit).toBe('£');
+    expect(types[0].decimalSeparator).toBe('.');
+  });
+
+  it('coerces a cell in a unit-typed column to the plain numeric value, unit stripped', () => {
+    const header = ['price'];
+    const rows = [['£12.34'], ['£5.00'], ['£1,234.50']];
+    const [col] = svc.inferColumnTypes(header, rows);
+    expect(svc.coerceValue('£1,234.50', col.type, columnFormat(col))).toBeCloseTo(1234.5);
+  });
+
+  it('does not attach unit/locale fields to a plain numeric column with no unit', () => {
+    const header = ['age'];
+    const rows = [['24'], ['31'], ['45']];
+    const [col] = svc.inferColumnTypes(header, rows);
+    expect(col.type).toBe('numeric');
+    expect(col.unit).toBeUndefined();
   });
 });
 

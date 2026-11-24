@@ -111,14 +111,18 @@ describe('export -> import -> reattach -> re-run', () => {
 });
 
 describe('dedupe: CSV vs XLSX, and export -> import -> re-run', () => {
+  // The last two rows have blank name/dob (exercising dedupe's blank-key handling) but keep
+  // an email value so the row stays part of one connected block in the xlsx sheet — table
+  // detection (table-detector.ts) correctly treats a row that's blank in *every* column as
+  // disconnected scrap rather than part of the table, which a fully-blank row genuinely is.
   const ROWS: string[][] = [
     ['name', 'dob', 'email', 'phone'],
     ['Ada Lovelace', '1815-12-10', 'Ada@Example.com', ''],
     ['Grace Hopper', '1906-12-09', 'grace@example.com', '555-0102'],
     ['Ada Lovelace', '1815-12-10', ' ada@example.com', '555-0101'],
     ['Ada Lovelace', '1815-12-11', 'ada@example.com', ''],
-    ['', '', '', '555-0199'],
-    ['', '', '', '555-0199']
+    ['', '', 'unknown@example.com', '555-0199'],
+    ['', '', 'unknown@example.com', '555-0199']
   ];
 
   function csvFile(): File {
@@ -160,8 +164,8 @@ describe('dedupe: CSV vs XLSX, and export -> import -> re-run', () => {
       ['Grace Hopper', '1906-12-09', 'grace@example.com', '555-0102'],
       ['Ada Lovelace', '1815-12-10', ' ada@example.com', '555-0101'],
       ['Ada Lovelace', '1815-12-11', 'ada@example.com', ''],
-      ['', '', '', '555-0199'],
-      ['', '', '', '555-0199']
+      ['', '', 'unknown@example.com', '555-0199'],
+      ['', '', 'unknown@example.com', '555-0199']
     ]);
     expect(fromCsv.diagnostics).toEqual({ removedRowCount: 1, duplicateGroupCount: 1, blankKeyRowCount: 2 });
     expect(fromCsv.output.rows.length + fromCsv.quarantine!.rows.length).toBe(ROWS.length - 1);

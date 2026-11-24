@@ -4,6 +4,7 @@ import { TypeInferenceService } from './type-inference.service';
 import { buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 import { DatasetCandidate, MultiSourceLoadResult } from './dataset-candidate';
+import { detectTables, sliceRegion } from './table-detector';
 
 export type XlsxSheetOption = DatasetCandidate;
 export type XlsxLoadResult = MultiSourceLoadResult;
@@ -49,37 +50,50 @@ export class XlsxLoaderService {
     }
 
     const typeInference = this.typeInference;
-    const multiSheet = workbook.SheetNames.length > 1;
 
-    const candidates: DatasetCandidate[] = workbook.SheetNames.map((sheetName) => ({
-      name: sheetName,
-      buildSource: (): Source => {
-        const sheet = workbook.Sheets[sheetName];
-        // raw:false formats every cell (numbers, dates) to its displayed text, so xlsx cells
-        // become plain strings just like a CSV field — the same coercion path in
-        // TypeInferenceService then re-derives the typed value from that text either way.
-        const rawRows: unknown[][] = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
-        const rows: string[][] = rawRows.map((row) => row.map((cell) => (cell === undefined || cell === null ? '' : String(cell))));
+    // One sheet can hold more than one table (side by side, stacked with a blank row
+    // between, or a tiny real table lost inside a sheet whose reported used-range sprawls
+    // well past the actual data) — detectTables() finds each one; a sheet with exactly one
+    // behaves exactly as it always did (the whole used area, treated as one table).
+    const perSheetRegions = workbook.SheetNames.map((sheetName) => {
+      const sheet = workbook.Sheets[sheetName];
+      // raw:false formats every cell (numbers, dates) to its displayed text, so xlsx cells
+      // become plain strings just like a CSV field — the same coercion path in
+      // TypeInferenceService then re-derives the typed value from that text either way.
+      const rawRows: unknown[][] = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+      const grid: string[][] = rawRows.map((row) => row.map((cell) => (cell === undefined || cell === null ? '' : String(cell))));
+      return { sheetName, grid, regions: detectTables(grid) };
+    });
 
-        // Skip leading fully-empty rows (a common pattern: a blank row or two above the
-        // real header) rather than assuming row 0 is always the header.
-        const firstNonEmptyIdx = rows.findIndex((row) => row.some((cell) => cell !== ''));
-        const usableRows = firstNonEmptyIdx === -1 ? [] : rows.slice(firstNonEmptyIdx);
-        const header = usableRows[0] ?? [];
-        const dataRows = usableRows.slice(1);
-        const built = buildSourceTable(header, dataRows, typeInference);
+    const totalCandidates = perSheetRegions.reduce((sum, s) => sum + s.regions.length, 0);
+    if (!totalCandidates) {
+      return { ok: false, error: `"${name}" has no table-shaped data (looking for at least 10 non-empty cells spanning 2+ rows and 2+ columns).` };
+    }
+    const multi = totalCandidates > 1;
 
+    const candidates: DatasetCandidate[] = perSheetRegions.flatMap(({ sheetName, grid, regions }) => {
+      const multiTableInSheet = regions.length > 1;
+      return regions.map((region, i) => {
+        const label = multiTableInSheet ? `${sheetName} (Table ${i + 1})` : sheetName;
         return {
-          id: generateId(),
-          name: multiSheet ? `${name}: ${sheetName}` : name,
-          addedAt: new Date().toISOString(),
-          delimiter: ',',
-          table: built.table,
-          quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
-          fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
+          name: label,
+          buildSource: (): Source => {
+            const { header, dataRows } = sliceRegion(grid, region);
+            const built = buildSourceTable(header, dataRows, typeInference);
+
+            return {
+              id: generateId(),
+              name: multi ? `${name}: ${label}` : name,
+              addedAt: new Date().toISOString(),
+              delimiter: ',',
+              table: built.table,
+              quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
+              fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
+            };
+          }
         };
-      }
-    }));
+      });
+    });
 
     return { ok: true, candidates };
   }

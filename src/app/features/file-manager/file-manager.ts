@@ -6,6 +6,7 @@ import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { XptLoaderService } from '../../data/parsing/xpt-loader.service';
 import { SavLoaderService } from '../../data/parsing/sav-loader.service';
+import { RdsLoaderService } from '../../data/parsing/rds-loader.service';
 import { DatasetCandidate } from '../../data/parsing/dataset-candidate';
 import { PendingTemplateService } from '../../core/pending-template.service';
 import { TEMPLATE_BANNER_TEXT } from '../../data/models/template.model';
@@ -26,6 +27,7 @@ const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 const XPT_EXTENSIONS = new Set(['.xpt']);
 const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
+const RDS_EXTENSIONS = new Set(['.rds', '.rdata', '.rda']);
 
 /** Fabricated, non-real data shipped as static assets (public/sample-data/) so someone can
  *  try a merge/derive/aggregate without hunting down their own file first. */
@@ -44,6 +46,7 @@ export class FileManager {
   private readonly dtaLoader = inject(DtaLoaderService);
   private readonly xptLoader = inject(XptLoaderService);
   private readonly savLoader = inject(SavLoaderService);
+  private readonly rdsLoader = inject(RdsLoaderService);
   protected readonly typeInference = inject(TypeInferenceService);
   protected readonly pendingTemplate = inject(PendingTemplateService);
   protected readonly templateBannerText = TEMPLATE_BANNER_TEXT;
@@ -71,15 +74,17 @@ export class FileManager {
           this.error.set(result.error);
           continue;
         }
-        if (result.candidates.length === 1) {
-          this.store.addSource(result.candidates[0].buildSource());
-        } else {
-          this.pendingCandidates.set({
-            fileName: name,
-            candidates: result.candidates,
-            selected: new Set(result.candidates.map((c) => c.name))
-          });
+        this.handleMultiCandidateResult(name, result.candidates);
+        continue;
+      }
+
+      if (RDS_EXTENSIONS.has(ext)) {
+        const result = await this.rdsLoader.load(file);
+        if (!result.ok) {
+          this.error.set(result.error);
+          continue;
         }
+        this.handleMultiCandidateResult(name, result.candidates);
         continue;
       }
 
@@ -122,6 +127,21 @@ export class FileManager {
     }
 
     this.busy.set(false);
+  }
+
+  /** A file with a single candidate (the common case) is added straight away; one with
+   *  several (an xlsx workbook with multiple sheets, an R file with multiple tables) opens
+   *  the picker so the user chooses which ones to add. */
+  private handleMultiCandidateResult(fileName: string, candidates: DatasetCandidate[]): void {
+    if (candidates.length === 1) {
+      this.store.addSource(candidates[0].buildSource());
+    } else {
+      this.pendingCandidates.set({
+        fileName,
+        candidates,
+        selected: new Set(candidates.map((c) => c.name))
+      });
+    }
   }
 
   protected onInputChange(event: Event): void {

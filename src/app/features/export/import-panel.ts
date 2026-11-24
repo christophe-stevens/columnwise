@@ -9,6 +9,8 @@ import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { XptLoaderService } from '../../data/parsing/xpt-loader.service';
 import { SavLoaderService } from '../../data/parsing/sav-loader.service';
+import { RdsLoaderService } from '../../data/parsing/rds-loader.service';
+import { DatasetCandidate } from '../../data/parsing/dataset-candidate';
 import { LicenseService, isLicenseUsable } from '../license/license.service';
 import { PipelineHandoffService } from './pipeline-handoff.service';
 
@@ -16,6 +18,7 @@ const XLSX_EXTENSIONS = new Set(['.xlsx', '.xls', '.xlsm']);
 const DTA_EXTENSIONS = new Set(['.dta']);
 const XPT_EXTENSIONS = new Set(['.xpt']);
 const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
+const RDS_EXTENSIONS = new Set(['.rds', '.rdata', '.rda']);
 
 type ReattachStatus = 'missing' | 'mismatch' | 'ok';
 
@@ -32,6 +35,7 @@ export class ImportPanel {
   private readonly dtaLoader = inject(DtaLoaderService);
   private readonly xptLoader = inject(XptLoaderService);
   private readonly savLoader = inject(SavLoaderService);
+  private readonly rdsLoader = inject(RdsLoaderService);
   protected readonly license = inject(LicenseService);
   private readonly handoff = inject(PipelineHandoffService);
 
@@ -110,12 +114,17 @@ export class ImportPanel {
         this.error.set(result.error);
         return;
       }
-      // Reattachment already knows the expected shape (unlike a fresh load) — pick whichever
-      // sheet's columns match it; if none match (or there's only one sheet), fall back to the
-      // first sheet and let the existing status check report a mismatch honestly.
-      const built = result.candidates.map((s) => s.buildSource());
-      const bestMatch = built.find((source) => sheetMatchesExpectedColumns(source.table.columns, sourceRef)) ?? built[0];
-      this.attach(sourceRef, bestMatch);
+      this.attachBestMatch(sourceRef, result.candidates);
+      return;
+    }
+
+    if (RDS_EXTENSIONS.has(ext)) {
+      const result = await this.rdsLoader.load(file);
+      if (!result.ok) {
+        this.error.set(result.error);
+        return;
+      }
+      this.attachBestMatch(sourceRef, result.candidates);
       return;
     }
 
@@ -164,6 +173,17 @@ export class ImportPanel {
       copy.set(sourceRef.id, attached);
       return copy;
     });
+  }
+
+  /** Reattachment already knows the expected shape (unlike a fresh load) — pick whichever
+   *  candidate's columns match it; if none match (or there's only one), fall back to the
+   *  first and let the existing status check report a mismatch honestly. Used for any
+   *  format that can hold more than one table in a single file (xlsx sheets, R's multiple
+   *  objects). */
+  private attachBestMatch(sourceRef: SourceRef, candidates: DatasetCandidate[]): void {
+    const built = candidates.map((c) => c.buildSource());
+    const bestMatch = built.find((source) => sheetMatchesExpectedColumns(source.table.columns, sourceRef)) ?? built[0];
+    this.attach(sourceRef, bestMatch);
   }
 
   /**

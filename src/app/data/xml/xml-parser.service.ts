@@ -125,10 +125,20 @@ function parseSource(sourceEl: Element): SourceRef {
   const expectedRowCount = requireInt(sourceEl, 'expectedRowCount', 'source');
   const expectedColumnCount = requireInt(sourceEl, 'expectedColumnCount', 'source');
   const columnsEl = requireChild(sourceEl, 'columns');
-  const expectedColumns = childElements(columnsEl, 'column').map((colEl) => ({
-    name: requireAttr(colEl, 'name', 'column'),
-    type: requireEnum(colEl, 'type', COLUMN_TYPES, 'column')
-  }));
+  const expectedColumns = childElements(columnsEl, 'column').map((colEl) => {
+    const confidenceRaw = colEl.getAttribute('confidence');
+    return {
+      name: requireAttr(colEl, 'name', 'column'),
+      type: requireEnum(colEl, 'type', COLUMN_TYPES, 'column'),
+      label: colEl.getAttribute('label') ?? undefined,
+      unit: colEl.getAttribute('unit') ?? undefined,
+      decimalSeparator: colEl.getAttribute('decimalSeparator') ?? undefined,
+      thousandsSeparator: colEl.getAttribute('thousandsSeparator') ?? undefined,
+      localeDetected: colEl.hasAttribute('localeDetected') ? colEl.getAttribute('localeDetected') === 'true' : undefined,
+      confidence: confidenceRaw !== null ? Number(confidenceRaw) : undefined,
+      empty: colEl.hasAttribute('empty') ? colEl.getAttribute('empty') === 'true' : undefined
+    };
+  });
   return { id, name, expectedRowCount, expectedColumnCount, expectedColumns };
 }
 

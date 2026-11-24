@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Columnwise pipeline export format (v1). Documents the shape/enums of a pipeline spec;
+  Columnwise pipeline export format. Documents the shape/enums of a pipeline spec;
   because a browser has no native XSD validator, the app itself (XmlParserService) is
   responsible for enforcing the conditional required-ness noted below — this file is a
   versioned, human-and-tool-readable contract, not a runtime guarantee.
@@ -56,6 +56,19 @@
               <xs:complexType>
                 <xs:attribute name="name" type="xs:string" use="required"/>
                 <xs:attribute name="type" type="ColumnTypeEnum" use="required"/>
+                <!--
+                  Added in v2, all optional so a v1-exported spec still parses unchanged:
+                  a reattached file's columns are matched against these (plus name+type)
+                  for a more robust "does this look like the same column" check than bare
+                  name+type alone — see reattach-match.ts. Mirrors ColumnInfo (column.model.ts).
+                -->
+                <xs:attribute name="label" type="xs:string" use="optional"/>
+                <xs:attribute name="unit" type="xs:string" use="optional"/>
+                <xs:attribute name="decimalSeparator" type="xs:string" use="optional"/>
+                <xs:attribute name="thousandsSeparator" type="xs:string" use="optional"/>
+                <xs:attribute name="localeDetected" type="xs:boolean" use="optional"/>
+                <xs:attribute name="confidence" type="xs:nonNegativeInteger" use="optional"/>
+                <xs:attribute name="empty" type="xs:boolean" use="optional"/>
               </xs:complexType>
             </xs:element>
           </xs:sequence>

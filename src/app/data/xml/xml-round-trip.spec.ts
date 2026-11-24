@@ -189,6 +189,32 @@ describe('XML round trip', () => {
     expect(() => parser.parse(badXml)).toThrow(XmlParseError);
   });
 
+  it('round-trips the new optional per-column metadata (label/unit/locale/confidence)', async () => {
+    const pipeline = buildSamplePipeline();
+    pipeline.sources[0].expectedColumns[2] = {
+      name: 'price',
+      type: 'numeric',
+      label: 'Unit price',
+      unit: '£',
+      decimalSeparator: '.',
+      thousandsSeparator: ',',
+      localeDetected: true,
+      confidence: 97
+    };
+    const richXml = await serializer.serialize(pipeline);
+    const reparsed = parser.parse(richXml);
+    expect(reparsed.sources[0].expectedColumns[2]).toEqual(pipeline.sources[0].expectedColumns[2]);
+  });
+
+  it('writes empty="true" only for a genuinely empty column (false is the common case, omitted on the wire)', async () => {
+    const pipeline = buildSamplePipeline();
+    pipeline.sources[0].expectedColumns[3] = { name: 'qty', type: 'numeric', empty: true };
+    const richXml = await serializer.serialize(pipeline);
+    expect(richXml).toContain('empty="true"');
+    const reparsed = parser.parse(richXml);
+    expect(reparsed.sources[0].expectedColumns[3].empty).toBe(true);
+  });
+
   it('reads a dedupe step exported before ignoreCaseAndSpaces existed as exact matching', () => {
     const legacyXml = xml.replace(/ ignoreCaseAndSpaces="true"/, '');
     expect(legacyXml).not.toBe(xml);

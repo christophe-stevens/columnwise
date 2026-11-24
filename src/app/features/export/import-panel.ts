@@ -5,6 +5,7 @@ import { FileLoaderService } from '../../data/parsing/file-loader.service';
 import { Pipeline } from '../../data/models/pipeline.model';
 import { Source, SourceRef } from '../../data/models/source.model';
 import { reattachSource } from '../../data/parsing/reattach-source';
+import { ReattachMatch, matchSourceToRef } from '../../data/parsing/reattach-match';
 import { XlsxLoaderService } from '../../data/parsing/xlsx-loader.service';
 import { DtaLoaderService } from '../../data/parsing/dta-loader.service';
 import { XptLoaderService } from '../../data/parsing/xpt-loader.service';
@@ -57,12 +58,23 @@ export class ImportPanel {
     });
   }
 
-  protected readonly reattachStatus = computed<Map<string, ReattachStatus>>(() => {
+  /** Full per-column match detail (name/type/row-count) for the file currently reattached
+   *  to each source, or null while nothing's been chosen yet — see reattach-match.ts. */
+  protected readonly reattachDetail = computed<Map<string, ReattachMatch | null>>(() => {
     const pipeline = this.pendingPipeline();
-    const map = new Map<string, ReattachStatus>();
+    const map = new Map<string, ReattachMatch | null>();
     if (!pipeline) return map;
     for (const ref of pipeline.sources) {
-      map.set(ref.id, this.statusFor(ref));
+      const attached = this.reattachedSources().get(ref.id);
+      map.set(ref.id, attached ? matchSourceToRef(attached.table, ref) : null);
+    }
+    return map;
+  });
+
+  protected readonly reattachStatus = computed<Map<string, ReattachStatus>>(() => {
+    const map = new Map<string, ReattachStatus>();
+    for (const [id, detail] of this.reattachDetail()) {
+      map.set(id, detail === null ? 'missing' : detail.ok ? 'ok' : 'mismatch');
     }
     return map;
   });
@@ -72,15 +84,6 @@ export class ImportPanel {
     if (!pipeline || !pipeline.sources.length) return false;
     return pipeline.sources.every((s) => this.reattachStatus().get(s.id) === 'ok');
   });
-
-  private statusFor(ref: SourceRef): ReattachStatus {
-    const attached = this.reattachedSources().get(ref.id);
-    if (!attached) return 'missing';
-    const rowsMatch = attached.table.rows.length === ref.expectedRowCount;
-    const colsMatch = attached.table.columns.length === ref.expectedColumnCount;
-    const namesMatch = attached.table.columns.every((c, i) => c.name === ref.expectedColumns[i]?.name);
-    return rowsMatch && colsMatch && namesMatch ? 'ok' : 'mismatch';
-  }
 
   protected async onSpecSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
@@ -182,7 +185,7 @@ export class ImportPanel {
    *  objects). */
   private attachBestMatch(sourceRef: SourceRef, candidates: DatasetCandidate[]): void {
     const built = candidates.map((c) => c.buildSource());
-    const bestMatch = built.find((source) => sheetMatchesExpectedColumns(source.table.columns, sourceRef)) ?? built[0];
+    const bestMatch = built.find((source) => matchSourceToRef(source.table, sourceRef).ok) ?? built[0];
     this.attach(sourceRef, bestMatch);
   }
 
@@ -214,9 +217,4 @@ export class ImportPanel {
     this.reattachedSources.set(new Map());
     this.error.set(null);
   }
-}
-
-function sheetMatchesExpectedColumns(columns: { name: string }[], ref: SourceRef): boolean {
-  if (columns.length !== ref.expectedColumns.length) return false;
-  return columns.every((c, i) => c.name === ref.expectedColumns[i]?.name);
 }

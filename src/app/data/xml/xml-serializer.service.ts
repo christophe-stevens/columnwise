@@ -65,6 +65,13 @@ function buildSources(doc: Document, sources: SourceRef[]): Element {
       const colEl = doc.createElement('column');
       colEl.setAttribute('name', col.name);
       colEl.setAttribute('type', col.type);
+      if (col.label) colEl.setAttribute('label', col.label);
+      if (col.unit) colEl.setAttribute('unit', col.unit);
+      if (col.decimalSeparator) colEl.setAttribute('decimalSeparator', col.decimalSeparator);
+      if (col.thousandsSeparator) colEl.setAttribute('thousandsSeparator', col.thousandsSeparator);
+      if (col.localeDetected !== undefined) colEl.setAttribute('localeDetected', String(col.localeDetected));
+      if (col.confidence !== undefined) colEl.setAttribute('confidence', String(col.confidence));
+      if (col.empty) colEl.setAttribute('empty', String(col.empty));
       columnsEl.appendChild(colEl);
     }
     sourceEl.appendChild(columnsEl);

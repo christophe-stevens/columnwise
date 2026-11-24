@@ -17,19 +17,45 @@
     <ul class="reattach-list">
       @for (ref of pendingPipeline()!.sources; track ref.id) {
         <li class="reattach-row">
-          <span class="reattach-name">{{ ref.name }}</span>
-          <span class="status-badge" [class]="reattachStatus().get(ref.id) === 'ok' ? 'ok' : 'blocked'">
-            {{ reattachStatus().get(ref.id) === 'ok' ? 'matched' : reattachStatus().get(ref.id) }}
-          </span>
-          <label class="btn btn-outline file-picker-btn small">
-            Choose file
-            <input
-              type="file"
-              accept=".csv,.tsv,.xlsx,.xlsm,.xls,.dta,.xpt,.sav,.zsav,.rds,.RData,.rda,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
-              class="visually-hidden"
-              (change)="onSourceFileSelected(ref, $event)"
-            />
-          </label>
+          <div class="reattach-row-main">
+            <span class="reattach-name">{{ ref.name }}</span>
+            <span class="status-badge" [class]="reattachStatus().get(ref.id) === 'ok' ? 'ok' : 'blocked'">
+              {{ reattachStatus().get(ref.id) === 'ok' ? 'matched' : reattachStatus().get(ref.id) }}
+            </span>
+            <label class="btn btn-outline file-picker-btn small">
+              Choose file
+              <input
+                type="file"
+                accept=".csv,.tsv,.xlsx,.xlsm,.xls,.dta,.xpt,.sav,.zsav,.rds,.RData,.rda,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                class="visually-hidden"
+                (change)="onSourceFileSelected(ref, $event)"
+              />
+            </label>
+          </div>
+
+          @if (reattachDetail().get(ref.id); as detail) {
+            @if (!detail.ok) {
+              <ul class="reattach-column-detail">
+                @if (!detail.rowCountMatches) {
+                  <li class="type-chip warn">row count: expected {{ ref.expectedRowCount }}</li>
+                }
+                @for (col of detail.columns; track col.name) {
+                  @if (col.status !== 'matched') {
+                    <li class="type-chip warn">
+                      {{ col.name }}:
+                      @if (col.status === 'missing') {
+                        missing (expected {{ col.expectedType }})
+                      } @else if (col.status === 'extra') {
+                        not in the saved spec
+                      } @else {
+                        expected {{ col.expectedType }}, got {{ col.actualType }}
+                      }
+                    </li>
+                  }
+                }
+              </ul>
+            }
+          }
         </li>
       }
     </ul>

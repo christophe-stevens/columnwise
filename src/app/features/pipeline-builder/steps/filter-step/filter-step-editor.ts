@@ -1,11 +1,12 @@
 import { Component, ElementRef, computed, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { PipelineStore } from '../../../../data/store/pipeline-store';
-import { FilterStep, FilterOperator } from '../../../../data/models/step.model';
+import { FilterStep, FilterOperator, StepInputRef } from '../../../../data/models/step.model';
 import { ColumnType } from '../../../../data/models/column.model';
 import { ExpressionEvaluatorService } from '../../../../data/expression/expression-evaluator.service';
 import { ExpressionSuggestion, getExpressionSuggestions } from '../../../../data/expression/expression-autocomplete';
-import { resolveTable } from '../../../../data/engine/resolve-input';
+import { InputOption, listAvailableInputs, resolveTable } from '../../../../data/engine/resolve-input';
 import { StepPreview } from '../../step-preview';
+import { InputSourcePicker } from '../input-source-picker/input-source-picker';
 
 const NUMERIC_OR_DATE_OPERATORS: FilterOperator[] = ['eq', 'neq', 'gt', 'lt', 'gte', 'lte', 'isEmpty', 'isNotEmpty'];
 const BOOLEAN_OPERATORS: FilterOperator[] = ['eq', 'neq', 'isEmpty', 'isNotEmpty'];
@@ -37,7 +38,7 @@ function operatorsForType(type: ColumnType | undefined): FilterOperator[] {
 
 @Component({
   selector: 'app-filter-step-editor',
-  imports: [StepPreview],
+  imports: [StepPreview, InputSourcePicker],
   templateUrl: './filter-step-editor.html',
   styleUrl: './filter-step-editor.css'
 })
@@ -49,8 +50,13 @@ export class FilterStepEditor {
 
   protected readonly operatorLabels = OPERATOR_LABELS;
 
+  protected readonly inputOptions = computed<InputOption[]>(() =>
+    listAvailableInputs(this.store.sources(), this.store.steps(), this.step().id)
+  );
+  protected readonly draftInput = linkedSignal<StepInputRef>(() => this.step().input);
+
   protected readonly availableColumns = computed(
-    () => resolveTable(this.step().input, this.store.sources(), this.store.runResult())?.columns ?? []
+    () => resolveTable(this.draftInput(), this.store.sources(), this.store.runResult())?.columns ?? []
   );
   protected readonly availableColumnNames = computed(() => this.availableColumns().map((c) => c.name));
 
@@ -133,6 +139,7 @@ export class FilterStepEditor {
     }
 
     this.store.updateStep(this.step().id, {
+      input: this.draftInput(),
       mode: this.draftMode(),
       column: this.draftColumn(),
       operator: this.draftOperator(),

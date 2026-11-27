@@ -1,12 +1,13 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { PipelineStore } from '../../../../data/store/pipeline-store';
-import { DedupeStep } from '../../../../data/models/step.model';
-import { resolveTable } from '../../../../data/engine/resolve-input';
+import { DedupeStep, StepInputRef } from '../../../../data/models/step.model';
+import { InputOption, listAvailableInputs, resolveTable } from '../../../../data/engine/resolve-input';
 import { StepPreview } from '../../step-preview';
+import { InputSourcePicker } from '../input-source-picker/input-source-picker';
 
 @Component({
   selector: 'app-dedupe-step-editor',
-  imports: [StepPreview],
+  imports: [StepPreview, InputSourcePicker],
   templateUrl: './dedupe-step-editor.html',
   styleUrl: './dedupe-step-editor.css'
 })
@@ -15,8 +16,13 @@ export class DedupeStepEditor {
 
   private readonly store = inject(PipelineStore);
 
+  protected readonly inputOptions = computed<InputOption[]>(() =>
+    listAvailableInputs(this.store.sources(), this.store.steps(), this.step().id)
+  );
+  protected readonly draftInput = linkedSignal<StepInputRef>(() => this.step().input);
+
   protected readonly availableColumns = computed(
-    () => resolveTable(this.step().input, this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
+    () => resolveTable(this.draftInput(), this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
   );
 
   protected readonly draftCompareMode = linkedSignal(() => this.step().compareMode);
@@ -37,6 +43,7 @@ export class DedupeStepEditor {
 
   protected apply(): void {
     this.store.updateStep(this.step().id, {
+      input: this.draftInput(),
       compareMode: this.draftCompareMode(),
       columns: this.draftColumns(),
       keep: this.draftKeep(),

@@ -1,3 +1,5 @@
+<app-input-source-picker [value]="draftInput()" [options]="inputOptions()" (changed)="draftInput.set($event)" />
+
 <div class="field">
   <label for="select-columns-mode">Mode</label>
   <select id="select-columns-mode" [value]="draftMode()" (change)="draftMode.set($any($event.target).value)">

@@ -1,14 +1,15 @@
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { PipelineStore } from '../../../../data/store/pipeline-store';
-import { ReplacePair, ReplaceStep } from '../../../../data/models/step.model';
-import { resolveTable } from '../../../../data/engine/resolve-input';
+import { ReplacePair, ReplaceStep, StepInputRef } from '../../../../data/models/step.model';
+import { InputOption, listAvailableInputs, resolveTable } from '../../../../data/engine/resolve-input';
 import { StepPreview } from '../../step-preview';
+import { InputSourcePicker } from '../input-source-picker/input-source-picker';
 
 const MAX_AUTO_FILL_VALUES = 10;
 
 @Component({
   selector: 'app-replace-step-editor',
-  imports: [StepPreview],
+  imports: [StepPreview, InputSourcePicker],
   templateUrl: './replace-step-editor.html',
   styleUrl: './replace-step-editor.css'
 })
@@ -17,8 +18,13 @@ export class ReplaceStepEditor {
 
   private readonly store = inject(PipelineStore);
 
+  protected readonly inputOptions = computed<InputOption[]>(() =>
+    listAvailableInputs(this.store.sources(), this.store.steps(), this.step().id)
+  );
+  protected readonly draftInput = linkedSignal<StepInputRef>(() => this.step().input);
+
   protected readonly availableColumns = computed(
-    () => resolveTable(this.step().input, this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
+    () => resolveTable(this.draftInput(), this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
   );
 
   protected readonly draftScope = linkedSignal(() => this.step().scope);
@@ -52,7 +58,7 @@ export class ReplaceStepEditor {
    *  live resolved input table and appends one pair per value not already present as a
    *  `from` — additive, never overwrites existing rows. */
   protected loadDistinctValues(): void {
-    const table = resolveTable(this.step().input, this.store.sources(), this.store.runResult());
+    const table = resolveTable(this.draftInput(), this.store.sources(), this.store.runResult());
     const idx = table?.columns.findIndex((c) => c.name === this.draftColumn()) ?? -1;
     if (!table || idx === -1) return;
 
@@ -69,6 +75,7 @@ export class ReplaceStepEditor {
 
   protected apply(): void {
     this.store.updateStep(this.step().id, {
+      input: this.draftInput(),
       scope: this.draftScope(),
       column: this.draftColumn(),
       matchMode: this.draftMatchMode(),

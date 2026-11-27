@@ -1,3 +1,5 @@
+<app-input-source-picker [value]="draftInput()" [options]="inputOptions()" (changed)="draftInput.set($event)" />
+
 <div class="field">
   <label for="dedupe-compare-mode">Rows count as duplicates when they match on</label>
   <select id="dedupe-compare-mode" [value]="draftCompareMode()" (change)="draftCompareMode.set($any($event.target).value)">

@@ -1,0 +1,8 @@
+<div class="field">
+  <label for="step-input-source">Input</label>
+  <select id="step-input-source" [value]="keyForRef(value())" (change)="onChange($any($event.target).value)">
+    @for (opt of options(); track opt.key) {
+      <option [value]="opt.key">{{ opt.label }}</option>
+    }
+  </select>
+</div>

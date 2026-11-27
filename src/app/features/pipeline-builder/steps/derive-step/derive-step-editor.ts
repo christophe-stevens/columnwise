@@ -1,14 +1,15 @@
 import { Component, ElementRef, computed, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { PipelineStore } from '../../../../data/store/pipeline-store';
-import { DeriveStep } from '../../../../data/models/step.model';
+import { DeriveStep, StepInputRef } from '../../../../data/models/step.model';
 import { ExpressionEvaluatorService } from '../../../../data/expression/expression-evaluator.service';
 import { ExpressionSuggestion, getExpressionSuggestions } from '../../../../data/expression/expression-autocomplete';
-import { resolveTable } from '../../../../data/engine/resolve-input';
+import { InputOption, listAvailableInputs, resolveTable } from '../../../../data/engine/resolve-input';
 import { StepPreview } from '../../step-preview';
+import { InputSourcePicker } from '../input-source-picker/input-source-picker';
 
 @Component({
   selector: 'app-derive-step-editor',
-  imports: [StepPreview],
+  imports: [StepPreview, InputSourcePicker],
   templateUrl: './derive-step-editor.html',
   styleUrl: './derive-step-editor.css'
 })
@@ -18,8 +19,13 @@ export class DeriveStepEditor {
   private readonly store = inject(PipelineStore);
   private readonly evaluator = inject(ExpressionEvaluatorService);
 
+  protected readonly inputOptions = computed<InputOption[]>(() =>
+    listAvailableInputs(this.store.sources(), this.store.steps(), this.step().id)
+  );
+  protected readonly draftInput = linkedSignal<StepInputRef>(() => this.step().input);
+
   protected readonly availableColumns = computed(
-    () => resolveTable(this.step().input, this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
+    () => resolveTable(this.draftInput(), this.store.sources(), this.store.runResult())?.columns.map((c) => c.name) ?? []
   );
 
   protected readonly draftMode = linkedSignal(() => this.step().mode);
@@ -86,6 +92,7 @@ export class DeriveStepEditor {
     }
 
     this.store.updateStep(this.step().id, {
+      input: this.draftInput(),
       mode: this.draftMode(),
       targetColumnName: this.draftTargetColumnName().trim(),
       expression,

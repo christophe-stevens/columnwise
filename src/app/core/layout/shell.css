@@ -80,22 +80,14 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* Data on the left, the Pipeline beside it (below it on narrow screens). */
+/* One centred column: files, then the pipeline steps, then the download. */
 .workspace {
-  max-width: 1440px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0.75rem;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
-  align-items: start;
-}
-.workspace-main { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
-.workspace-side { min-width: 0; }
-
-@media (min-width: 1000px) {
-  .workspace { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); }
-  .workspace-side { position: sticky; top: 0.75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
 }
 
 .app-footer {

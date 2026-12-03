@@ -30,16 +30,12 @@
 </header>
 
 <main class="workspace">
-  <div class="workspace-main">
-    <app-file-manager id="tour-add-files" />
-    <app-data-preview />
-    <app-export-panel />
-  </div>
-  <aside class="workspace-side" aria-label="Pipeline">
-    <app-pipeline-builder />
-  </aside>
+  <app-file-manager id="tour-add-files" />
+  <app-pipeline-builder />
+  <app-export-panel />
 </main>
 
+<app-data-preview />
 <app-pipeline-offer />
 <app-load-pipeline-dialog />
 <app-guided-tour />

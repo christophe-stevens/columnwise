@@ -114,3 +114,6 @@
 .step-card.needs-setup .step-result { color: var(--gold-dark); font-weight: 600; }
 .step-card.blocked .step-result { color: #9a2a1f; }
 .step-card.expanded { box-shadow: 0 0 0 2px var(--navy); }
+
+.step-preview-btn { padding: 0.15rem 0.6rem; font-size: 0.78rem; margin-right: 0.2rem; }
+.step-actions { align-items: center; }

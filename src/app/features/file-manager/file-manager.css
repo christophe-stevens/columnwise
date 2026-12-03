@@ -40,3 +40,5 @@
 .summary-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
 .summary-actions .btn { padding: 0.35rem 0.7rem; font-size: 0.82rem; }
 .setaside-table { max-height: 260px; overflow: auto; margin: 0.4rem 0; }
+.source-preview { margin-left: auto; padding: 0.2rem 0.75rem; font-size: 0.82rem; }
+.source-preview + .source-remove { margin-left: 0.25rem; }

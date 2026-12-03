@@ -13,6 +13,8 @@
       <button #downloadButton type="button" class="btn btn-gold" id="tour-download-file" [disabled]="busy()" (click)="download()">
         {{ busy() ? 'Preparing…' : 'Download your file' }}
       </button>
+      <button type="button" class="btn btn-outline" (click)="view.openPreview({ kind: 'result' })">Preview</button>
+      <button type="button" class="btn btn-outline" (click)="view.showCodebook()">Codebook</button>
     </div>
   } @else {
     <p class="empty-state">{{ output().reason }}</p>

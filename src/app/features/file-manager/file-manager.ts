@@ -16,6 +16,7 @@ import { IncomingFilesService, fetchExampleFiles } from '../../core/incoming-fil
 import { EntryContextService } from '../../core/entry-context.service';
 import { exampleFilesForTask } from '../../core/entry-context';
 import { AutoTypeService } from '../../core/auto-type.service';
+import { WorkspaceViewService } from '../../core/workspace-view.service';
 import { SourceTypingService } from '../../core/source-typing.service';
 import { LoadSummary, summariseLoad } from '../../data/parsing/set-aside';
 import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
@@ -61,6 +62,7 @@ export class FileManager {
   private readonly incoming = inject(IncomingFilesService);
   private readonly entry = inject(EntryContextService).params;
   protected readonly autoType = inject(AutoTypeService);
+  protected readonly view = inject(WorkspaceViewService);
   protected readonly typing = inject(SourceTypingService);
   /** Sources whose set-aside rows are being reviewed. */
   protected readonly reviewing = signal<ReadonlySet<string>>(new Set());

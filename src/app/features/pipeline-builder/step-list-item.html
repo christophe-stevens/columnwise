@@ -11,6 +11,7 @@
       </span>
     </button>
     <div class="step-actions">
+      <button type="button" class="btn btn-outline step-preview-btn" (click)="openPreview($event)" [attr.aria-label]="'Preview the result of step ' + (index() + 1)">Preview</button>
       <button type="button" class="icon-btn" [disabled]="index() === 0" (click)="moveUp($event)" [attr.aria-label]="'Move step ' + (index() + 1) + ' up'">
         <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>

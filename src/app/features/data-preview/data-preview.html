@@ -1,6 +1,7 @@
-<section class="panel data-panel" aria-labelledby="data-heading">
+<dialog #dialog class="preview-dialog" aria-labelledby="data-heading" (close)="preview.close()">
+<section class="data-panel">
   <div class="data-head">
-    <h2 id="data-heading">Your data</h2>
+    <h2 id="data-heading">Preview</h2>
     @if (output().table; as table) {
       <span class="data-meta">{{ output().label }} · {{ table.rows.length.toLocaleString() }} rows · {{ table.columns.length }} columns</span>
     }
@@ -11,6 +12,7 @@
       <button type="button" [attr.aria-pressed]="view.dataView() === 'data'" (click)="view.dataView.set('data')">Data</button>
       <button type="button" [attr.aria-pressed]="view.dataView() === 'codebook'" (click)="view.dataView.set('codebook')">Codebook</button>
     </div>
+    <form method="dialog" class="preview-close"><button type="submit" class="btn btn-outline">Close</button></form>
   </div>
 
   @if (!output().table) {
@@ -83,3 +85,4 @@
     </div>
   }
 </section>
+</dialog>

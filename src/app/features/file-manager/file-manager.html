@@ -70,6 +70,7 @@
         @if (source.quarantine?.rows?.length) {
           <span class="setaside-badge">{{ source.quarantine!.rows.length.toLocaleString() }} rows set aside</span>
         }
+        <button type="button" class="btn btn-outline source-preview" (click)="view.openPreview({ kind: 'source', id: source.id })">Preview</button>
         <button type="button" class="btn-text source-remove" (click)="removeSource(source.id)">Remove</button>
       </div>
 
@@ -87,7 +88,7 @@
               <button type="button" class="btn btn-outline" (click)="typing.restore(source.id)">Restore these rows</button>
               <button type="button" class="btn btn-outline" (click)="typing.keepAllAsText(source.id)">Keep everything as text</button>
             </div>
-            <p class="field-hint">Or click a column’s type above the data to change it; the rows are checked again at once.</p>
+            <p class="field-hint">Or preview the file and click a column’s type to change it; the rows are checked again at once.</p>
             @if (reviewing().has(source.id)) {
               <div class="table-scroll setaside-table">
                 <table class="data-table">

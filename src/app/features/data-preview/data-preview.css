@@ -1,3 +1,7 @@
+.preview-dialog { width: min(1200px, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); border: none; border-radius: 14px; padding: 1rem 1.25rem; box-shadow: 0 20px 60px rgba(16, 27, 61, 0.35); }
+.preview-dialog::backdrop { background: rgba(16, 27, 61, 0.55); }
+.preview-close { margin: 0; }
+.preview-close .btn { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
 .data-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; margin-bottom: 0.6rem; }
 .data-head h2 { margin: 0; }
 .data-meta { color: var(--ink-soft, #4a4f5e); font-size: 0.88rem; }
@@ -5,7 +9,7 @@
 .view-switch button { border: none; background: var(--paper); padding: 0.3rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer; color: var(--ink); }
 .view-switch button[aria-pressed='true'] { background: var(--navy); color: #fff; }
 .view-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-.data-scroll { max-height: 460px; overflow: auto; }
+.data-scroll { max-height: calc(100vh - 14rem); overflow: auto; }
 .data-scroll th { position: sticky; top: 0; z-index: 1; }
 .col-name { display: block; white-space: nowrap; }
 .kind-badge { display: inline-block; margin-top: 0.15rem; font-size: 0.66rem; font-weight: 600; padding: 0 0.35rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); text-transform: lowercase; }

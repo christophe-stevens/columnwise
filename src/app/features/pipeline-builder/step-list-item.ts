@@ -3,6 +3,7 @@ import { PipelineStore } from '../../data/store/pipeline-store';
 import { AggregateStep, DedupeStep, DeriveStep, FilterStep, JoinStep, RenameStep, ReplaceStep, SelectColumnsStep, Step, StepInputRef } from '../../data/models/step.model';
 import { RenameStepEditor } from './steps/rename-step/rename-step-editor';
 import { describeStep } from './step-description';
+import { WorkspaceViewService } from '../../core/workspace-view.service';
 import { DeriveStepEditor } from './steps/derive-step/derive-step-editor';
 import { JoinStepEditor } from './steps/join-step/join-step-editor';
 import { AggregateStepEditor } from './steps/aggregate-step/aggregate-step-editor';
@@ -32,6 +33,12 @@ export class StepListItem {
   readonly total = input.required<number>();
 
   protected readonly store = inject(PipelineStore);
+  private readonly view = inject(WorkspaceViewService);
+
+  protected openPreview(event: Event): void {
+    event.stopPropagation();
+    this.view.openPreview({ kind: 'step', id: this.step().id });
+  }
 
   protected readonly expanded = computed(() => this.store.selectedStepId() === this.step().id);
   protected readonly executedStep = computed(() => this.store.runResult().steps.get(this.step().id));

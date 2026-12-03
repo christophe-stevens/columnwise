@@ -21,7 +21,7 @@ type Format = 'csv' | 'xlsx';
 export class ExportPanel {
   private readonly store = inject(PipelineStore);
   private readonly analytics = inject(AnalyticsService);
-  private readonly view = inject(WorkspaceViewService);
+  protected readonly view = inject(WorkspaceViewService);
   private readonly downloadButton = viewChild<ElementRef<HTMLButtonElement>>('downloadButton');
   private readonly askDialog = viewChild<ElementRef<HTMLDialogElement>>('askSetAside');
   private readonly runner = inject(PipelineRunnerService);

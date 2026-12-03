@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { FileManager } from '../../features/file-manager/file-manager';
@@ -18,10 +18,12 @@ import { EntryContextService } from '../entry-context.service';
 import { exampleFilesForTask, templateForTask } from '../entry-context';
 import { takeHandedOffFiles } from '../file-handoff';
 import { IncomingFilesService, fetchExampleFiles } from '../incoming-files.service';
+import { GuidedTour } from '../../features/tour/guided-tour';
+import { TourService } from '../../features/tour/tour.service';
 
 @Component({
   selector: 'app-shell',
-  imports: [FileManager, PipelineBuilder, ExportPanel, LicenseBadge, DataPreview, PipelineOffer, LoadPipelineDialog],
+  imports: [FileManager, PipelineBuilder, ExportPanel, LicenseBadge, DataPreview, PipelineOffer, LoadPipelineDialog, GuidedTour],
   templateUrl: './shell.html',
   styleUrl: './shell.css'
 })
@@ -33,6 +35,9 @@ export class Shell {
   private readonly consent = inject(ConsentService);
   private readonly entry = inject(EntryContextService).params;
   private readonly incoming = inject(IncomingFilesService);
+  protected readonly tour = inject(TourService);
+  /** Set on a first visit: start the tour as soon as there's data on screen. */
+  private readonly tourPending = signal(false);
 
   protected readonly offline = this.offlineStatus.offline;
   protected readonly installAvailable = this.installPrompt.available;
@@ -46,10 +51,25 @@ export class Shell {
 
     inject(AnalyticsService).trackEvent('workspace_opened');
     void this.loadEntryFiles();
+
+    effect(() => {
+      if (!this.tourPending() || !this.store.sources().length) return;
+      this.tourPending.set(false);
+      // Let the data and the Pipeline panel render before measuring the first stop.
+      setTimeout(() => this.startTour(), 400);
+    });
   }
 
-  /** A landing-page drop wins over the example link if both are somehow present. */
+  protected startTour(): void {
+    this.tour.start({ task: this.entry.task ?? 'none', entry_page: this.entry.entryPage ?? 'direct' });
+  }
+
+  /** A landing-page drop wins over the example link if both are somehow present. On a first
+   *  visit with nothing else to show, the task's example data loads so the tour has
+   *  something real to point at; the visitor's own file is never replaced. */
   private async loadEntryFiles(): Promise<void> {
+    const firstVisit = this.tour.shouldAutoStart();
+    if (firstVisit) this.tourPending.set(true);
     if (this.entry.handoff) {
       const files = await takeHandedOffFiles();
       if (files.length) {
@@ -57,7 +77,7 @@ export class Shell {
         return;
       }
     }
-    if (this.entry.example) {
+    if (this.entry.example || firstVisit) {
       try {
         this.incoming.push(await fetchExampleFiles(exampleFilesForTask(this.entry.task)), true);
       } catch {

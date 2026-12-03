@@ -24,6 +24,7 @@
     @if (installAvailable()) {
       <button type="button" class="btn btn-outline btn-install" (click)="install()">Install Columnwise</button>
     }
+    <button type="button" class="btn btn-outline btn-tour" (click)="startTour()">Show tour</button>
     <app-license-badge />
   </div>
 </header>
@@ -41,6 +42,7 @@
 
 <app-pipeline-offer />
 <app-load-pipeline-dialog />
+<app-guided-tour />
 
 <footer class="app-footer">
   <p>

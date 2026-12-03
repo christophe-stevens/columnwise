@@ -1,0 +1,30 @@
+@if (tour.stop(); as stop) {
+  @if (spot(); as s) {
+    <div class="tour-spotlight" aria-hidden="true" [style.top.px]="s.top" [style.left.px]="s.left" [style.width.px]="s.width" [style.height.px]="s.height"></div>
+  }
+  <div
+    #card
+    class="tour-card"
+    [class.docked]="docked()"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="tour-heading"
+    aria-describedby="tour-text"
+    [style.top.px]="docked() ? null : cardPos()?.top"
+    [style.left.px]="docked() ? null : cardPos()?.left"
+  >
+    <p class="tour-counter">{{ tour.index()! + 1 }} of {{ tour.stops.length }}</p>
+    <h2 #heading id="tour-heading" tabindex="-1">
+      {{ stop.title }}
+      @if (stop.licence) {
+        <span class="tour-licence">Licence</span>
+      }
+    </h2>
+    <p id="tour-text" aria-live="polite">{{ stop.text }}</p>
+    <div class="tour-buttons">
+      <button type="button" class="btn btn-outline" [disabled]="tour.index() === 0" (click)="tour.previous()">Previous</button>
+      <button type="button" class="btn btn-gold" (click)="tour.next()">{{ tour.index() === tour.stops.length - 1 ? 'Done' : 'Next' }}</button>
+      <button type="button" class="btn-text tour-close" (click)="tour.close()">Close</button>
+    </div>
+  </div>
+}

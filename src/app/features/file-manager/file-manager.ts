@@ -103,10 +103,13 @@ export class FileManager {
     this.busy.set(true);
     this.error.set(null);
     const sourcesBefore = this.store.sources().length;
+    const formats = new Set<string>();
 
     for (const file of Array.from(fileList)) {
       const name = file.name || '';
       const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
+      // The extension only ("sav"), never the name, for the file_loaded event.
+      if (/^.[a-z0-9]{1,6}$/.test(ext)) formats.add(ext.slice(1));
 
       if (XLSX_EXTENSIONS.has(ext)) {
         const result = await this.xlsxLoader.readWorkbook(file, this.buildOptions());
@@ -169,7 +172,7 @@ export class FileManager {
     this.busy.set(false);
     // A multi-table file waiting in the picker counts too: the file itself was read fine.
     if (this.store.sources().length > sourcesBefore || this.pendingCandidates()) {
-      this.analytics.trackEvent(origin === 'example' ? 'example_data_used' : 'file_loaded');
+      this.analytics.trackEvent(origin === 'example' ? 'example_data_used' : 'file_loaded', { format: [...formats].join('-') || 'unknown' });
     }
   }
 

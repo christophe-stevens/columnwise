@@ -9,7 +9,9 @@
       window.gtag("event", "begin_checkout", {
         currency: "GBP",
         value: Number(link.getAttribute("data-checkout-value")),
-        plan: link.getAttribute("data-checkout-plan")
+        plan: link.getAttribute("data-checkout-plan"),
+        task: "none",
+        entry_page: location.pathname
       });
     });
   });

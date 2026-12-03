@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Source } from '../models/source.model';
 import { TypeInferenceService } from './type-inference.service';
-import { buildSourceTable } from './table-builder';
+import { BuildOptions, buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 import { parseRSerialization } from './r-serialization-parser';
 import { extractTableCandidates } from './r-dataset-extractor';
@@ -24,7 +24,7 @@ const RDS_EXTENSIONS = new Set(['.rds', '.rdata', '.rda']);
 export class RdsLoaderService {
   constructor(private readonly typeInference: TypeInferenceService) {}
 
-  async load(file: File): Promise<MultiSourceLoadResult> {
+  async load(file: File, options: BuildOptions = {}): Promise<MultiSourceLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (!RDS_EXTENSIONS.has(ext)) {
@@ -58,13 +58,14 @@ export class RdsLoaderService {
     const candidates: DatasetCandidate[] = tables.map((table) => ({
       name: multi ? `${name}: ${table.name}` : name,
       buildSource: (): Source => {
-        const built = buildSourceTable(table.header, table.rows, typeInference);
+        const built = buildSourceTable(table.header, table.rows, typeInference, options);
         return {
           id: generateId(),
           name: multi ? `${name}: ${table.name}` : name,
           addedAt: new Date().toISOString(),
           delimiter: ',',
           table: built.table,
+          origin: built.origin,
           quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
           fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
         };

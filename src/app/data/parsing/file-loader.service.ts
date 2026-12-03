@@ -3,7 +3,7 @@ import { Source } from '../models/source.model';
 import { detectDelimiter } from './delimiter-detector';
 import { CsvParserService } from './csv-parser.service';
 import { TypeInferenceService } from './type-inference.service';
-import { buildSourceTable } from './table-builder';
+import { BuildOptions, buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 import { decodeTextBuffer } from './encoding-detector';
 
@@ -27,7 +27,7 @@ export class FileLoaderService {
     private readonly typeInference: TypeInferenceService
   ) {}
 
-  async load(file: File): Promise<FileLoadResult> {
+  async load(file: File, options: BuildOptions = {}): Promise<FileLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (ext !== '.csv' && ext !== '.tsv') {
@@ -52,7 +52,7 @@ export class FileLoaderService {
 
     const header = rows[0];
     const dataRows = rows.slice(1);
-    const built = buildSourceTable(header, dataRows, this.typeInference);
+    const built = buildSourceTable(header, dataRows, this.typeInference, options);
 
     const source: Source = {
       id: generateId(),
@@ -60,6 +60,7 @@ export class FileLoaderService {
       addedAt: new Date().toISOString(),
       delimiter,
       table: built.table,
+      origin: built.origin,
       quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
       fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
     };

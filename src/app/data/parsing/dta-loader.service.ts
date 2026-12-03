@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Source } from '../models/source.model';
 import { TypeInferenceService } from './type-inference.service';
-import { buildSourceTable } from './table-builder';
+import { BuildOptions, buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 
 export type DtaLoadResult = { ok: true; source: Source } | { ok: false; error: string };
@@ -24,7 +24,7 @@ export type DtaLoadResult = { ok: true; source: Source } | { ok: false; error: s
 export class DtaLoaderService {
   constructor(private readonly typeInference: TypeInferenceService) {}
 
-  async load(file: File): Promise<DtaLoadResult> {
+  async load(file: File, options: BuildOptions = {}): Promise<DtaLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (ext !== '.dta') {
@@ -68,7 +68,7 @@ export class DtaLoaderService {
 
     const header = rows[0];
     const dataRows = rows.slice(1);
-    const built = buildSourceTable(header, dataRows, this.typeInference);
+    const built = buildSourceTable(header, dataRows, this.typeInference, options);
 
     const source: Source = {
       id: generateId(),
@@ -76,6 +76,7 @@ export class DtaLoaderService {
       addedAt: new Date().toISOString(),
       delimiter: ',',
       table: built.table,
+      origin: built.origin,
       quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
       fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
     };

@@ -3,6 +3,12 @@ import { Table } from './table.model';
 
 export type Delimiter = ',' | '\t' | ';' | '|';
 
+/** A source's header and rows exactly as read from the file (before any typing). */
+export interface SourceOrigin {
+  header: string[];
+  rows: string[][];
+}
+
 export interface Source {
   id: string;
   name: string;
@@ -16,6 +22,12 @@ export interface Source {
     sizeBytes: number;
     lastModified: number;
   };
+  /** Kept so the source can be re-typed in place; absent for sources built in tests. */
+  origin?: SourceOrigin;
+  /** Types the user picked on a column's badge, by column name. */
+  typeOverrides?: Record<string, ColumnType>;
+  /** Columns the user marked as category: display only, stored as text. */
+  categoryColumns?: string[];
 }
 
 export interface SourceRefColumn {

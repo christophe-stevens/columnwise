@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { asPlainNumber } from './plain-number';
 import { Cell, ColumnInfo, ColumnType } from '../models/column.model';
 import { Table } from '../models/table.model';
 import { FilterStep } from '../models/step.model';
@@ -63,10 +64,13 @@ export class FilterService {
     if (step.operator === 'eq') return cell.value === compareValue;
     if (step.operator === 'neq') return cell.value !== compareValue;
     if (cell.value === null || compareValue === null) return false; // gt/lt/gte/lte: null never compares true
+    // Plain numeric text compares as numbers ("9" < "10"), so this works with type detection off.
+    const ln = asPlainNumber(cell.value);
+    const rn = asPlainNumber(compareValue);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const left = cell.value as any;
+    const left = (ln !== null && rn !== null ? ln : cell.value) as any;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const right = compareValue as any;
+    const right = (ln !== null && rn !== null ? rn : compareValue) as any;
     if (step.operator === 'gt') return left > right;
     if (step.operator === 'lt') return left < right;
     if (step.operator === 'gte') return left >= right;

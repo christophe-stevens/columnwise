@@ -184,3 +184,53 @@ describe('cross-format equivalence', () => {
     expect(diffById(result.candidates[0].buildSource(), csv, skip)).toEqual([]);
   });
 });
+
+/**
+ * Convert / deduplicate / merge / split are lossless: with automatic type detection off
+ * (their default), every format must keep every input row, set nothing aside, and keep each
+ * value exactly as the reader produced it.
+ */
+describe('lossless loading with type detection off, every format', () => {
+  const typeInference = new TypeInferenceService();
+  const off = { autoType: false };
+  const EXPECTED_ROWS = 100; // tests/testdata/test.csv: 100 data rows
+
+  function assertLossless(source: Source): void {
+    expect(source.table.rows.length).toBe(EXPECTED_ROWS);
+    expect(source.quarantine?.rows.length ?? 0).toBe(0);
+    expect(source.table.columns.every((c) => c.type === 'string')).toBe(true);
+    for (const row of source.table.rows) for (const cell of row) expect(cell.value).toBe(cell.raw.trim() === '' ? null : cell.raw);
+    expect(source.origin?.rows.length).toBe(EXPECTED_ROWS);
+  }
+
+  it('CSV', async () => {
+    const r = await new FileLoaderService(new CsvParserService(), typeInference).load(fixtureFile('test.csv'), off);
+    if (!r.ok) throw new Error(r.error);
+    assertLossless(r.source);
+  });
+
+  it('Excel', async () => {
+    const r = await new XlsxLoaderService(typeInference).readWorkbook(fixtureFile('test.xlsx'), off);
+    if (!r.ok) throw new Error(r.error);
+    assertLossless(r.candidates[0].buildSource());
+  });
+
+  for (const [name, load] of [
+    ['SPSS .sav', () => new SavLoaderService(typeInference).load(fixtureFile('test.sav'), off)],
+    ['SPSS .zsav', () => new SavLoaderService(typeInference).load(fixtureFile('test.zsav'), off)],
+    ['SAS .xpt', () => new XptLoaderService(typeInference).load(fixtureFile('test.xpt'), off)],
+    ['Stata .dta', () => new DtaLoaderService(typeInference).load(fixtureFile('test.dta'), off)]
+  ] as const) {
+    it(name, async () => {
+      const r = await load();
+      if (!r.ok) throw new Error(r.error);
+      assertLossless(r.source);
+    });
+  }
+
+  it('R .rds', async () => {
+    const r = await new RdsLoaderService(typeInference).load(fixtureFile('test.rds'), off);
+    if (!r.ok) throw new Error(r.error);
+    assertLossless(r.candidates[0].buildSource());
+  });
+});

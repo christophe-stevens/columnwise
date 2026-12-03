@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Source } from '../models/source.model';
 import { TypeInferenceService } from './type-inference.service';
-import { buildSourceTable } from './table-builder';
+import { BuildOptions, buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 import { parseSav } from './sav-parser';
 
@@ -21,7 +21,7 @@ const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
 export class SavLoaderService {
   constructor(private readonly typeInference: TypeInferenceService) {}
 
-  async load(file: File): Promise<SavLoadResult> {
+  async load(file: File, options: BuildOptions = {}): Promise<SavLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (!SAV_EXTENSIONS.has(ext)) {
@@ -42,7 +42,7 @@ export class SavLoaderService {
       return { ok: false, error: `"${name}" has no variables.` };
     }
 
-    const built = buildSourceTable(parsed.header, parsed.rows, this.typeInference);
+    const built = buildSourceTable(parsed.header, parsed.rows, this.typeInference, options);
     for (const col of built.table.columns) {
       const label = parsed.labels[col.name];
       if (label) col.label = label;
@@ -54,6 +54,7 @@ export class SavLoaderService {
       addedAt: new Date().toISOString(),
       delimiter: ',',
       table: built.table,
+      origin: built.origin,
       quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
       fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
     };

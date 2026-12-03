@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Source } from '../models/source.model';
 import { TypeInferenceService } from './type-inference.service';
-import { buildSourceTable } from './table-builder';
+import { BuildOptions, buildSourceTable } from './table-builder';
 import { generateId } from '../util/id';
 import { DatasetCandidate, MultiSourceLoadResult } from './dataset-candidate';
 import { detectTables, sliceRegion } from './table-detector';
@@ -20,7 +20,7 @@ export type XlsxLoadResult = MultiSourceLoadResult;
 export class XlsxLoaderService {
   constructor(private readonly typeInference: TypeInferenceService) {}
 
-  async readWorkbook(file: File): Promise<XlsxLoadResult> {
+  async readWorkbook(file: File, options: BuildOptions = {}): Promise<XlsxLoadResult> {
     const name = file.name || '';
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     if (ext !== '.xlsx' && ext !== '.xls' && ext !== '.xlsm') {
@@ -79,7 +79,7 @@ export class XlsxLoaderService {
           name: label,
           buildSource: (): Source => {
             const { header, dataRows } = sliceRegion(grid, region);
-            const built = buildSourceTable(header, dataRows, typeInference);
+            const built = buildSourceTable(header, dataRows, typeInference, options);
 
             return {
               id: generateId(),
@@ -87,6 +87,7 @@ export class XlsxLoaderService {
               addedAt: new Date().toISOString(),
               delimiter: ',',
               table: built.table,
+              origin: built.origin,
               quarantine: built.quarantine.rows.length ? built.quarantine : undefined,
               fileMeta: { sizeBytes: file.size, lastModified: file.lastModified }
             };

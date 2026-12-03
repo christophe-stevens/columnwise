@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { asPlainNumber } from '../engine/plain-number';
 import jsep from 'jsep';
 import { CellValue } from '../models/column.model';
 import {
@@ -203,6 +204,10 @@ function evaluateBinary(operator: string, left: CellValue, right: CellValue): Ce
 
   switch (operator) {
     case '+': {
+      // Numeric text adds as numbers ("3" + "4" = 7), anything else joins as text.
+      const ln = asPlainNumber(left);
+      const rn = asPlainNumber(right);
+      if (ln !== null && rn !== null) return ln + rn;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const result = (left as any) + (right as any);
       return typeof result === 'number' && Number.isNaN(result) ? null : result;
@@ -225,21 +230,28 @@ function evaluateBinary(operator: string, left: CellValue, right: CellValue): Ce
       return r === 0 ? null : nanToNull(Number(left) % r);
     }
     case '<':
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (left as any) < (right as any);
+      return compareValues(left, right) < 0;
     case '<=':
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (left as any) <= (right as any);
+      return compareValues(left, right) <= 0;
     case '>':
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (left as any) > (right as any);
+      return compareValues(left, right) > 0;
     case '>=':
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (left as any) >= (right as any);
+      return compareValues(left, right) >= 0;
     default:
       // Unreachable: operator was already checked against the whitelist at parse time.
       throw new ExpressionValidationError(`Disallowed operator: ${operator}`);
   }
+}
+
+/** Numbers (or plain numeric text) compare as numbers; otherwise JS's own ordering, as
+ *  before. NaN result (e.g. null vs number) makes every comparison false. */
+function compareValues(left: unknown, right: unknown): number {
+  const ln = asPlainNumber(left);
+  const rn = asPlainNumber(right);
+  if (ln !== null && rn !== null) return ln - rn;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const l = left as any, r = right as any;
+  return l < r ? -1 : l > r ? 1 : l === r ? 0 : NaN;
 }
 
 function nanToNull(n: number): number | null {

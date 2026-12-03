@@ -52,3 +52,32 @@ describe('buildSourceTable', () => {
     expect(quarantine.rows.length).toBe(0);
   });
 });
+
+describe('buildSourceTable: lossless mode and overrides', () => {
+  const typeInference = new TypeInferenceService();
+  const header = ['id', 'age'];
+  const rows = [['007', '34'], ['008', 'unknown'], ['009', '45y'], ['010', '']].concat(
+    Array.from({ length: 20 }, (_, i) => [String(100 + i), String(20 + i)])
+  );
+
+  it('with autoType off keeps every row and every value exactly as in the file', () => {
+    const { table, quarantine, origin } = buildSourceTable(header, rows, typeInference, { autoType: false });
+    expect(table.rows.length).toBe(rows.length);
+    expect(quarantine.rows.length).toBe(0);
+    expect(table.columns.map((c) => c.type)).toEqual(['string', 'string']);
+    expect(table.rows[0].map((c) => c.value)).toEqual(['007', '34']); // no "7"
+    expect(origin.rows).toBe(rows);
+  });
+
+  it('with autoType on sets aside rows that break a confident column', () => {
+    const { table, quarantine } = buildSourceTable(header, rows, typeInference);
+    expect(quarantine.rows.length).toBe(2); // 'unknown' and '45y'; blank is fine
+    expect(table.rows.length + quarantine.rows.length).toBe(rows.length);
+  });
+
+  it('a "text" override on the failing column brings the set-aside rows back', () => {
+    const { table, quarantine } = buildSourceTable(header, rows, typeInference, { overrides: { age: 'string' } });
+    expect(quarantine.rows.length).toBe(0);
+    expect(table.rows.length).toBe(rows.length);
+  });
+});

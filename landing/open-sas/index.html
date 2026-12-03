@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag with Consent Mode v2 (advanced). Every consent type defaults to 'denied' before
+     the tag fires, so until the visitor accepts the banner Google only receives cookieless,
+     anonymous pings: no cookies, no identifiers, never file names, column names or values.
+     consent.js / the app's ConsentService send the 'granted' update on Accept. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try { if (localStorage.getItem('columnwise.consent.analytics') === 'granted') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {debug_mode: true} : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
+<!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Open a SAS .xpt File Without SAS (Free) | Columnwise</title>
+<meta name="description" content="Open a SAS transport .xpt file without SAS: see your data in your browser, with SAS dates as real dates, and export to CSV. Free, nothing uploaded.">
+<link rel="canonical" href="https://columnwise.app/open-sas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Columnwise">
+<meta property="og:title" content="How to Open a SAS .xpt File Without SAS (Free) | Columnwise">
+<meta property="og:description" content="Open a SAS transport .xpt file without SAS: see your data in your browser, with SAS dates as real dates, and export to CSV. Free, nothing uploaded.">
+<meta property="og:url" content="https://columnwise.app/open-sas/">
+<meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a2b5c">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Columnwise","url":"https://columnwise.app/open-sas/","description":"Open a SAS transport .xpt file without SAS: see your data in your browser, with SAS dates as real dates, and export to CSV. Free, nothing uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I open an .xpt file without SAS?","acceptedAnswer":{"@type":"Answer","text":"Drop the .xpt file on the button above. It opens in your browser and you can export it to CSV. No SAS, no install."}},{"@type":"Question","name":"Can I open a .sas7bdat file?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Columnwise reads SAS transport (.xpt) files. Ask the sender for an .xpt export (PROC COPY or the XPORT engine)."}},{"@type":"Question","name":"Are SAS dates converted?","acceptedAnswer":{"@type":"Answer","text":"Yes. Variables with DATE, DATETIME or TIME formats are shown as real dates and times, not day counts."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header lean-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Columnwise home"><svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true"><g fill="currentColor"><rect x="130" y="90" width="340" height="24" rx="4"/><rect x="180" y="114" width="40" height="140"/><rect x="280" y="114" width="40" height="140"/><rect x="380" y="114" width="40" height="140"/><rect x="130" y="254" width="340" height="24" rx="4"/></g></svg><span class="brand-name">Columnwise</span></a>
+    <a class="header-link" href="/how-it-works/">How Columnwise works</a>
+  </div>
+</header>
+<main id="main">
+  <section class="lean-hero">
+    <div class="wrap lean-hero-inner">
+      <h1>Open a SAS .xpt file without SAS</h1>
+      <p class="lean-line">See your SAS transport data, with dates as real dates, then export it to CSV.</p>
+      <p class="lean-privacy">Runs in your browser. Nothing is uploaded.</p>
+      <a class="task-zone" href="/app/?task=open-sas&amp;entry_page=%2Fopen-sas%2F" data-task-zone>
+        <svg class="task-zone-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
+        <span class="task-zone-label">Open your SAS .xpt file here</span>
+        <span class="task-zone-hint">or drop your file here: .xpt (versions 5 to 9)</span>
+      </a>
+      <p class="task-zone-note" id="taskZoneNote" aria-live="polite"></p>
+      <a class="example-link" href="/app/?task=open-sas&amp;entry_page=%2Fopen-sas%2F&amp;example=1">or try with example data</a>
+    </div>
+  </section>
+
+  <section class="lean-section" aria-label="Why Columnwise">
+    <div class="wrap">
+      <ul class="benefit-grid">
+        <li><strong>No SAS licence</strong><span>Reads SAS transport files, versions 5/6 and 8/9 with long names.</span></li>
+        <li><strong>Dates as dates</strong><span>DATE, DATETIME and TIME formatted variables become readable dates and times.</span></li>
+        <li><strong>Labels kept</strong><span>Variable labels come through with the data.</span></li>
+      </ul>
+      <p class="price-line">Free to open, clean and export, with pipelines up to 3 steps. Save, download and rerun pipelines: <strong>£39/year</strong> (or £5 for 7 days). <a href="/how-it-works/#pricing">Pricing</a></p>
+    </div>
+  </section>
+
+  <section class="lean-section faq" aria-labelledby="faq-heading">
+    <div class="wrap wrap-narrow">
+      <h2 id="faq-heading">Questions</h2>
+      <details>
+        <summary>How do I open an .xpt file without SAS?</summary>
+        <p>Drop the .xpt file on the button above. It opens in your browser and you can export it to CSV. No SAS, no install.</p>
+      </details>
+      <details>
+        <summary>Can I open a .sas7bdat file?</summary>
+        <p>Not yet. Columnwise reads SAS transport (.xpt) files. Ask the sender for an .xpt export (PROC COPY or the XPORT engine).</p>
+      </details>
+      <details>
+        <summary>Are SAS dates converted?</summary>
+        <p>Yes. Variables with DATE, DATETIME or TIME formats are shown as real dates and times, not day counts.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="task-links" aria-label="What you can do">
+      <a href="/convert/">Convert a file</a>
+      <a href="/open-spss/">Open an SPSS file</a>
+      <a href="/open-sas/">Open a SAS .xpt file</a>
+      <a href="/open-stata/">Open a Stata file</a>
+      <a href="/open-r/">Open an R file</a>
+      <a href="/remove-duplicates/">Remove duplicates</a>
+      <a href="/merge/">Merge two files</a>
+      <a href="/data-management/">Build a cleaning pipeline</a>
+      <a href="/codebook/">Generate a codebook</a>
+    </nav>
+    <p>Columnwise runs in your browser: your files never leave your device. <a href="/how-it-works/">How Columnwise works</a> · <a href="/about/">About</a> · <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a></p>
+    <p>&copy; 2026 Columnwise</p>
+  </div>
+</footer>
+<script src="/dev-link-fix.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/entry.js" defer></script>
+<script src="/checkout-tracking.js" defer></script>
+</body>
+</html>

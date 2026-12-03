@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { FileLoaderService } from '../../data/parsing/file-loader.service';
 import { TypeInferenceService } from '../../data/parsing/type-inference.service';
@@ -12,6 +12,9 @@ import { PendingTemplateService } from '../../core/pending-template.service';
 import { TEMPLATE_BANNER_TEXT } from '../../data/models/template.model';
 import { AnalyticsService } from '../../core/analytics.service';
 import { Source } from '../../data/models/source.model';
+import { IncomingFilesService, fetchExampleFiles } from '../../core/incoming-files.service';
+import { EntryContextService } from '../../core/entry-context.service';
+import { exampleFilesForTask } from '../../core/entry-context';
 import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
 
 /** Shown whenever a loader reports more than one table inside a single file — an xlsx
@@ -28,11 +31,6 @@ const DTA_EXTENSIONS = new Set(['.dta']);
 const XPT_EXTENSIONS = new Set(['.xpt']);
 const SAV_EXTENSIONS = new Set(['.sav', '.zsav']);
 const RDS_EXTENSIONS = new Set(['.rds', '.rdata', '.rda']);
-
-/** Fabricated, non-real data shipped as static assets (public/sample-data/) so someone can
- *  try a merge/derive/aggregate without hunting down their own file first. */
-export type SampleFileName = 'patients' | 'visits';
-const SAMPLE_FILES: readonly SampleFileName[] = ['patients', 'visits'];
 
 @Component({
   selector: 'app-file-manager',
@@ -57,12 +55,26 @@ export class FileManager {
   protected readonly dragOver = signal(false);
   protected readonly maxVisibleChips = 6;
   protected readonly pendingCandidates = signal<PendingCandidates | null>(null);
-  protected readonly sampleFiles = SAMPLE_FILES;
+  private readonly incoming = inject(IncomingFilesService);
+  private readonly entry = inject(EntryContextService).params;
 
-  protected async onFilesSelected(fileList: FileList | null): Promise<void> {
+  constructor() {
+    // Files dropped on a landing page, or a task's example files: same path as a manual drop.
+    effect(() => {
+      const pending = this.incoming.pending();
+      if (!pending) return;
+      untracked(() => {
+        this.incoming.clear();
+        void this.onFilesSelected(pending.files, pending.example ? 'example' : 'user');
+      });
+    });
+  }
+
+  protected async onFilesSelected(fileList: FileList | File[] | null, origin: 'user' | 'example' = 'user'): Promise<void> {
     if (!fileList || !fileList.length) return;
     this.busy.set(true);
     this.error.set(null);
+    const sourcesBefore = this.store.sources().length;
 
     for (const file of Array.from(fileList)) {
       const name = file.name || '';
@@ -127,6 +139,10 @@ export class FileManager {
     }
 
     this.busy.set(false);
+    // A multi-table file waiting in the picker counts too: the file itself was read fine.
+    if (this.store.sources().length > sourcesBefore || this.pendingCandidates()) {
+      this.analytics.trackEvent(origin === 'example' ? 'example_data_used' : 'file_loaded');
+    }
   }
 
   /** A file with a single candidate (the common case) is added straight away; one with
@@ -174,28 +190,14 @@ export class FileManager {
     downloadTextFile(`${slugify(source.name)}-quarantine.csv`, tableToCsv(source.quarantine), 'text/csv');
   }
 
-  /** Loads a fabricated sample CSV through the exact same path a real upload takes (so it's
-   *  typed/quarantined identically) — fetched as a relative URL so it resolves correctly
-   *  wherever this build is actually deployed, same as index.html's own favicon reference. */
-  protected async loadSample(name: SampleFileName): Promise<void> {
+  /** "Try with example data": the fabricated example files matching the task this visit
+   *  came in for (see exampleFilesForTask), through the same path as a real drop. */
+  protected async loadExample(): Promise<void> {
     this.error.set(null);
-    this.busy.set(true);
     try {
-      const response = await fetch(`sample-data/${name}.csv`);
-      if (!response.ok) throw new Error('fetch failed');
-      const blob = await response.blob();
-      const file = new File([blob], `${name}.csv`, { type: 'text/csv' });
-      const result = await this.fileLoader.load(file);
-      if (!result.ok) {
-        this.error.set(result.error);
-        return;
-      }
-      this.store.addSource(result.source);
-      this.analytics.trackEvent('example_data_used');
+      await this.onFilesSelected(await fetchExampleFiles(exampleFilesForTask(this.entry.task)), 'example');
     } catch {
-      this.error.set(`Could not load the sample file "${name}.csv".`);
-    } finally {
-      this.busy.set(false);
+      this.error.set('Could not load the example data. Check your connection and try again.');
     }
   }
 

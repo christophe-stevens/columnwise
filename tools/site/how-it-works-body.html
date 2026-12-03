@@ -1,0 +1,128 @@
+  <section id="pillars" class="pillars" aria-labelledby="pillars-heading">
+    <div class="wrap">
+      <h2 id="pillars-heading">Why Columnwise</h2>
+      <div class="pillar-grid">
+        <article class="pillar">
+          <h3>Private by architecture, not by policy</h3>
+          <p>The free tools never route your data through a server: there's no upload step to trust, and no privacy policy to take on faith. Parsing, profiling and transforming all run in your browser's own memory.</p>
+        </article>
+        <article class="pillar">
+          <h3>Reproducible</h3>
+          <p>Every cleaning and transformation step is captured as a downloadable, re-runnable spec, not a one-off manual edit you can't retrace. Hand it to a colleague, re-run it next month, or audit exactly what changed.</p>
+        </article>
+        <article class="pillar">
+          <h3>Researcher-grade</h3>
+          <p>Distribution-aware statistical profiling, quarantine-don't-drop handling of non-conforming rows, and cardinality-checked joins that warn you before a merge silently duplicates rows. Built for people who need to trust their numbers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="functions" class="functions" aria-labelledby="functions-heading">
+    <div class="wrap">
+      <h2 id="functions-heading">Everything Columnwise does with your data</h2>
+      <p class="section-lede">All of this is live today in the <a href="/app/?entry_page=/how-it-works/">workspace</a>.</p>
+
+      <div class="function-list">
+
+        <article id="delimiter-detector" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Delimiter, encoding and header auto-detection</h3>
+          <p>Columnwise inspects a sample of the file to detect the delimiter (comma, tab, semicolon, pipe), text encoding and whether the first row is a header.</p>
+        </article>
+
+        <article id="xlsx-support" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>XLSX/XLS reading, with a sheet picker</h3>
+          <p>Open Excel workbooks directly: pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Also spots multiple tables sitting side by side on one sheet. Feeds the exact same pipeline as CSV.</p>
+          <p class="function-card-links"><a href="/tools/xlsx-to-csv/">Convert XLSX to CSV →</a></p>
+        </article>
+
+        <article id="stats-format-support" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>SAS, SPSS, Stata and R files — no stats software required</h3>
+          <p>Open .xpt, .sav/.zsav, .dta, .rds and .RData files directly in your browser, with value labels and variable labels resolved to real text instead of raw codes. A multi-table R workspace prompts the same picker as a multi-sheet Excel file.</p>
+          <p class="function-card-links"><a href="/tools/sas-xpt-to-csv/">Convert SAS XPT to CSV →</a> <a href="/tools/spss-sav-to-csv/">Convert SPSS SAV to CSV →</a> <a href="/tools/stata-dta-to-csv/">Convert Stata DTA to CSV →</a> <a href="/tools/rds-to-csv/">Convert R RDS/RData to CSV →</a></p>
+        </article>
+
+        <article id="type-inference" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Column data-type inference, with quarantine for non-conforming rows</h3>
+          <p>Each column is classified as numeric, date, boolean or string from its values — including the locale and unit (currency symbol or other suffix) a numeric column is written in. Rows that don't conform to the inferred type are quarantined to a rejects file instead of being silently dropped, so nothing disappears without a trace.</p>
+        </article>
+
+        <article id="key-detection-joins" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Cardinality-aware joins with pre-merge duplication warnings</h3>
+          <p>Assert one-to-one, one-to-many or many-to-one before merging two files. Columnwise checks real key uniqueness against that assertion and warns you, with the exact extra-row count, before a mismatched cardinality quietly inflates your data.</p>
+          <p class="function-card-links"><a href="/tools/merge-two-csv-files/">Merge two CSV files →</a> <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows →</a> <a href="/tools/remove-duplicate-rows-csv/">Remove duplicate rows →</a></p>
+        </article>
+
+        <article id="expression-builder" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Derived fields and expression builder</h3>
+          <p>Build derived columns with a safe, whitelisted expression syntax: no arbitrary code execution (no <code>eval</code>, ever), so formulas stay auditable and sandboxed.</p>
+          <p class="function-card-links"><a href="/tools/csv-column-splitter/">Split &amp; combine columns →</a></p>
+        </article>
+
+        <article id="aggregations" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Aggregations with group-by: sum, mean, median, count, count distinct, 95% CI</h3>
+          <p>Standard aggregation functions with group-by support, including a confidence interval on the mean, for summarising a table without leaving the browser.</p>
+          <p class="function-card-links"><a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate →</a></p>
+        </article>
+
+        <article id="transformation-spec" class="function-card">
+          <span class="status-badge status-live">Available now</span>
+          <h3>Downloadable, re-runnable transformation spec</h3>
+          <p>Every cleaning step is recorded as a portable XML spec you can download, version, share and re-run, so your pipeline stays reproducible and auditable, not a memory of what you clicked.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison" class="comparison" aria-labelledby="comparison-heading">
+    <div class="wrap">
+      <h2 id="comparison-heading">How Columnwise compares</h2>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Approach</th>
+              <th scope="col">Where your data goes</th>
+              <th scope="col">Effort</th>
+              <th scope="col">Reproducible?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Excel / spreadsheets</th>
+              <td>Stays local</td>
+              <td>Manual, error-prone at scale</td>
+              <td>Rarely (edits aren't tracked)</td>
+            </tr>
+            <tr>
+              <th scope="row">Heavyweight ETL platforms</th>
+              <td>Depends on deployment</td>
+              <td>Expensive, complex to set up</td>
+              <td>Yes, but with a steep learning curve</td>
+            </tr>
+            <tr>
+              <th scope="row">Cloud AI data cleaners</th>
+              <td>Uploaded to a third-party server</td>
+              <td>Low effort</td>
+              <td>Varies by vendor</td>
+            </tr>
+            <tr class="compare-highlight">
+              <th scope="row">Columnwise</th>
+              <td>Runs entirely in your browser (free tools)</td>
+              <td>Low effort, intelligent defaults</td>
+              <td>Yes (downloadable, re-runnable spec)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+

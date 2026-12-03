@@ -1,15 +1,8 @@
 <section class="panel" aria-labelledby="file-manager-heading">
   <h2 id="file-manager-heading">Files</h2>
   <p class="hint">
-    Add one or more CSV/TSV/Excel (.xlsx/.xlsm/.xls)/Stata (.dta)/SAS (.xpt)/SPSS (.sav/.zsav)/R (.rds/.RData) files.
-    Each becomes a named source other steps can reference. Nothing leaves your browser. No file handy? Try
-    @for (name of sampleFiles; track name) {
-      <button type="button" class="btn-text" (click)="loadSample(name)">{{ name }}.csv</button>
-      @if (!$last) {
-        {{ ' ' }}and{{ ' ' }}
-      }
-    }
-    : two small sample files to merge, derive a BMI column on, and aggregate by gender.
+    Add CSV, TSV, Excel, SPSS (.sav/.zsav), SAS (.xpt), Stata (.dta) or R (.rds/.RData) files. Nothing leaves your
+    browser. No file handy? <button type="button" class="btn-text" (click)="loadExample()">Try with example data</button>.
   </p>
 
   @if (pendingTemplate.pending(); as kind) {

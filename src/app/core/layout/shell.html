@@ -29,9 +29,6 @@
 </header>
 
 <main class="workspace">
-  @if (showTaskPicker()) {
-    <app-task-picker (dismissed)="dismissTaskPicker()" />
-  } @else {
     <app-file-manager />
 
     <div class="pipeline-name-bar">
@@ -53,7 +50,6 @@
     </section>
 
     <app-saved-pipelines-panel />
-  }
 </main>
 
 <footer class="app-footer">

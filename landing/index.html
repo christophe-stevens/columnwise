@@ -20,423 +20,114 @@ gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {
 <!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Columnwise: Open, Clean &amp; Convert Data Files in Your Browser</title>
-<meta name="description" content="Open, profile, clean and convert CSV, Excel, SPSS, SAS (.xpt), Stata and R files entirely in your browser. Value labels kept, re-runnable recipes, works offline. Nothing is uploaded.">
+<meta name="description" content="Open CSV, Excel, SPSS, SAS, Stata and R files in your browser, clean them with a reusable pipeline and export to CSV. Free, private: nothing is uploaded.">
 <link rel="canonical" href="https://columnwise.app/">
-
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Columnwise">
 <meta property="og:title" content="Columnwise: Open, Clean &amp; Convert Data Files in Your Browser">
-<meta property="og:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Delimiter detection, type inference, statistical profiling, cardinality-aware joins and a reproducible transformation spec.">
+<meta property="og:description" content="Open CSV, Excel, SPSS, SAS, Stata and R files in your browser, clean them with a reusable pipeline and export to CSV. Free, private: nothing is uploaded.">
 <meta property="og:url" content="https://columnwise.app/">
 <meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
-<meta property="og:image:alt" content="Columnwise logo: a classical column icon">
-<meta property="og:locale" content="en_US">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Columnwise: Open, Clean &amp; Convert Data Files in Your Browser">
-<meta name="twitter:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Runs entirely in your browser. Nothing is uploaded.">
-<meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
-
-<!-- Favicons -->
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1a2b5c">
-
-<!-- Critical CSS (header + hero) inlined to avoid a render-blocking request.
-     Full stylesheet is loaded non-blocking below via the preload/onload swap. -->
-<style>
-  html{font-size:87.5%}
-  :root{--navy:#1a2b5c;--navy-dark:#101b3d;--gold:#c9a227;--cream:#faf8f3;--ink:#1c1f2a;--line:#e4e0d4}
-  *,*::before,*::after{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream)}
-  header.site-header{background:var(--navy);color:#fff}
-  .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-dark) 100%);color:#fff;padding:2rem 1.25rem}
-  .hero h1{font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.15;margin:0 0 0.75rem;max-width:22ch}
-  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
-
-<!-- Non-blocking stylesheet load -->
-<link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="styles.css"></noscript>
-
-<!-- JSON-LD structured data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Columnwise",
-  "url": "https://columnwise.app/",
-  "description": "Columnwise is a browser-based data profiling and harmonisation tool. Delimiter detection, column type inference, statistical profiling, cardinality-aware joins, an expression builder and a downloadable, re-runnable transformation spec. All processed client-side, with files never uploaded to a server.",
-  "applicationCategory": ["BusinessApplication", "DeveloperApplication"],
-  "operatingSystem": "Web",
-  "image": "https://columnwise.app/android-chrome-512x512.png",
-  "author": {
-    "@type": "Person",
-    "name": "Dr Christophe A.T. Stevens",
-    "url": "https://columnwise.app/about/"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD",
-    "category": "free",
-    "description": "Free browser-based tools: delimiter/type detection, statistical profiling, joins, aggregations, transpose and the downloadable transformation spec."
-  }
-}
-</script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Columnwise","url":"https://columnwise.app/","description":"Open CSV, Excel, SPSS, SAS, Stata and R files in your browser, clean them with a reusable pipeline and export to CSV. Free, private: nothing is uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Columnwise runs entirely in your browser: the file is read from your disk into the page’s memory and never sent to a server. It even works offline."}},{"@type":"Question","name":"Which files can I open?","acceptedAnswer":{"@type":"Answer","text":"CSV and TSV, Excel (.xlsx, .xls, .xlsm), SPSS (.sav, .zsav), SAS transport (.xpt), Stata (.dta) and R (.rds, .RData)."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Opening, cleaning and exporting files is free, with pipelines up to 3 steps. Saving, downloading and rerunning pipelines needs a licence: £39 a year, or £5 for 7 days."}}]}</script>
 </head>
 <body>
-
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
+<header class="site-header lean-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Columnwise home">
-      <!-- Inlined (not <img>) so currentColor can pick up the header's white text color.
-           SVG source of truth is /columnwise.svg. -->
-      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
-        <g fill="currentColor">
-          <rect x="130" y="90" width="340" height="24" rx="4"/>
-          <rect x="180" y="114" width="40" height="140"/>
-          <rect x="280" y="114" width="40" height="140"/>
-          <rect x="380" y="114" width="40" height="140"/>
-          <rect x="130" y="254" width="340" height="24" rx="4"/>
-        </g>
-      </svg>
-      <span class="brand-name">Columnwise</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="/data-management/">Data management</a>
-      <a href="/statistical-files/">Statistical files</a>
-      <a href="#functions">Functions</a>
-      <a href="#pricing">Pricing</a>
-    </nav>
-    <a class="btn btn-gold header-cta" href="/app/">Open the workspace</a>
+    <a class="brand" href="/" aria-label="Columnwise home"><svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true"><g fill="currentColor"><rect x="130" y="90" width="340" height="24" rx="4"/><rect x="180" y="114" width="40" height="140"/><rect x="280" y="114" width="40" height="140"/><rect x="380" y="114" width="40" height="140"/><rect x="130" y="254" width="340" height="24" rx="4"/></g></svg><span class="brand-name">Columnwise</span></a>
+    <a class="header-link" href="/how-it-works/">How Columnwise works</a>
   </div>
 </header>
-
 <main id="main">
-
-  <section id="top" class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">Open, clean and convert data files, privately</p>
-        <h1>See your data in seconds, without it ever leaving your computer.</h1>
-        <p class="hero-sub">Drop a file and Columnwise checks every column right here in your browser. Excel, SPSS, SAS, Stata and R files open in the free workspace, with value labels kept. No upload, no account.</p>
-        <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> Nothing is uploaded. Works offline.</p>
-      </div>
-      <div class="hero-video hero-dropzone">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dropzone-hint">
-          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" class="dropzone-icon">
-            <path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/>
-          </svg>
-          <p class="dropzone-title"><strong>Drop a CSV, Excel, SPSS, SAS, Stata or R file</strong></p>
-          <p id="dropzone-hint">CSV and TSV preview right here; the other formats open in the workspace.</p>
-          <div class="dropzone-actions">
-            <button type="button" id="chooseFileBtn" class="btn btn-navy">Choose file</button>
-          </div>
-          <input type="file" id="fileInput" accept=".csv,.tsv,.xlsx,.xls,.xlsm,.sav,.zsav,.xpt,.dta,.rds,.rdata,.rda,text/csv,text/tab-separated-values,text/plain" class="visually-hidden">
-        </div>
-        <p class="hero-secondary">
-          <button type="button" id="exampleDataBtn" class="btn btn-ghost" data-src="/example-data/survey-example.csv">Try with example data</button>
-          <a href="/app/">or open the full workspace →</a>
-        </p>
-        <div id="demoError" class="demo-error" role="alert" hidden></div>
-      </div>
+  <section class="lean-hero">
+    <div class="wrap lean-hero-inner">
+      <h1>See your data in seconds</h1>
+      <p class="lean-line">Drop a CSV, Excel, SPSS, SAS, Stata or R file to open, clean or convert it.</p>
+      <p class="lean-privacy">Runs in your browser. Nothing is uploaded.</p>
+      <a class="task-zone" href="/app/?task=convert&amp;entry_page=%2F" data-task-zone>
+        <svg class="task-zone-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
+        <span class="task-zone-label">Open your file here</span>
+        <span class="task-zone-hint">or drop your file here: CSV, Excel, .sav, .xpt, .dta, .rds</span>
+      </a>
+      <p class="task-zone-note" id="taskZoneNote" aria-live="polite"></p>
+      <a class="example-link" href="/app/?task=convert&amp;entry_page=%2F&amp;example=1">or try with example data</a>
     </div>
   </section>
 
-  <section class="tool-section" aria-labelledby="audiences-heading">
+  <section class="lean-section" aria-label="Why Columnwise">
     <div class="wrap">
-      <h2 id="audiences-heading" class="visually-hidden">Who Columnwise is for</h2>
-      <div class="audience-grid">
-        <a class="audience-card" href="/data-management/">
-          <h3>Data management</h3>
-          <p>Profile, clean and harmonise data files: type checks with reasons for every set-aside row, deduplication, checked merges and a recipe you can rerun next month.</p>
-          <span class="audience-more">For data managers and analysts →</span>
-        </a>
-        <a class="audience-card" href="/statistical-files/">
-          <h3>Statistical files</h3>
-          <p>Open SPSS (.sav), SAS (.xpt), Stata (.dta) and R (.rds, .RData) files without the software, with value labels kept, and export to CSV.</p>
-          <span class="audience-more">No SPSS, SAS, Stata or R needed →</span>
-        </a>
-      </div>
-      <p class="price-line">Free to open, clean and export. Re-running a saved recipe on next month’s file: <strong>£39/year</strong> (or £5 for 7 days). <a href="#pricing">Pricing</a></p>
+      <ul class="benefit-grid">
+        <li><strong>Every format, one place</strong><span>CSV, Excel, SPSS, SAS transport, Stata and R files open the same way, with value labels shown as text.</span></li>
+        <li><strong>Clean in plain steps</strong><span>Filter, recode, remove duplicates, merge and split. Each action becomes a step in your pipeline.</span></li>
+        <li><strong>Rerun it next month</strong><span>Save the pipeline and run it again on next month’s file in one click.</span></li>
+      </ul>
+      <p class="price-line">Free to open, clean and export, with pipelines up to 3 steps. Save, download and rerun pipelines: <strong>£39/year</strong> (or £5 for 7 days). <a href="/how-it-works/#pricing">Pricing</a></p>
     </div>
   </section>
 
-  <section id="demo" class="demo" aria-labelledby="demo-heading">
+  <section class="lean-section" aria-labelledby="tasks-heading">
     <div class="wrap">
-      <h2 id="demo-heading">Your file, checked right on this page</h2>
-      <p class="section-lede">Drop a CSV or TSV in the box above (or try the example data) and the results appear here. Everything runs on your device via the browser's File API; nothing is sent anywhere. <a href="#network-tab-note">Here's how to verify that yourself</a>.</p>
-
-      <div class="demo-panel">
-        <!-- Click-to-play facade: no request to YouTube happens until someone explicitly
-             clicks. The thumbnail is self-hosted so the page keeps making zero external
-             requests on load, matching the "nothing else" claim below. -->
-        <button type="button" class="video-facade" id="offlineVideoFacade" data-video-id="5aOGaZwgyng" aria-label="Play video: Columnwise still works with no internet connection (35 seconds)" style="max-width:520px">
-          <img src="video-offline-thumb.jpg" alt="" width="1280" height="720" loading="lazy">
-          <span class="video-play-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
-          </span>
-          <span class="video-caption">▶ Still works offline (0:35)</span>
-        </button>
-
-        <p class="badge badge-gold" id="processedBadge" hidden>✓ Processed in your browser, nothing uploaded</p>
-
-        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. You'll see the Google tag and its anonymous page-view pings (cookieless unless you accept the banner), and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab. (The example data button downloads one small, fabricated CSV from this site; your own files are never sent.)</p>
-
-
-        <div id="demoResults" class="demo-results" hidden>
-          <dl class="stat-grid">
-            <div><dt>Detected delimiter</dt><dd id="statDelimiter">–</dd></div>
-            <div><dt>Rows</dt><dd id="statRows">–</dd></div>
-            <div><dt>Columns</dt><dd id="statCols">–</dd></div>
-            <div><dt>File size</dt><dd id="statSize">–</dd></div>
-          </dl>
-
-          <h3>Detected columns: confirm or correct the type</h3>
-          <p class="section-note">Columnwise guesses a type per column. Pick the right one if it guessed wrong; the quarantine count below updates immediately, using the same logic that drives the downloadable rejects file and transformation spec.</p>
-          <div class="table-scroll">
-            <table id="typesTable" class="data-table">
-              <thead><tr><th scope="col">Column</th><th scope="col">Type</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
-
-          <h3>Transform summary</h3>
-          <p class="section-note">A preview of what a downloadable, re-runnable transformation spec records: the delimiter used, the type applied per column, and every row that doesn't conform, quarantined rather than silently dropped.</p>
-          <dl class="stat-grid">
-            <div><dt>Delimiter used</dt><dd id="tfDelimiter">–</dd></div>
-            <div><dt>Rows kept</dt><dd id="tfKept">–</dd></div>
-            <div><dt>Rows quarantined</dt><dd id="tfQuarantined">–</dd></div>
-          </dl>
-          <div id="quarantineSection" hidden>
-            <h4>Why rows were quarantined <span id="quarantineShownNote"></span></h4>
-            <div class="table-scroll">
-              <table id="quarantineTable" class="data-table">
-                <thead><tr><th scope="col">Row #</th><th scope="col">Column</th><th scope="col">Value</th><th scope="col">Expected type</th></tr></thead>
-                <tbody></tbody>
-              </table>
-            </div>
-            <p class="table-more-note" id="quarantineMore" hidden></p>
-          </div>
-
-          <h3>Preview (first 20 rows)</h3>
-          <div class="table-scroll">
-            <table id="previewTable" class="data-table"></table>
-          </div>
-
-          <div class="demo-to-tool-cta">
-            <p>This reader is a taster. The full pipeline workspace adds joins, aggregations, an expression builder and a downloadable, re-runnable transformation spec, still entirely in your browser.</p>
-            <a class="btn btn-gold" href="/app/">Open the workspace</a>
-          </div>
-        </div>
+      <h2 id="tasks-heading">What do you want to do?</h2>
+      <div class="task-grid">
+        <a class="task-card" href="/convert/">Convert a file →</a>
+        <a class="task-card" href="/open-spss/">Open an SPSS file →</a>
+        <a class="task-card" href="/open-sas/">Open a SAS .xpt file →</a>
+        <a class="task-card" href="/open-stata/">Open a Stata file →</a>
+        <a class="task-card" href="/open-r/">Open an R file →</a>
+        <a class="task-card" href="/remove-duplicates/">Remove duplicates →</a>
+        <a class="task-card" href="/merge/">Merge two files →</a>
+        <a class="task-card" href="/data-management/">Build a cleaning pipeline →</a>
+        <a class="task-card" href="/codebook/">Generate a codebook →</a>
       </div>
     </div>
   </section>
-
-  <section id="pillars" class="pillars" aria-labelledby="pillars-heading">
-    <div class="wrap">
-      <h2 id="pillars-heading">Why Columnwise</h2>
-      <div class="pillar-grid">
-        <article class="pillar">
-          <h3>Private by architecture, not by policy</h3>
-          <p>The free tools never route your data through a server: there's no upload step to trust, and no privacy policy to take on faith. Parsing, profiling and transforming all run in your browser's own memory.</p>
-        </article>
-        <article class="pillar">
-          <h3>Reproducible</h3>
-          <p>Every cleaning and transformation step is captured as a downloadable, re-runnable spec, not a one-off manual edit you can't retrace. Hand it to a colleague, re-run it next month, or audit exactly what changed.</p>
-        </article>
-        <article class="pillar">
-          <h3>Researcher-grade</h3>
-          <p>Distribution-aware statistical profiling, quarantine-don't-drop handling of non-conforming rows, and cardinality-checked joins that warn you before a merge silently duplicates rows. Built for people who need to trust their numbers.</p>
-        </article>
-      </div>
+  <section class="lean-section faq" aria-labelledby="faq-heading">
+    <div class="wrap wrap-narrow">
+      <h2 id="faq-heading">Questions</h2>
+      <details>
+        <summary>Is my file uploaded?</summary>
+        <p>No. Columnwise runs entirely in your browser: the file is read from your disk into the page’s memory and never sent to a server. It even works offline.</p>
+      </details>
+      <details>
+        <summary>Which files can I open?</summary>
+        <p>CSV and TSV, Excel (.xlsx, .xls, .xlsm), SPSS (.sav, .zsav), SAS transport (.xpt), Stata (.dta) and R (.rds, .RData).</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>Opening, cleaning and exporting files is free, with pipelines up to 3 steps. Saving, downloading and rerunning pipelines needs a licence: £39 a year, or £5 for 7 days.</p>
+      </details>
     </div>
   </section>
-
-  <section id="functions" class="functions" aria-labelledby="functions-heading">
-    <div class="wrap">
-      <h2 id="functions-heading">Everything Columnwise does with your data</h2>
-      <p class="section-lede">Most of this is live today in the <a href="/app/">pipeline workspace</a>; the quick reader demo above only shows the first two.</p>
-
-      <div class="function-list">
-
-        <article id="delimiter-detector" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Delimiter, encoding and header auto-detection</h3>
-          <p>Columnwise inspects a sample of the file to detect the delimiter (comma, tab, semicolon, pipe), text encoding and whether the first row is a header: the same logic powering the demo above.</p>
-        </article>
-
-        <article id="xlsx-support" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>XLSX/XLS reading, with a sheet picker</h3>
-          <p>Open Excel workbooks directly: pick a sheet if there's more than one, and blank leading rows before the real header are detected automatically. Also spots multiple tables sitting side by side on one sheet. Feeds the exact same pipeline as CSV.</p>
-          <p class="function-card-links"><a href="/tools/xlsx-to-csv/">Convert XLSX to CSV →</a></p>
-        </article>
-
-        <article id="stats-format-support" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>SAS, SPSS, Stata and R files — no stats software required</h3>
-          <p>Open .xpt, .sav/.zsav, .dta, .rds and .RData files directly in your browser, with value labels and variable labels resolved to real text instead of raw codes. A multi-table R workspace prompts the same picker as a multi-sheet Excel file.</p>
-          <p class="function-card-links"><a href="/tools/sas-xpt-to-csv/">Convert SAS XPT to CSV →</a> <a href="/tools/spss-sav-to-csv/">Convert SPSS SAV to CSV →</a> <a href="/tools/stata-dta-to-csv/">Convert Stata DTA to CSV →</a> <a href="/tools/rds-to-csv/">Convert R RDS/RData to CSV →</a></p>
-        </article>
-
-        <article id="type-inference" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Column data-type inference, with quarantine for non-conforming rows</h3>
-          <p>Each column is classified as numeric, date, boolean or string from its values — including the locale and unit (currency symbol or other suffix) a numeric column is written in. Rows that don't conform to the inferred type are quarantined to a rejects file instead of being silently dropped, so nothing disappears without a trace.</p>
-        </article>
-
-        <article id="key-detection-joins" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Cardinality-aware joins with pre-merge duplication warnings</h3>
-          <p>Assert one-to-one, one-to-many or many-to-one before merging two files. Columnwise checks real key uniqueness against that assertion and warns you, with the exact extra-row count, before a mismatched cardinality quietly inflates your data.</p>
-          <p class="function-card-links"><a href="/tools/merge-two-csv-files/">Merge two CSV files →</a> <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows →</a> <a href="/tools/remove-duplicate-rows-csv/">Remove duplicate rows →</a></p>
-        </article>
-
-        <article id="expression-builder" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Derived fields and expression builder</h3>
-          <p>Build derived columns with a safe, whitelisted expression syntax: no arbitrary code execution (no <code>eval</code>, ever), so formulas stay auditable and sandboxed.</p>
-          <p class="function-card-links"><a href="/tools/csv-column-splitter/">Split &amp; combine columns →</a></p>
-        </article>
-
-        <article id="aggregations" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Aggregations with group-by: sum, mean, median, count, count distinct, 95% CI</h3>
-          <p>Standard aggregation functions with group-by support, including a confidence interval on the mean, for summarising a table without leaving the browser.</p>
-          <p class="function-card-links"><a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate →</a></p>
-        </article>
-
-        <article id="transformation-spec" class="function-card">
-          <span class="status-badge status-live">Available now</span>
-          <h3>Downloadable, re-runnable transformation spec</h3>
-          <p>Every cleaning step is recorded as a portable XML spec you can download, version, share and re-run, so your pipeline stays reproducible and auditable, not a memory of what you clicked.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="comparison" class="comparison" aria-labelledby="comparison-heading">
-    <div class="wrap">
-      <h2 id="comparison-heading">How Columnwise compares</h2>
-      <div class="table-scroll">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th scope="col">Approach</th>
-              <th scope="col">Where your data goes</th>
-              <th scope="col">Effort</th>
-              <th scope="col">Reproducible?</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Excel / spreadsheets</th>
-              <td>Stays local</td>
-              <td>Manual, error-prone at scale</td>
-              <td>Rarely (edits aren't tracked)</td>
-            </tr>
-            <tr>
-              <th scope="row">Heavyweight ETL platforms</th>
-              <td>Depends on deployment</td>
-              <td>Expensive, complex to set up</td>
-              <td>Yes, but with a steep learning curve</td>
-            </tr>
-            <tr>
-              <th scope="row">Cloud AI data cleaners</th>
-              <td>Uploaded to a third-party server</td>
-              <td>Low effort</td>
-              <td>Varies by vendor</td>
-            </tr>
-            <tr class="compare-highlight">
-              <th scope="row">Columnwise</th>
-              <td>Runs entirely in your browser (free tools)</td>
-              <td>Low effort, intelligent defaults</td>
-              <td>Yes (downloadable, re-runnable spec)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" class="pricing" aria-labelledby="pricing-heading">
-    <div class="wrap">
-      <h2 id="pricing-heading">Pricing</h2>
-      <p class="section-lede">Building and running your own pipeline, on your own files, is always free, with no file-size limit. A license is only needed to re-run a pipeline spec someone else exported to you, or one you saved for later.</p>
-
-      <div class="pricing-grid">
-        <article class="price-card">
-          <h3>Free</h3>
-          <p class="price-amount">£0</p>
-          <p>Every tool and the full pipeline workspace, no signup. Build and run your own pipeline on any file.</p>
-          <a class="btn btn-navy" href="/app/">Open the workspace</a>
-        </article>
-
-        <article class="price-card">
-          <h3>7-day trial</h3>
-          <p class="price-amount">£5</p>
-          <p>Re-run an imported or saved pipeline spec for 7 days.</p>
-          <a class="btn btn-navy" href="https://stevenscape253.gumroad.com/l/sevendays" target="_blank" rel="noopener" data-checkout-plan="trial" data-checkout-value="7">Start the trial</a>
-        </article>
-
-        <article class="price-card price-card-featured">
-          <span class="badge badge-gold">Best value</span>
-          <h3>One year</h3>
-          <p class="price-amount">£39</p>
-          <p>Re-run imported and saved pipeline specs for a full year.</p>
-          <a class="btn btn-gold" href="https://stevenscape253.gumroad.com/l/oneyear" target="_blank" rel="noopener" data-checkout-plan="annual" data-checkout-value="39">Get the one-year license</a>
-        </article>
-      </div>
-
-      <p class="pricing-note">The trial and the one-year license are separate purchases; the trial price isn't credited toward the annual price.</p>
-    </div>
-  </section>
-
-  <section id="final-cta" class="cta-final">
-    <div class="wrap">
-      <h2>Try it on your own file, right now</h2>
-      <p>No signup, no upload. Open the full workspace, or try the in-page reader first.</p>
-      <div class="cta-final-actions">
-        <a class="btn btn-gold" href="/app/">Open the workspace</a>
-        <a class="btn btn-ghost" href="#top">Try it on this page</a>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>&copy; 2026 Columnwise. The free tools on this page, and the full workspace, run entirely in your browser with no file-size limit. A license is only required to reproduce results from an imported pipeline spec.</p>
-    <p>Your files never leave your device. We count page visits anonymously, but your data is never sent.
-      <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a>.</p>
-    <nav aria-label="Footer">
-      <a href="/data-management/">Data management</a>
-      <a href="/statistical-files/">Statistical files</a>
-      <a href="#functions">Functions</a>
-      <a href="#pillars">Why Columnwise</a>
-      <a href="#comparison">Compare</a>
-      <a href="#pricing">Pricing</a>
-      <a href="/about/">About</a>
+    <nav class="task-links" aria-label="What you can do">
+      <a href="/convert/">Convert a file</a>
+      <a href="/open-spss/">Open an SPSS file</a>
+      <a href="/open-sas/">Open a SAS .xpt file</a>
+      <a href="/open-stata/">Open a Stata file</a>
+      <a href="/open-r/">Open an R file</a>
+      <a href="/remove-duplicates/">Remove duplicates</a>
+      <a href="/merge/">Merge two files</a>
+      <a href="/data-management/">Build a cleaning pipeline</a>
+      <a href="/codebook/">Generate a codebook</a>
     </nav>
+    <p>Columnwise runs in your browser: your files never leave your device. <a href="/how-it-works/">How Columnwise works</a> · <a href="/about/">About</a> · <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a></p>
+    <p>&copy; 2026 Columnwise</p>
   </div>
 </footer>
-
-<script src="dev-link-fix.js" defer></script>
-<script src="consent.js" defer></script>
-<script src="app.js" defer></script>
-<script src="video-offline.js" defer></script>
-<script src="checkout-tracking.js" defer></script>
-<script src="landing-events.js" defer></script>
+<script src="/dev-link-fix.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/entry.js" defer></script>
+<script src="/checkout-tracking.js" defer></script>
 </body>
 </html>

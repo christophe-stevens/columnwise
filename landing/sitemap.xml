@@ -1,23 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Function sections live as anchors on the hub page (e.g. /#type-inference) until each one
-  graduates to its own /tools/<slug>/ page — add a <url> entry here when that happens, and
-  drop the corresponding anchor reliance from the hub's copy.
-
-  transpose-csv is deliberately not listed yet: no Transpose step exists in the workspace,
-  and shipping the page before the feature would be exactly the thin/bait-and-switch content
-  this sitemap is meant to avoid. Add it once the feature ships.
--->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://columnwise.app/</loc>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://columnwise.app/about/</loc>
+    <loc>https://columnwise.app/convert/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/open-spss/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/open-sas/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/open-stata/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/open-r/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/remove-duplicates/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/merge/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://columnwise.app/data-management/</loc>
@@ -25,78 +46,68 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://columnwise.app/statistical-files/</loc>
+    <loc>https://columnwise.app/codebook/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://columnwise.app/statistical-files/open-sav-file-without-spss/</loc>
+    <loc>https://columnwise.app/how-it-works/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://columnwise.app/statistical-files/open-xpt-file-without-sas/</loc>
+    <loc>https://columnwise.app/about/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/statistical-files/open-dta-file-without-stata/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/statistical-files/open-rds-rdata-file-without-r/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/merge-two-csv-files/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/csv-column-splitter/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/group-by-aggregate-csv/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://columnwise.app/tools/xlsx-to-csv/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/find-duplicate-rows-csv/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/remove-duplicate-rows-csv/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://columnwise.app/tools/sas-xpt-to-csv/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://columnwise.app/tools/spss-sav-to-csv/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/sas-xpt-to-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://columnwise.app/tools/stata-dta-to-csv/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://columnwise.app/tools/rds-to-csv/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/find-duplicate-rows-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/remove-duplicate-rows-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/merge-two-csv-files/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/csv-column-splitter/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://columnwise.app/tools/group-by-aggregate-csv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

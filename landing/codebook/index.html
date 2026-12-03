@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag with Consent Mode v2 (advanced). Every consent type defaults to 'denied' before
+     the tag fires, so until the visitor accepts the banner Google only receives cookieless,
+     anonymous pings: no cookies, no identifiers, never file names, column names or values.
+     consent.js / the app's ConsentService send the 'granted' update on Accept. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try { if (localStorage.getItem('columnwise.consent.analytics') === 'granted') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {debug_mode: true} : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
+<!-- /Google tag -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate a Codebook from SPSS, Stata or CSV Data | Columnwise</title>
+<meta name="description" content="Generate a codebook from an SPSS, Stata, SAS, R, Excel or CSV file: variable names, labels, types, value labels and missing counts. In your browser.">
+<link rel="canonical" href="https://columnwise.app/codebook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Columnwise">
+<meta property="og:title" content="Generate a Codebook from SPSS, Stata or CSV Data | Columnwise">
+<meta property="og:description" content="Generate a codebook from an SPSS, Stata, SAS, R, Excel or CSV file: variable names, labels, types, value labels and missing counts. In your browser.">
+<meta property="og:url" content="https://columnwise.app/codebook/">
+<meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#1a2b5c">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Columnwise","url":"https://columnwise.app/codebook/","description":"Generate a codebook from an SPSS, Stata, SAS, R, Excel or CSV file: variable names, labels, types, value labels and missing counts. In your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I create a codebook from an SPSS file?","acceptedAnswer":{"@type":"Answer","text":"Drop the .sav file on the button above and download the codebook as CSV: one row per variable, with its label, type, value labels and missing count."}},{"@type":"Question","name":"Which files work?","acceptedAnswer":{"@type":"Answer","text":"SPSS, Stata, SAS transport, R, Excel and CSV. Labels are included where the format has them."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The codebook is built in your browser, on your computer."}}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header lean-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Columnwise home"><svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true"><g fill="currentColor"><rect x="130" y="90" width="340" height="24" rx="4"/><rect x="180" y="114" width="40" height="140"/><rect x="280" y="114" width="40" height="140"/><rect x="380" y="114" width="40" height="140"/><rect x="130" y="254" width="340" height="24" rx="4"/></g></svg><span class="brand-name">Columnwise</span></a>
+    <a class="header-link" href="/how-it-works/">How Columnwise works</a>
+  </div>
+</header>
+<main id="main">
+  <section class="lean-hero">
+    <div class="wrap lean-hero-inner">
+      <h1>Generate a codebook from your data file</h1>
+      <p class="lean-line">Variable names, labels, types, value labels and missing counts, in one table.</p>
+      <p class="lean-privacy">Runs in your browser. Nothing is uploaded.</p>
+      <a class="task-zone" href="/app/?task=codebook&amp;entry_page=%2Fcodebook%2F" data-task-zone>
+        <svg class="task-zone-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
+        <span class="task-zone-label">Generate your codebook here</span>
+        <span class="task-zone-hint">or drop your file here: .sav, .dta, .xpt, .rds, CSV, Excel</span>
+      </a>
+      <p class="task-zone-note" id="taskZoneNote" aria-live="polite"></p>
+      <a class="example-link" href="/app/?task=codebook&amp;entry_page=%2Fcodebook%2F&amp;example=1">or try with example data</a>
+    </div>
+  </section>
+
+  <section class="lean-section" aria-label="Why Columnwise">
+    <div class="wrap">
+      <ul class="benefit-grid">
+        <li><strong>Labels included</strong><span>Variable labels and value labels from SPSS, Stata, SAS and R files.</span></li>
+        <li><strong>Counts per variable</strong><span>Type, missing values and number of distinct values for every column.</span></li>
+        <li><strong>Download as CSV</strong><span>Share the codebook or paste it into your data management plan.</span></li>
+      </ul>
+      <p class="price-line">Free to open, clean and export, with pipelines up to 3 steps. Save, download and rerun pipelines: <strong>£39/year</strong> (or £5 for 7 days). <a href="/how-it-works/#pricing">Pricing</a></p>
+    </div>
+  </section>
+
+  <section class="lean-section faq" aria-labelledby="faq-heading">
+    <div class="wrap wrap-narrow">
+      <h2 id="faq-heading">Questions</h2>
+      <details>
+        <summary>How do I create a codebook from an SPSS file?</summary>
+        <p>Drop the .sav file on the button above and download the codebook as CSV: one row per variable, with its label, type, value labels and missing count.</p>
+      </details>
+      <details>
+        <summary>Which files work?</summary>
+        <p>SPSS, Stata, SAS transport, R, Excel and CSV. Labels are included where the format has them.</p>
+      </details>
+      <details>
+        <summary>Is my file uploaded?</summary>
+        <p>No. The codebook is built in your browser, on your computer.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <nav class="task-links" aria-label="What you can do">
+      <a href="/convert/">Convert a file</a>
+      <a href="/open-spss/">Open an SPSS file</a>
+      <a href="/open-sas/">Open a SAS .xpt file</a>
+      <a href="/open-stata/">Open a Stata file</a>
+      <a href="/open-r/">Open an R file</a>
+      <a href="/remove-duplicates/">Remove duplicates</a>
+      <a href="/merge/">Merge two files</a>
+      <a href="/data-management/">Build a cleaning pipeline</a>
+      <a href="/codebook/">Generate a codebook</a>
+    </nav>
+    <p>Columnwise runs in your browser: your files never leave your device. <a href="/how-it-works/">How Columnwise works</a> · <a href="/about/">About</a> · <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a></p>
+    <p>&copy; 2026 Columnwise</p>
+  </div>
+</footer>
+<script src="/dev-link-fix.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/entry.js" defer></script>
+<script src="/checkout-tracking.js" defer></script>
+</body>
+</html>

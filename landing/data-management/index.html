@@ -19,261 +19,99 @@ gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
 <!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data Profiling &amp; Cleaning in Your Browser, No Upload | Columnwise</title>
-<meta name="description" content="Profile, clean and harmonise data without uploading it: type checks with reasons for set-aside rows, deduplication, checked merges and a re-runnable recipe. Works offline.">
+<title>Data Cleaning Pipeline in Your Browser, No Upload | Columnwise</title>
+<meta name="description" content="Profile, clean and harmonise data files with a pipeline you can rerun on next month’s file. Type checks with reasons, deduplication, merges. Nothing uploaded.">
 <link rel="canonical" href="https://columnwise.app/data-management/">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Columnwise">
-<meta property="og:title" content="Data Profiling &amp; Cleaning in Your Browser, No Upload | Columnwise">
-<meta property="og:description" content="Profile, clean and harmonise data without uploading it: type checks with reasons for set-aside rows, deduplication, checked merges and a re-runnable recipe. Works offline.">
+<meta property="og:title" content="Data Cleaning Pipeline in Your Browser, No Upload | Columnwise">
+<meta property="og:description" content="Profile, clean and harmonise data files with a pipeline you can rerun on next month’s file. Type checks with reasons, deduplication, merges. Nothing uploaded.">
 <meta property="og:url" content="https://columnwise.app/data-management/">
 <meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
-<meta property="og:locale" content="en_GB">
-
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Data Profiling &amp; Cleaning in Your Browser, No Upload | Columnwise">
-<meta name="twitter:description" content="Profile, clean and harmonise data without uploading it: type checks with reasons for set-aside rows, deduplication, checked merges and a re-runnable recipe. Works offline.">
-<meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
-
-<link rel="icon" type="image/x-icon" href="../favicon.ico">
-<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<link rel="manifest" href="../site.webmanifest">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#1a2b5c">
-
-<link rel="stylesheet" href="../styles.css">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Columnwise for data management",
-  "url": "https://columnwise.app/data-management/",
-  "description": "Profile, clean and harmonise data without uploading it: type checks with reasons for set-aside rows, deduplication, checked merges and a re-runnable recipe. Works offline.",
-  "applicationCategory": [
-    "BusinessApplication",
-    "DeveloperApplication"
-  ],
-  "operatingSystem": "Web",
-  "image": "https://columnwise.app/android-chrome-512x512.png",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "GBP",
-    "category": "free"
-  }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Columnwise",
-      "item": "https://columnwise.app/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Data management",
-      "item": "https://columnwise.app/data-management/"
-    }
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Is my data uploaded anywhere?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Columnwise runs entirely in your browser. Your file is read from your disk into the page’s memory and never sent to a server."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens to rows that don’t match a column’s type?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "They are set aside in a separate table, with the value and the column that failed, so you can review them or download them as CSV. They are not silently deleted."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I rerun the same cleaning on next month’s file?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Your steps are recorded as a recipe. Building and running your own steps is free; saving a recipe and rerunning it on a new file needs a licence (£39/year, or £5 for 7 days)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does it work offline?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Once loaded (or installed as an app), Columnwise works with no internet connection."
-      }
-    }
-  ]
-}
-</script>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Columnwise","url":"https://columnwise.app/data-management/","description":"Profile, clean and harmonise data files with a pipeline you can rerun on next month’s file. Type checks with reasons, deduplication, merges. Nothing uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make data cleaning reproducible without code?","acceptedAnswer":{"@type":"Answer","text":"Each action you take in Columnwise is recorded as a step. Save the pipeline and rerun it on the next file in one click."}},{"@type":"Question","name":"What happens to rows that don’t match a column’s type?","acceptedAnswer":{"@type":"Answer","text":"They are set aside with an explanation and real examples, and you can restore them in one click or keep everything as text."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once loaded, or installed as an app, Columnwise works without an internet connection."}}]}</script>
 </head>
 <body>
-
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
+<header class="site-header lean-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Columnwise home">
-      <svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true">
-        <g fill="currentColor">
-          <rect x="130" y="90" width="340" height="24" rx="4"/>
-          <rect x="180" y="114" width="40" height="140"/>
-          <rect x="280" y="114" width="40" height="140"/>
-          <rect x="380" y="114" width="40" height="140"/>
-          <rect x="130" y="254" width="340" height="24" rx="4"/>
-        </g>
-      </svg>
-      <span class="brand-name">Columnwise</span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="/data-management/" aria-current="page">Data management</a>
-      <a href="/statistical-files/">Statistical files</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/about/">About</a>
-    </nav>
-    <a class="btn btn-gold header-cta" href="/app/">Open the workspace</a>
+    <a class="brand" href="/" aria-label="Columnwise home"><svg class="brand-mark" width="45" height="30" viewBox="0 0 600 400" role="img" aria-hidden="true"><g fill="currentColor"><rect x="130" y="90" width="340" height="24" rx="4"/><rect x="180" y="114" width="40" height="140"/><rect x="280" y="114" width="40" height="140"/><rect x="380" y="114" width="40" height="140"/><rect x="130" y="254" width="340" height="24" rx="4"/></g></svg><span class="brand-name">Columnwise</span></a>
+    <a class="header-link" href="/how-it-works/">How Columnwise works</a>
   </div>
 </header>
-
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow">For data managers and analysts</p>
-        <h1>Profile, clean and harmonise your data, without it leaving your computer.</h1>
-        <p class="hero-sub">Columnwise checks every column, shows you exactly which rows don’t fit and why, and records each cleaning step so you can rerun it on next month’s file. It runs in your browser: no upload, no account, works offline.</p>
-      </div>
-      <div class="hero-video">
-        <a class="launch-zone" href="/app/" data-note-id="launchNote" data-track-click="launch_zone_clicked">
-          <svg class="launch-zone-icon" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
-          <span class="launch-zone-title">Drop your data file in the workspace</span>
-          <span class="launch-zone-formats">CSV, TSV, Excel, SPSS, SAS (.xpt), Stata or R</span>
-          <span class="btn btn-gold launch-zone-cta">Open the workspace, free</span>
-        </a>
-        <p class="launch-zone-note" id="launchNote" aria-live="polite"></p>
-        <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> Nothing is uploaded. Works offline.</p>
-      <p class="hero-secondary"><span>Start from a task: </span><a href="/app/?template=dedupe">Remove duplicates</a> · <a href="/app/?template=key-check">Check an ID is unique</a> · <a href="/app/?template=merge">Merge two files</a> · <a href="/app/?template=aggregate">Group &amp; summarise</a></p>
-      </div>
+  <section class="lean-hero">
+    <div class="wrap lean-hero-inner">
+      <h1>Clean your data with a pipeline you can rerun</h1>
+      <p class="lean-line">Every action becomes a step. Save the pipeline and rerun it on next month’s file.</p>
+      <p class="lean-privacy">Runs in your browser. Nothing is uploaded.</p>
+      <a class="task-zone" href="/app/?task=data-management&amp;entry_page=%2Fdata-management%2F" data-task-zone>
+        <svg class="task-zone-icon" width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/></svg>
+        <span class="task-zone-label">Start building your pipeline here</span>
+        <span class="task-zone-hint">or drop your file here: CSV, Excel, .sav, .xpt, .dta, .rds</span>
+      </a>
+      <p class="task-zone-note" id="taskZoneNote" aria-live="polite"></p>
+      <a class="example-link" href="/app/?task=data-management&amp;entry_page=%2Fdata-management%2F&amp;example=1">or try with example data</a>
     </div>
   </section>
 
-  <section class="benefits" aria-label="Why Columnwise">
+  <section class="lean-section" aria-label="Why Columnwise">
     <div class="wrap">
       <ul class="benefit-grid">
-        <li><strong>See problems before they spread</strong><span>Column types are checked on load. Rows that don’t fit are set aside with the exact value and reason, never silently dropped.</span></li>
-        <li><strong>Clean and harmonise in clicks</strong><span>Filter, recode, deduplicate, split columns, and merge files with a warning before a join duplicates rows.</span></li>
-        <li><strong>Reproducible and private</strong><span>Every step is recorded as a recipe you can rerun next month. Nothing is uploaded, and it works offline.</span></li>
+        <li><strong>Problems explained</strong><span>Rows that don’t fit their column type are set aside with the reason, never silently dropped.</span></li>
+        <li><strong>Clean and harmonise</strong><span>Filter, recode, rename, remove duplicates, merge files and split columns.</span></li>
+        <li><strong>Reproducible and offline</strong><span>Your steps form a pipeline you can save, rerun and share. Nothing is uploaded.</span></li>
       </ul>
+      <p class="price-line">Free to open, clean and export, with pipelines up to 3 steps. Save, download and rerun pipelines: <strong>£39/year</strong> (or £5 for 7 days). <a href="/how-it-works/#pricing">Pricing</a></p>
     </div>
   </section>
 
-  <p class="price-line wrap">Free to open, clean and export: no signup, no file-size limit. Re-running a saved recipe on next month’s file: <strong>£39/year</strong> (or £5 for 7 days). <a href="/#pricing">Pricing</a></p>
-
-  <section class="tool-section">
+  <section class="lean-section faq" aria-labelledby="faq-heading">
     <div class="wrap wrap-narrow">
-      <h2>What Columnwise does for a data manager</h2>
-      <ul class="how-to-list">
-        <li><strong>Profiling on load.</strong> Delimiter, encoding and header detection; each column classified as number, date, yes/no or text, including locale and units (e.g. “1.234,5 €”).</li>
-        <li><strong>Set-aside rows, with reasons.</strong> A row that breaks a confidently typed column goes to a separate rejects table you can review and download, with the value that failed. Nothing disappears without a trace.</li>
-        <li><strong>Cleaning steps.</strong> Filter rows, find-and-replace or recode with a lookup table, remove duplicates (choose which row survives), split and derive columns with a safe expression language.</li>
-        <li><strong>Harmonising across files.</strong> Merge two files on one or more keys, with the expected cardinality (one-to-one, one-to-many…) checked before the merge runs.</li>
-        <li><strong>Summaries.</strong> Group by and aggregate: count, distinct count, sum, mean, median and a 95% confidence interval of the mean.</li>
-        <li><strong>A recipe, not a memory.</strong> The steps are saved as a portable recipe (XML) you can rerun on the next delivery of the same file.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="tool-section">
-    <div class="wrap wrap-narrow">
-      <h2>Built for sensitive data</h2>
-      <p>Clinical, survey and HR extracts often can’t go to a cloud tool. Columnwise has no server step at all: files are read by your browser from your disk and processed in memory, in the tab. Open your browser’s Network tab while you load a file and check: nothing carrying your data is sent. Install it as an app and it keeps working with no internet connection.</p>
-    </div>
-  </section>
-
-  <section class="tool-section faq">
-    <div class="wrap wrap-narrow">
-      <h2>Questions</h2>
+      <h2 id="faq-heading">Questions</h2>
       <details>
-        <summary>Is my data uploaded anywhere?</summary>
-        <p>No. Columnwise runs entirely in your browser. Your file is read from your disk into the page’s memory and never sent to a server.</p>
+        <summary>How do I make data cleaning reproducible without code?</summary>
+        <p>Each action you take in Columnwise is recorded as a step. Save the pipeline and rerun it on the next file in one click.</p>
       </details>
       <details>
         <summary>What happens to rows that don’t match a column’s type?</summary>
-        <p>They are set aside in a separate table, with the value and the column that failed, so you can review them or download them as CSV. They are not silently deleted.</p>
-      </details>
-      <details>
-        <summary>Can I rerun the same cleaning on next month’s file?</summary>
-        <p>Yes. Your steps are recorded as a recipe. Building and running your own steps is free; saving a recipe and rerunning it on a new file needs a licence (£39/year, or £5 for 7 days).</p>
+        <p>They are set aside with an explanation and real examples, and you can restore them in one click or keep everything as text.</p>
       </details>
       <details>
         <summary>Does it work offline?</summary>
-        <p>Yes. Once loaded (or installed as an app), Columnwise works with no internet connection.</p>
+        <p>Yes. Once loaded, or installed as an app, Columnwise works without an internet connection.</p>
       </details>
-    </div>
-  </section>
-
-  <section class="tool-section">
-    <div class="wrap wrap-narrow">
-      <h2>Related</h2>
-      <nav class="related-tools" aria-label="Related pages">
-        <a href="/statistical-files/">Open SPSS, SAS, Stata and R files</a>
-        <a href="/tools/find-duplicate-rows-csv/">Find duplicate rows in a CSV</a>
-        <a href="/tools/remove-duplicate-rows-csv/">Remove duplicate rows from a CSV</a>
-        <a href="/tools/merge-two-csv-files/">Merge two CSV files</a>
-        <a href="/tools/csv-column-splitter/">Split &amp; combine columns</a>
-        <a href="/tools/group-by-aggregate-csv/">Group by &amp; aggregate</a>
-      </nav>
-    </div>
-  </section>
-
-  <section class="cta-final">
-    <div class="wrap">
-      <h2>Profile your file now</h2>
-      <p>No signup, no upload, no software to install.</p>
-      <a class="btn btn-gold" href="/app/">Open the workspace</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <p>&copy; 2026 Columnwise. Everything runs in your browser; your files never leave your device.</p>
-    <p>We count page visits anonymously, but your data is never sent. <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a>.</p>
-    <nav aria-label="Footer">
-      <a href="/data-management/">Data management</a>
-      <a href="/statistical-files/">Statistical files</a>
-      <a href="/#functions">Functions</a>
-      <a href="/#pricing">Pricing</a>
-      <a href="/about/">About</a>
+    <nav class="task-links" aria-label="What you can do">
+      <a href="/convert/">Convert a file</a>
+      <a href="/open-spss/">Open an SPSS file</a>
+      <a href="/open-sas/">Open a SAS .xpt file</a>
+      <a href="/open-stata/">Open a Stata file</a>
+      <a href="/open-r/">Open an R file</a>
+      <a href="/remove-duplicates/">Remove duplicates</a>
+      <a href="/merge/">Merge two files</a>
+      <a href="/data-management/">Build a cleaning pipeline</a>
+      <a href="/codebook/">Generate a codebook</a>
     </nav>
+    <p>Columnwise runs in your browser: your files never leave your device. <a href="/how-it-works/">How Columnwise works</a> · <a href="/about/">About</a> · <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a></p>
+    <p>&copy; 2026 Columnwise</p>
   </div>
 </footer>
-
-<script src="../dev-link-fix.js" defer></script>
-<script src="../consent.js" defer></script>
-<script src="../launch-zone.js" defer></script>
-<script src="../landing-events.js" defer></script>
+<script src="/dev-link-fix.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/entry.js" defer></script>
+<script src="/checkout-tracking.js" defer></script>
 </body>
 </html>

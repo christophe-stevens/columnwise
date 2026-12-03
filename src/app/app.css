@@ -1,0 +1,3 @@
+.update-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.75rem; padding: 0.45rem 1rem; background: #fff7dc; border-bottom: 1px solid var(--gold); font-size: 0.88rem; }
+.update-bar .btn { padding: 0.25rem 0.8rem; font-size: 0.82rem; }
+.update-note { color: var(--ink-soft); font-size: 0.8rem; }

@@ -1,2 +1,9 @@
+@if (update.updateReady()) {
+  <div class="update-bar" role="status">
+    A new version of Columnwise is ready.
+    <button type="button" class="btn btn-gold" (click)="update.applyNow()">Reload</button>
+    <span class="update-note">Your open files will need adding again.</span>
+  </div>
+}
 <router-outlet />
 <app-consent-banner />

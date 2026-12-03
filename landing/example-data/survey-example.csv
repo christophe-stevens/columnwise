@@ -1,0 +1,124 @@
+respondent_id,region,sex,age,interview_date,satisfaction_1to5,household_size,consent_given
+R0001,Scotland,Male,70,2026-06-15,4,4,yes
+R0002,Yorkshire,Prefer not to say,67,2026-01-07,4,3,yes
+R0003,Wales,Prefer not to say,49,2026-01-26,2,6,yes
+R0004,Wales,Female,41,2026-07-27,4,1,yes
+R0005,Yorkshire,Female,18,2026-05-22,3,4,yes
+R0006,Wales,Male,76,2026-07-24,3,6,yes
+R0007,North East,Female,unknown,2026-08-09,1,6,yes
+R0008,South West,Female,74,2026-03-18,4,4,yes
+R0009,Scotland,Prefer not to say,34,2026-03-03,5,2,yes
+R0010,North West,Male,55,2026-01-01,5,3,yes
+R0011,Midlands,Female,70,2026-04-18,3,5,yes
+R0012,South West,Male,52,2026-07-15,3,2,yes
+R0013,Yorkshire,Prefer not to say,75,2026-03-16,3,1,no
+R0014,North West,Female,76,2026-06-17,4,3,yes
+R0015,Midlands,Female,49,2026-06-25,1,6,yes
+R0016,North East,Female,55,2026-07-15,3,6,yes
+R0017,South East,Male,54,2026-09-27,3,4,yes
+R0018,Yorkshire,Prefer not to say,62,2026-02-03,2,5,yes
+R0019,Yorkshire,Female,56,2026-07-25,4,4,yes
+R0020,North West,Female,35,2026-07-27,1,3,yes
+R0021,North East,Female,41,2026-07-08,1,5,yes
+R0022,South West,Female,72,2026-08-03,2,3,yes
+R0023,South West,Male,46,2026-04-20,2,4,yes
+R0024,North East,Female,45y,2026-09-11,3,4,yes
+R0025,Wales,Female,45,2026-08-24,3,1,yes
+R0026,Wales,Male,64,2026-07-18,1,5,yes
+R0027,North West,Female,31,2026-03-05,4,1,yes
+R0028,North West,Female,28,2026-07-04,5,5,yes
+R0029,Midlands,Male,75,2026-04-20,4,3,yes
+R0030,Midlands,Female,30,2026-01-02,4,5,yes
+R0031,Midlands,Male,29,2026-01-08,4,6,yes
+R0032,South West,Female,86,2026-08-04,3,5,yes
+R0033,Scotland,Female,22,2026-06-20,3,2,yes
+R0034,North West,Male,58,2026-02-18,3,2,yes
+R0035,South East,Male,75,2026-05-03,1,6,yes
+R0036,Midlands,Female,81,2026-07-19,4,6,yes
+R0037,Scotland,Prefer not to say,61,2026-06-13,1,4,no
+R0038,South East,Female,82,2026-01-05,2,4,yes
+R0039,North West,Female,62,2026-07-16,3,4,yes
+R0040,Scotland,Female,83,2026-07-26,1,6,yes
+R0041,Yorkshire,Female,39,2026-08-12,3,6,yes
+R0042,Midlands,Male,,2026-04-09,3,2,yes
+R0043,North West,Male,37,2026-07-26,2,6,yes
+R0044,Yorkshire,Male,78,2026-03-28,4,3,yes
+R0045,South West,Female,71,2026-09-07,3,1,yes
+R0046,Wales,Prefer not to say,24,2026-02-06,5,3,yes
+R0047,Midlands,Female,26,2026-06-10,5,5,yes
+R0048,North West,Male,41,2026-06-09,4,5,yes
+R0049,Scotland,Female,80,2026-06-26,1,1,yes
+R0050,North East,Male,50,2026-03-11,5,6,yes
+R0051,Midlands,Prefer not to say,72,2026-08-01,2,6,yes
+R0052,North East,Male,68,2026-05-12,2,5,yes
+R0053,Midlands,Female,79,2026-08-04,2,1,yes
+R0054,South West,Female,43,2026-09-24,2,6,yes
+R0055,Midlands,Male,41,2026-09-20,1,4,yes
+R0056,North East,Prefer not to say,73,2026-09-12,2,6,yes
+R0057,London,Female,29,2026-06-12,5,2,yes
+R0058,Scotland,Male,61,31/02/2026,3,4,yes
+R0059,London,Female,50,2026-04-06,3,1,yes
+R0060,Yorkshire,Female,31,2026-04-09,5,1,yes
+R0061,Wales,Female,70,2026-09-12,4,2,yes
+R0062,London,Male,55,2026-08-22,5,5,yes
+R0063,North West,Male,29,2026-08-08,5,6,yes
+R0064,London,Female,65,2026-05-01,5,5,yes
+R0065,North East,Prefer not to say,70,2026-01-05,2,6,yes
+R0066,Scotland,Female,78,2026-06-10,4,5,yes
+R0067,South East,Male,63,2026-05-14,4,6,yes
+R0068,Wales,Female,62,2026-08-26,2,6,yes
+R0069,Midlands,Prefer not to say,40,2026-09-03,4,1,yes
+R0070,Scotland,Male,33,2026-08-12,3,2,yes
+R0071,Midlands,Male,28,2026-08-04,5,4,yes
+R0072,Scotland,Female,28,2026-08-16,4,5,yes
+R0073,South East,Female,73,2026-05-15,2,4,yes
+R0074,Yorkshire,Male,51,2026-04-11,2,2,yes
+R0075,North East,Female,68,2026-01-13,5,3,yes
+R0076,London,Male,46,2026-01-22,4,2,yes
+R0077,London,Male,59,2026-09-12,4,4,yes
+R0078,North West,Male,50,2026-02-28,5,5,yes
+R0079,London,Female,80,2026-04-04,3,2,yes
+R0080,Wales,Male,76,2026-01-19,2,5,yes
+R0081,South West,Prefer not to say,23,2026-03-08,1,5,yes
+R0082,North East,Female,57,2026-01-18,2,1,yes
+R0083,London,Prefer not to say,74,2026-09-21,3,2,yes
+R0084,Scotland,Female,26,2026-05-04,1,4,yes
+R0085,Yorkshire,Female,80,2026-03-24,5,6,yes
+R0086,Midlands,Female,67,2026-07-08,3,6,yes
+R0087,Midlands,Prefer not to say,50,2026-03-17,1,3,yes
+R0088,Midlands,Prefer not to say,51,2026-09-28,5,2,yes
+R0089,Midlands,Female,71,2026-09-06,n/a,4,yes
+R0090,Wales,Female,23,2026-02-22,1,3,yes
+R0091,Yorkshire,Prefer not to say,21,2026-06-22,2,1,yes
+R0092,North East,Female,18,2026-04-18,2,3,yes
+R0093,London,Male,40,2026-03-25,1,5,yes
+R0094,North East,Female,52,2026-04-11,5,1,yes
+R0095,Wales,Male,45,2026-01-25,4,5,yes
+R0096,North West,Prefer not to say,21,2026-07-24,4,5,yes
+R0097,South West,Female,85,2026-03-23,5,4,yes
+R0098,South East,Male,74,2026-06-12,2,1,yes
+R0099,Yorkshire,Female,78,2026-03-05,4,4,yes
+R0100,Wales,Female,82,2026-01-13,1,2,yes
+R0101,Midlands,Prefer not to say,19,2026-04-01,4,1,yes
+R0102,South East,Prefer not to say,52,2026-09-22,1,3,yes
+R0103,South East,Prefer not to say,85,2026-08-28,1,5,yes
+R0104,Midlands,Male,19,2026-09-28,4,4,yes
+R0105,North West,Female,79,2026-01-12,5,5,yes
+R0106,North West,Prefer not to say,83,2026-05-17,5,4,yes
+R0107,Scotland,Male,22,2026-08-19,5,4,yes
+R0108,South East,Male,47,2026-04-25,2,2,yes
+R0109,South West,Male,20,2026-06-06,2,2,yes
+R0110,North East,Male,56,2026-04-04,5,1,yes
+R0111,London,Male,47,2026-02-04,2,2,no
+R0112,North West,Female,32,2026-05-11,1,1,yes
+R0113,North West,Male,23,2026-02-27,2,2,yes
+R0114,South East,Male,33,2026-03-02,2,6,yes
+R0115,North East,Male,24,2026-02-12,5,6,yes
+R0116,Wales,Prefer not to say,24,2026-07-03,3,1,yes
+R0117,North East,Male,81,2026-08-06,5,2,yes
+R0118,North West,Female,73,2026-02-06,3,2,yes
+R0119,North West,Prefer not to say,57,2026-04-28,5,2,yes
+R0120,Wales,Male,37,2026-08-06,2,5,yes
+R0011,Midlands,Female,70,2026-04-18,3,5,yes
+R0034,North West,Male,58,2026-02-18,3,2,yes
+R0072,Scotland,Female,28,2026-08-16,4,5,yes

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required</title>
-<meta name="description" content="Columnwise cleans, profiles and harmonises CSV/TSV data entirely in your browser. Delimiter detection, type inference, statistical profiling, key-aware joins and a reproducible transformation spec. Your files are never uploaded.">
+<title>Columnwise: Open, Clean &amp; Convert Data Files in Your Browser</title>
+<meta name="description" content="Open, profile, clean and convert CSV, Excel, SPSS, SAS (.xpt), Stata and R files entirely in your browser. Value labels kept, re-runnable recipes, works offline. Nothing is uploaded.">
 <link rel="canonical" href="https://columnwise.app/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Columnwise">
-<meta property="og:title" content="Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
+<meta property="og:title" content="Columnwise: Open, Clean &amp; Convert Data Files in Your Browser">
 <meta property="og:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Delimiter detection, type inference, statistical profiling, cardinality-aware joins and a reproducible transformation spec.">
 <meta property="og:url" content="https://columnwise.app/">
 <meta property="og:image" content="https://columnwise.app/android-chrome-512x512.png">
@@ -19,7 +19,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Columnwise: Browser-Based CSV Data Profiling &amp; Cleaning, No Upload Required">
+<meta name="twitter:title" content="Columnwise: Open, Clean &amp; Convert Data Files in Your Browser">
 <meta name="twitter:description" content="Clean, profile and harmonise your data without it ever leaving your computer. Runs entirely in your browser. Nothing is uploaded.">
 <meta name="twitter:image" content="https://columnwise.app/android-chrome-512x512.png">
 
@@ -95,11 +95,10 @@
       <span class="brand-name">Columnwise</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
+      <a href="/data-management/">Data management</a>
+      <a href="/statistical-files/">Statistical files</a>
       <a href="#functions">Functions</a>
-      <a href="#pillars">Why Columnwise</a>
-      <a href="#comparison">Compare</a>
       <a href="#pricing">Pricing</a>
-      <a href="#demo" class="site-nav-minor">Quick reader demo</a>
     </nav>
     <a class="btn btn-gold header-cta" href="/app/">Open the workspace</a>
   </div>
@@ -110,51 +109,72 @@
   <section id="top" class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow">Client-side data profiling &amp; harmonisation</p>
-        <h1>Clean, profile and harmonise your data without it ever leaving your computer.</h1>
-        <p class="hero-sub">Columnwise runs entirely in your browser: drop in a CSV or TSV and get instant delimiter detection, type inference and statistical profiling. No upload, no account, no server wait.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="/app/">Open the workspace (free, no signup)</a>
-          <a class="btn btn-ghost" href="#demo">Try the file reader first</a>
-        </div>
-        <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> for every free tool on this page, including the full pipeline workspace.</p>
+        <p class="eyebrow">Open, clean and convert data files, privately</p>
+        <h1>See your data in seconds, without it ever leaving your computer.</h1>
+        <p class="hero-sub">Drop a file and Columnwise checks every column right here in your browser. Excel, SPSS, SAS, Stata and R files open in the free workspace, with value labels kept. No upload, no account.</p>
+        <p class="hero-trust"><span class="badge badge-light">Runs entirely in your browser</span> Nothing is uploaded. Works offline.</p>
       </div>
-      <div class="hero-video">
+      <div class="hero-video hero-dropzone">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dropzone-hint">
+          <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" class="dropzone-icon">
+            <path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/>
+          </svg>
+          <p class="dropzone-title"><strong>Drop a CSV, Excel, SPSS, SAS, Stata or R file</strong></p>
+          <p id="dropzone-hint">CSV and TSV preview right here; the other formats open in the workspace.</p>
+          <div class="dropzone-actions">
+            <button type="button" id="chooseFileBtn" class="btn btn-navy">Choose file</button>
+          </div>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.xlsx,.xls,.xlsm,.sav,.zsav,.xpt,.dta,.rds,.rdata,.rda,text/csv,text/tab-separated-values,text/plain" class="visually-hidden">
+        </div>
+        <p class="hero-secondary">
+          <button type="button" id="exampleDataBtn" class="btn btn-ghost" data-src="/example-data/survey-example.csv">Try with example data</button>
+          <a href="/app/">or open the full workspace →</a>
+        </p>
+        <div id="demoError" class="demo-error" role="alert" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" aria-labelledby="audiences-heading">
+    <div class="wrap">
+      <h2 id="audiences-heading" class="visually-hidden">Who Columnwise is for</h2>
+      <div class="audience-grid">
+        <a class="audience-card" href="/data-management/">
+          <h3>Data management</h3>
+          <p>Profile, clean and harmonise data files: type checks with reasons for every set-aside row, deduplication, checked merges and a recipe you can rerun next month.</p>
+          <span class="audience-more">For data managers and analysts →</span>
+        </a>
+        <a class="audience-card" href="/statistical-files/">
+          <h3>Statistical files</h3>
+          <p>Open SPSS (.sav), SAS (.xpt), Stata (.dta) and R (.rds, .RData) files without the software, with value labels kept, and export to CSV.</p>
+          <span class="audience-more">No SPSS, SAS, Stata or R needed →</span>
+        </a>
+      </div>
+      <p class="price-line">Free to open, clean and export. Re-running a saved recipe on next month’s file: <strong>£39/year</strong> (or £5 for 7 days). <a href="#pricing">Pricing</a></p>
+    </div>
+  </section>
+
+  <section id="demo" class="demo" aria-labelledby="demo-heading">
+    <div class="wrap">
+      <h2 id="demo-heading">Your file, checked right on this page</h2>
+      <p class="section-lede">Drop a CSV or TSV in the box above (or try the example data) and the results appear here. Everything runs on your device via the browser's File API; nothing is sent anywhere. <a href="#network-tab-note">Here's how to verify that yourself</a>.</p>
+
+      <div class="demo-panel">
         <!-- Click-to-play facade: no request to YouTube happens until someone explicitly
              clicks. The thumbnail is self-hosted so the page keeps making zero external
-             requests on load, matching the "nothing else" claim in the demo section below. -->
-        <button type="button" class="video-facade" id="offlineVideoFacade" data-video-id="5aOGaZwgyng" aria-label="Play video: Columnwise still works with no internet connection (35 seconds)">
+             requests on load, matching the "nothing else" claim below. -->
+        <button type="button" class="video-facade" id="offlineVideoFacade" data-video-id="5aOGaZwgyng" aria-label="Play video: Columnwise still works with no internet connection (35 seconds)" style="max-width:520px">
           <img src="video-offline-thumb.jpg" alt="" width="1280" height="720" loading="lazy">
           <span class="video-play-icon" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
           </span>
           <span class="video-caption">▶ Still works offline (0:35)</span>
         </button>
-      </div>
-    </div>
-  </section>
-
-  <section id="demo" class="demo" aria-labelledby="demo-heading">
-    <div class="wrap">
-      <h2 id="demo-heading">A quick taste, right on this page: no signup, no install</h2>
-      <p class="section-lede">This reader previews the client-side approach. The full pipeline workspace (joins, aggregations, an expression builder, a re-runnable spec) is the actual product, one click away. Everything below runs on your device via the browser's File API; nothing is sent anywhere. <a href="#network-tab-note">Here's how to verify that yourself</a>.</p>
-
-      <div class="demo-panel">
-        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-describedby="dropzone-hint">
-          <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" class="dropzone-icon">
-            <path fill="currentColor" d="M12 3l5 5h-3v6h-4V8H7l5-5zm-7 14h14v2H5v-2z"/>
-          </svg>
-          <p><strong>Drag &amp; drop</strong> a .csv or .tsv file here</p>
-          <p id="dropzone-hint">or</p>
-          <button type="button" id="chooseFileBtn" class="btn btn-navy">Choose file</button>
-          <input type="file" id="fileInput" accept=".csv,.tsv,text/csv,text/tab-separated-values,text/plain" class="visually-hidden">
-        </div>
 
         <p class="badge badge-gold" id="processedBadge" hidden>✓ Processed in your browser, nothing uploaded</p>
 
-        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. If you've accepted analytics below, you'll see one small Google Analytics ping for this page view, and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab.</p>
+        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. If you've accepted analytics below, you'll see one small Google Analytics ping for this page view, and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab. (The example data button downloads one small, fabricated CSV from this site; your own files are never sent.)</p>
 
-        <div id="demoError" class="demo-error" role="alert" hidden></div>
 
         <div id="demoResults" class="demo-results" hidden>
           <dl class="stat-grid">
@@ -372,7 +392,7 @@
       <p>No signup, no upload. Open the full workspace, or try the in-page reader first.</p>
       <div class="cta-final-actions">
         <a class="btn btn-gold" href="/app/">Open the workspace</a>
-        <a class="btn btn-ghost" href="#demo">Try the file reader</a>
+        <a class="btn btn-ghost" href="#top">Try it on this page</a>
       </div>
     </div>
   </section>
@@ -385,7 +405,8 @@
     <p>Your files never leave your device. We count page visits anonymously, but your data is never sent.
       <a href="#" onclick="columnwiseOpenCookieSettings(event)">Cookie settings</a>.</p>
     <nav aria-label="Footer">
-      <a href="#demo">File reader</a>
+      <a href="/data-management/">Data management</a>
+      <a href="/statistical-files/">Statistical files</a>
       <a href="#functions">Functions</a>
       <a href="#pillars">Why Columnwise</a>
       <a href="#comparison">Compare</a>
@@ -400,5 +421,6 @@
 <script src="app.js" defer></script>
 <script src="video-offline.js" defer></script>
 <script src="checkout-tracking.js" defer></script>
+<script src="landing-events.js" defer></script>
 </body>
 </html>

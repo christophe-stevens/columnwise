@@ -102,13 +102,28 @@
     if (files && files[0]) handleFile(files[0]);
   });
 
-  function handleFile(file) {
+  // Formats the full workspace opens but this lightweight page reader doesn't.
+  var WORKSPACE_FORMATS = {
+    ".xlsx": "Excel", ".xls": "Excel", ".xlsm": "Excel",
+    ".sav": "SPSS", ".zsav": "SPSS", ".xpt": "SAS transport", ".dta": "Stata",
+    ".rds": "R", ".rdata": "R", ".rda": "R"
+  };
+
+  // Lets landing-events.js feed the synthetic example file through exactly this path.
+  window.columnwiseReadFile = function (file, opts) { handleFile(file, opts); };
+
+  function handleFile(file, opts) {
     resetUI();
+    var isExample = !!(opts && opts.example);
 
     var name = file.name || "";
     var ext = name.slice(name.lastIndexOf(".")).toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(WORKSPACE_FORMATS, ext)) {
+      showWorkspaceHint(WORKSPACE_FORMATS[ext], ext);
+      return;
+    }
     if (ext !== ".csv" && ext !== ".tsv") {
-      showError("Unsupported file type (" + (ext || "unknown") + "). This demo reads .csv and .tsv files only.");
+      showError("Unsupported file type (" + (ext || "unknown") + "). Columnwise reads CSV, TSV, Excel, SPSS, SAS (.xpt), Stata and R files.");
       return;
     }
     if (file.size > MAX_BYTES) {
@@ -137,6 +152,14 @@
         // sitting in this page's memory.
         renderResults(file, text);
         processedBadge.hidden = false;
+        // Format and origin only (never the name or contents): landing-events.js turns
+        // this into a consent-gated GA4 event; this file itself never calls analytics.
+        document.dispatchEvent(new CustomEvent("columnwise:file-read", {
+          detail: { format: ext.slice(1), example: isExample }
+        }));
+        if (!resultsBox.hidden && resultsBox.scrollIntoView) {
+          resultsBox.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       })
       .catch(function () {
         showError("Could not read that file. It may be in an unsupported encoding.");
@@ -161,6 +184,21 @@
 
   function showError(message) {
     errorBox.textContent = message;
+    errorBox.hidden = false;
+  }
+
+  function showWorkspaceHint(formatName, ext) {
+    // DOM nodes, not innerHTML: the extension comes from a user-chosen file name.
+    errorBox.textContent = "";
+    errorBox.appendChild(document.createTextNode(
+      "This page previews CSV and TSV files. " + formatName + " files (" + ext +
+      ") open in the full workspace, still entirely in your browser: "
+    ));
+    var link = document.createElement("a");
+    link.href = "/app/";
+    link.textContent = "open the workspace and drop it there";
+    errorBox.appendChild(link);
+    errorBox.appendChild(document.createTextNode("."));
     errorBox.hidden = false;
   }
 

@@ -53,6 +53,8 @@ jobs:
             -e "s/app\.js\"/app.js?v=${SHA}\"/g" \
             -e "s/video-offline\.js\"/video-offline.js?v=${SHA}\"/g" \
             -e "s/checkout-tracking\.js\"/checkout-tracking.js?v=${SHA}\"/g" \
+            -e "s/launch-zone\.js\"/launch-zone.js?v=${SHA}\"/g" \
+            -e "s/landing-events\.js\"/landing-events.js?v=${SHA}\"/g" \
             {} +
 
       - name: Deploy the landing site

@@ -9,6 +9,8 @@ export interface CurrentOutput {
   label: string;
   /** Why there's no table, in plain words, when table is null. */
   reason: string | null;
+  /** Set when the table shown is a loaded file itself (so its type badges can be changed). */
+  sourceId?: string;
 }
 
 /**
@@ -28,5 +30,5 @@ export function currentOutput(sources: Source[], steps: Step[], run: PipelineRun
     return { table: null, label: 'Pipeline result', reason: `Finish setting up step ${(firstStuck >= 0 ? firstStuck : steps.length - 1) + 1} to see the result.` };
   }
   const last = sources[sources.length - 1];
-  return last ? { table: last.table, label: last.name, reason: null } : { table: null, label: '', reason: 'Add a file to see your data.' };
+  return last ? { table: last.table, label: last.name, reason: null, sourceId: last.id } : { table: null, label: '', reason: 'Add a file to see your data.' };
 }

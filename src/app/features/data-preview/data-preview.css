@@ -13,3 +13,7 @@
 .codebook-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
 .codebook-head p { margin: 0; }
 .codebook-values { white-space: normal !important; min-width: 14rem; }
+.kind-select { border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; font: inherit; font-size: 0.68rem; cursor: pointer; padding: 0 0.2rem; }
+.kind-select option { color: var(--ink); }
+.kind-select:focus-visible { outline: 2px solid var(--gold); }
+.setaside-badge { background: #fdecea; color: #9a2a1f; border: 1px solid #f3c3bd; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.78rem; font-weight: 700; }

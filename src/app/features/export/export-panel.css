@@ -2,3 +2,7 @@
 .format-choice { display: flex; gap: 1rem; }
 .format-choice label { display: inline-flex; gap: 0.35rem; align-items: center; cursor: pointer; }
 .removed-list { margin-top: 0.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.ask-dialog { width: min(440px, calc(100vw - 2rem)); border: none; border-radius: 14px; padding: 1.25rem 1.4rem; box-shadow: 0 20px 60px rgba(16, 27, 61, 0.35); }
+.ask-dialog::backdrop { background: rgba(16, 27, 61, 0.55); }
+.ask-dialog h2 { margin-top: 0; font-size: 1.15rem; }
+.ask-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }

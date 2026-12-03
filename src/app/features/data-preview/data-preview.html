@@ -4,6 +4,9 @@
     @if (output().table; as table) {
       <span class="data-meta">{{ output().label }} · {{ table.rows.length.toLocaleString() }} rows · {{ table.columns.length }} columns</span>
     }
+    @if (setAsideTotal()) {
+      <span class="setaside-badge">{{ setAsideTotal().toLocaleString() }} rows set aside</span>
+    }
     <div class="view-switch" role="group" aria-label="View">
       <button type="button" [attr.aria-pressed]="view.dataView() === 'data'" (click)="view.dataView.set('data')">Data</button>
       <button type="button" [attr.aria-pressed]="view.dataView() === 'codebook'" (click)="view.dataView.set('codebook')">Codebook</button>
@@ -20,7 +23,15 @@
             @for (col of columns(); track col.name) {
               <th scope="col" [attr.title]="col.label || null">
                 <span class="col-name">{{ col.name }}</span>
-                <span class="kind-badge" [attr.data-kind]="col.kind">{{ col.kind }}</span>
+                @if (output().sourceId) {
+                  <select class="kind-badge kind-select" [value]="col.kind" [attr.aria-label]="'Type of column ' + col.name" (change)="typing.setKind(output().sourceId!, col.name, $any($event.target).value)">
+                    @for (k of kinds; track k) {
+                      <option [value]="k" [selected]="k === col.kind">{{ k }}</option>
+                    }
+                  </select>
+                } @else {
+                  <span class="kind-badge" [attr.data-kind]="col.kind">{{ col.kind }}</span>
+                }
               </th>
             }
           </tr>
@@ -29,7 +40,7 @@
           @for (row of rows(); track $index) {
             <tr>
               @for (c of row; track $index) {
-                <td>{{ cell(c.value) }}</td>
+                <td>{{ cellText(c) }}</td>
               }
             </tr>
           }

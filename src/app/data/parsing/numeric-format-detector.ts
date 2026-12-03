@@ -23,6 +23,10 @@ function splitUnit(raw: string): SplitValue | null {
   const trimmed = raw.trim();
   const match = trimmed.match(/^([^\d+-]*)([+-]?[\d.,\s]*\d)([^\d]*)$/);
   if (!match) return null;
+  // Letters glued straight onto the digits ("R0001", "S07", "P001") are an identifier, not a
+  // number with a unit: reading them as numbers would turn "R0001" into 1. A letter unit
+  // separated by a space ("CHF 100") and symbol prefixes ("£12", "US$5") still count.
+  if (/^[A-Za-z]+$/.test(match[1])) return null;
   return { prefix: match[1].trim(), core: match[2], suffix: match[3].trim() };
 }
 

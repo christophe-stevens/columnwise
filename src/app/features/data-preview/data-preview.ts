@@ -4,8 +4,9 @@ import { currentOutput } from '../../data/store/current-output';
 import { ColumnKind, columnKind, columnStats } from '../../data/util/column-kind';
 import { buildCodebook, codebookTable } from '../../data/util/codebook';
 import { WorkspaceViewService } from '../../core/workspace-view.service';
-import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
+import { cellText, downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
 import { AnalyticsService } from '../../core/analytics.service';
+import { SourceTypingService } from '../../core/source-typing.service';
 
 const PREVIEW_ROWS = 100;
 
@@ -20,6 +21,10 @@ export class DataPreview {
   private readonly store = inject(PipelineStore);
   protected readonly view = inject(WorkspaceViewService);
   private readonly analytics = inject(AnalyticsService);
+  protected readonly typing = inject(SourceTypingService);
+  protected readonly kinds: readonly ColumnKind[] = ['number', 'date', 'text', 'category'];
+
+  protected readonly setAsideTotal = computed(() => this.store.sources().reduce((n, s) => n + (s.quarantine?.rows.length ?? 0), 0));
 
   protected readonly output = computed(() =>
     currentOutput(this.store.sources(), this.store.steps(), this.store.runResult(), this.store.selectedStepId())
@@ -28,7 +33,12 @@ export class DataPreview {
   protected readonly columns = computed(() => {
     const table = this.output().table;
     if (!table) return [];
-    return table.columns.map((col, i) => ({ name: col.name, label: col.label ?? '', kind: columnKind(col, columnStats(table, i)) as ColumnKind }));
+    const sourceId = this.output().sourceId;
+    return table.columns.map((col, i) => ({
+      name: col.name,
+      label: col.label ?? '',
+      kind: (this.typing.kindOverride(sourceId, col.name) ?? columnKind(col, columnStats(table, i))) as ColumnKind
+    }));
   });
 
   protected readonly rows = computed(() => this.output().table?.rows.slice(0, PREVIEW_ROWS) ?? []);
@@ -37,9 +47,7 @@ export class DataPreview {
     return table && this.view.dataView() === 'codebook' ? buildCodebook(table) : [];
   });
 
-  protected cell(value: unknown): string {
-    return value === null || value === undefined ? '' : String(value);
-  }
+  protected readonly cellText = cellText;
 
   protected downloadCodebook(): void {
     const rows = this.codebook();

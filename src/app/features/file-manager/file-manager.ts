@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { FileLoaderService } from '../../data/parsing/file-loader.service';
 import { TypeInferenceService } from '../../data/parsing/type-inference.service';
@@ -15,6 +15,9 @@ import { Source } from '../../data/models/source.model';
 import { IncomingFilesService, fetchExampleFiles } from '../../core/incoming-files.service';
 import { EntryContextService } from '../../core/entry-context.service';
 import { exampleFilesForTask } from '../../core/entry-context';
+import { AutoTypeService } from '../../core/auto-type.service';
+import { SourceTypingService } from '../../core/source-typing.service';
+import { LoadSummary, summariseLoad } from '../../data/parsing/set-aside';
 import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
 
 /** Shown whenever a loader reports more than one table inside a single file — an xlsx
@@ -57,8 +60,33 @@ export class FileManager {
   protected readonly pendingCandidates = signal<PendingCandidates | null>(null);
   private readonly incoming = inject(IncomingFilesService);
   private readonly entry = inject(EntryContextService).params;
+  protected readonly autoType = inject(AutoTypeService);
+  protected readonly typing = inject(SourceTypingService);
+  /** Sources whose set-aside rows are being reviewed. */
+  protected readonly reviewing = signal<ReadonlySet<string>>(new Set());
+  private readonly reportedSetAside = new Set<string>();
+
+  /** The load summary, shown in the data management workflow (detection on) or whenever a
+   *  source has rows set aside. */
+  protected readonly summaries = computed(() => {
+    const map = new Map<string, LoadSummary>();
+    for (const source of this.store.sources()) {
+      if (this.autoType.enabled() || source.quarantine?.rows.length) map.set(source.id, summariseLoad(source, this.typeInference));
+    }
+    return map;
+  });
 
   constructor() {
+    // quarantine_shown: once per source, the first time its summary shows set-aside rows.
+    effect(() => {
+      for (const [id, summary] of this.summaries()) {
+        if (summary.setAside && !this.reportedSetAside.has(id)) {
+          this.reportedSetAside.add(id);
+          untracked(() => this.analytics.trackEvent('quarantine_shown', { rows: summary.setAside }));
+        }
+      }
+    });
+
     // Files dropped on a landing page, or a task's example files: same path as a manual drop.
     effect(() => {
       const pending = this.incoming.pending();
@@ -81,7 +109,7 @@ export class FileManager {
       const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
 
       if (XLSX_EXTENSIONS.has(ext)) {
-        const result = await this.xlsxLoader.readWorkbook(file);
+        const result = await this.xlsxLoader.readWorkbook(file, this.buildOptions());
         if (!result.ok) {
           this.error.set(result.error);
           continue;
@@ -91,7 +119,7 @@ export class FileManager {
       }
 
       if (RDS_EXTENSIONS.has(ext)) {
-        const result = await this.rdsLoader.load(file);
+        const result = await this.rdsLoader.load(file, this.buildOptions());
         if (!result.ok) {
           this.error.set(result.error);
           continue;
@@ -101,7 +129,7 @@ export class FileManager {
       }
 
       if (DTA_EXTENSIONS.has(ext)) {
-        const result = await this.dtaLoader.load(file);
+        const result = await this.dtaLoader.load(file, this.buildOptions());
         if (!result.ok) {
           this.error.set(result.error);
           continue;
@@ -111,7 +139,7 @@ export class FileManager {
       }
 
       if (XPT_EXTENSIONS.has(ext)) {
-        const result = await this.xptLoader.load(file);
+        const result = await this.xptLoader.load(file, this.buildOptions());
         if (!result.ok) {
           this.error.set(result.error);
           continue;
@@ -121,7 +149,7 @@ export class FileManager {
       }
 
       if (SAV_EXTENSIONS.has(ext)) {
-        const result = await this.savLoader.load(file);
+        const result = await this.savLoader.load(file, this.buildOptions());
         if (!result.ok) {
           this.error.set(result.error);
           continue;
@@ -130,7 +158,7 @@ export class FileManager {
         continue;
       }
 
-      const result = await this.fileLoader.load(file);
+      const result = await this.fileLoader.load(file, this.buildOptions());
       if (!result.ok) {
         this.error.set(result.error);
         continue;
@@ -179,6 +207,20 @@ export class FileManager {
 
   protected onDragLeave(): void {
     this.dragOver.set(false);
+  }
+
+  private buildOptions() {
+    return { autoType: this.autoType.enabled() };
+  }
+
+  protected toggleReview(sourceId: string): void {
+    const next = new Set(this.reviewing());
+    if (next.has(sourceId)) next.delete(sourceId);
+    else {
+      next.add(sourceId);
+      this.analytics.trackEvent('quarantine_reviewed');
+    }
+    this.reviewing.set(next);
   }
 
   protected removeSource(sourceId: string): void {

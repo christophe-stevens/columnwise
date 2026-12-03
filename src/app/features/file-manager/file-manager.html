@@ -5,6 +5,12 @@
     browser. No file handy? <button type="button" class="btn-text" (click)="loadExample()">Try with example data</button>.
   </p>
 
+  <label class="autotype-toggle">
+    <input type="checkbox" [checked]="autoType.enabled()" (change)="typing.setAutoType($any($event.target).checked)" />
+    Detect column types automatically
+    <span class="field-hint">{{ autoType.enabled() ? 'Rows that don’t match their column’s type are set aside and explained.' : 'Off: every value is kept exactly as in your file. No row is set aside.' }}</span>
+  </label>
+
   @if (pendingTemplate.pending(); as kind) {
     <p class="warning-box">{{ templateBannerText[kind] }}</p>
   }
@@ -56,47 +62,60 @@
     </div>
   }
 
-  @if (store.sources().length) {
-    <div class="table-scroll">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th scope="col">Source</th>
-            <th scope="col">Rows</th>
-            <th scope="col">Columns</th>
-            <th scope="col">Inferred types</th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (source of store.sources(); track source.id) {
-            <tr>
-              <td>{{ source.name }}</td>
-              <td>{{ source.table.rows.length.toLocaleString() }}</td>
-              <td>{{ source.table.columns.length }}</td>
-              <td class="types-cell">
-                @for (col of source.table.columns.slice(0, maxVisibleChips); track col.name) {
-                  <span class="type-chip">{{ col.name }}: {{ typeInference.formatTypeLabel(col) }}</span>
-                }
-                @if (source.table.columns.length > maxVisibleChips) {
-                  <span class="type-chip type-chip-more">+{{ source.table.columns.length - maxVisibleChips }} more</span>
-                }
-                @if (source.quarantine && source.quarantine.rows.length) {
-                  <span class="type-chip warn">{{ source.quarantine.rows.length.toLocaleString() }} quarantined</span>
-                }
-              </td>
-              <td>
-                @if (source.quarantine && source.quarantine.rows.length) {
-                  <button type="button" class="btn-text" (click)="downloadQuarantine(source)">Download quarantine</button>
-                }
-                <button type="button" class="btn-text" (click)="removeSource(source.id)">Remove</button>
-              </td>
-            </tr>
+  @for (source of store.sources(); track source.id) {
+    <article class="source-card">
+      <div class="source-head">
+        <strong class="source-name">{{ source.name }}</strong>
+        <span class="source-meta">{{ source.table.rows.length.toLocaleString() }} rows · {{ source.table.columns.length }} columns</span>
+        @if (source.quarantine?.rows?.length) {
+          <span class="setaside-badge">{{ source.quarantine!.rows.length.toLocaleString() }} rows set aside</span>
+        }
+        <button type="button" class="btn-text source-remove" (click)="removeSource(source.id)">Remove</button>
+      </div>
+
+      @if (summaries().get(source.id); as summary) {
+        <div class="load-summary" [class.has-setaside]="summary.setAside > 0" role="status">
+          <p class="summary-line">{{ summary.columnsLine }} {{ summary.rowsLine }}</p>
+          @for (reason of summary.reasons; track reason.column) {
+            <p class="summary-reason">{{ reason.sentence }}</p>
           }
-        </tbody>
-      </table>
-    </div>
-  } @else {
+          @if (summary.setAside) {
+            <div class="summary-actions">
+              <button type="button" class="btn btn-navy" [attr.aria-expanded]="reviewing().has(source.id)" (click)="toggleReview(source.id)">
+                {{ reviewing().has(source.id) ? 'Hide these rows' : 'Review these rows' }}
+              </button>
+              <button type="button" class="btn btn-outline" (click)="typing.restore(source.id)">Restore these rows</button>
+              <button type="button" class="btn btn-outline" (click)="typing.keepAllAsText(source.id)">Keep everything as text</button>
+            </div>
+            <p class="field-hint">Or click a column’s type above the data to change it; the rows are checked again at once.</p>
+            @if (reviewing().has(source.id)) {
+              <div class="table-scroll setaside-table">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      @for (col of source.quarantine!.columns; track col.name) {
+                        <th scope="col">{{ col.name }}</th>
+                      }
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (row of source.quarantine!.rows.slice(0, 20); track $index) {
+                      <tr>
+                        @for (cell of row; track $index) {
+                          <td>{{ cell.raw }}</td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <button type="button" class="btn-text" (click)="downloadQuarantine(source)">Download all {{ source.quarantine!.rows.length.toLocaleString() }} set-aside rows (CSV)</button>
+            }
+          }
+        </div>
+      }
+    </article>
+  } @empty {
     <p class="empty-state">No files loaded yet.</p>
   }
 </section>

@@ -41,6 +41,11 @@ export class PipelineStore {
     this.sources.update((list) => [...list, source]);
   }
 
+  /** Swaps in a re-typed version of a source (same id, so steps keep pointing at it). */
+  replaceSource(source: Source): void {
+    this.sources.update((list) => list.map((s) => (s.id === source.id ? source : s)));
+  }
+
   removeSource(sourceId: string): void {
     this.sources.update((list) => list.filter((s) => s.id !== sourceId));
   }

@@ -85,4 +85,14 @@ describe('parseWithNumericFormat', () => {
     const format = detectNumericFormat(['12.34', '5.00'])!;
     expect(parseWithNumericFormat('abc', format)).toBeNull();
   });
+
+  it('does not read letter-prefixed identifiers (R0001, S07) as numbers with a unit', () => {
+    expect(detectNumericFormat(['R0001', 'R0002', 'R0003', 'R0004', 'R0005'])).toBeNull();
+    expect(detectNumericFormat(['S07', 'S04', 'S02', 'S01', 'S08'])).toBeNull();
+  });
+
+  it('still reads a letter unit separated by a space, and symbol prefixes', () => {
+    expect(detectNumericFormat(['CHF 100', 'CHF 250', 'CHF 75', 'CHF 12', 'CHF 9'])?.prefix).toBe('CHF');
+    expect(detectNumericFormat(['£12', '£4.50', '£100', '£7', '£3'])?.prefix).toBe('£');
+  });
 });

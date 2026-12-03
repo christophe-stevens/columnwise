@@ -12,6 +12,7 @@ describe('currentOutput', () => {
   it('is the file itself when there are no steps (convert = load + download)', () => {
     const out = currentOutput([source('a', 5)], [], { steps: new Map(), finalTable: null });
     expect(out.label).toBe('a.csv');
+    expect(out.sourceId).toBe('a');
     expect(out.table?.rows.length).toBe(5);
   });
 

@@ -4,7 +4,6 @@
   @if (output().table; as table) {
     <p class="hint">
       {{ table.rows.length.toLocaleString() }} rows, {{ table.columns.length }} columns
-      @if (removedTables().length === 0) { (every row of the result) }
     </p>
     <div class="download-row">
       <div class="format-choice" role="radiogroup" aria-label="File format">
@@ -35,3 +34,12 @@
     </div>
   }
 </section>
+
+<dialog #askSetAside class="ask-dialog" aria-labelledby="ask-heading">
+  <h2 id="ask-heading">Include the {{ setAsideTotal().toLocaleString() }} set-aside rows?</h2>
+  <p>These rows didn’t match their column’s type when the file was loaded. Including them keeps every row of your file, with their values exactly as written.</p>
+  <div class="ask-buttons">
+    <button type="button" class="btn btn-gold" autofocus (click)="answerSetAside(true)">Yes, include them</button>
+    <button type="button" class="btn btn-outline" (click)="answerSetAside(false)">No, leave them out</button>
+  </div>
+</dialog>

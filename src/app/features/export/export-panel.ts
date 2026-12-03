@@ -5,6 +5,10 @@ import { downloadTextFile, downloadXlsx, slugify, tableToCsv } from '../../data/
 import { Table } from '../../data/models/table.model';
 import { AnalyticsService } from '../../core/analytics.service';
 import { WorkspaceViewService } from '../../core/workspace-view.service';
+import { PipelineRunnerService } from '../../data/engine/pipeline-runner.service';
+import { TypeInferenceService } from '../../data/parsing/type-inference.service';
+import { AutoTypeService } from '../../core/auto-type.service';
+import { restoreSetAside } from '../../data/parsing/set-aside';
 
 type Format = 'csv' | 'xlsx';
 
@@ -19,6 +23,13 @@ export class ExportPanel {
   private readonly analytics = inject(AnalyticsService);
   private readonly view = inject(WorkspaceViewService);
   private readonly downloadButton = viewChild<ElementRef<HTMLButtonElement>>('downloadButton');
+  private readonly askDialog = viewChild<ElementRef<HTMLDialogElement>>('askSetAside');
+  private readonly runner = inject(PipelineRunnerService);
+  private readonly typeInference = inject(TypeInferenceService);
+  private readonly autoType = inject(AutoTypeService);
+
+  /** Rows set aside at load, across all files. Never silently left out of a download. */
+  protected readonly setAsideTotal = computed(() => this.store.sources().reduce((n, s) => n + (s.quarantine?.rows.length ?? 0), 0));
 
   protected readonly format = signal<Format>('csv');
   protected readonly busy = signal(false);
@@ -55,8 +66,32 @@ export class ExportPanel {
     return slugify(this.store.steps().length ? this.store.pipelineMeta().name : label);
   }
 
-  protected async download(): Promise<void> {
-    const table = this.output().table;
+  protected download(): void {
+    if (!this.output().table) return;
+    if (this.setAsideTotal()) {
+      this.askDialog()?.nativeElement.showModal();
+      return;
+    }
+    void this.writeOutput(false);
+  }
+
+  /** Answer to "Include the N set-aside rows?" (default: yes). */
+  protected answerSetAside(include: boolean): void {
+    this.askDialog()?.nativeElement.close();
+    this.analytics.trackEvent('export_with_setaside_rows', { included: include ? 'yes' : 'no', rows: this.setAsideTotal() });
+    void this.writeOutput(include);
+  }
+
+  /** The result as if the set-aside rows had been restored (their values as written). */
+  private tableWithSetAside(): Table | null {
+    const options = { autoType: this.autoType.enabled() };
+    const sources = this.store.sources().map((s) => restoreSetAside(s, options, this.typeInference));
+    const steps = this.store.steps();
+    return currentOutput(sources, steps, this.runner.run(sources, steps)).table;
+  }
+
+  private async writeOutput(includeSetAside: boolean): Promise<void> {
+    const table = includeSetAside ? this.tableWithSetAside() : this.output().table;
     if (!table) return;
     this.error.set(null);
     this.busy.set(true);

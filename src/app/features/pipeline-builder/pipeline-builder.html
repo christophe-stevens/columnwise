@@ -6,17 +6,9 @@
   </div>
 
   <div class="action-bar" id="tour-add-steps" role="toolbar" aria-label="Add a step to the pipeline">
-    @for (b of primaryActions; track b.action) {
-      <button type="button" class="btn btn-navy action-btn" [disabled]="!store.sources().length" (click)="add(b.action)">{{ b.label }}</button>
+    @for (b of allActions; track b.action) {
+      <button type="button" class="btn btn-navy action-btn" [title]="b.hint" [disabled]="!store.sources().length" (click)="add(b.action)">{{ b.label }}</button>
     }
-    <details class="more-menu" #more>
-      <summary class="btn btn-outline action-btn" [class.disabled]="!store.sources().length">More</summary>
-      <div class="more-list" role="menu">
-        @for (b of moreActions; track b.action) {
-          <button type="button" role="menuitem" class="more-item" [disabled]="!store.sources().length" (click)="add(b.action, more)">{{ b.label }}</button>
-        }
-      </div>
-    </details>
   </div>
 
   @if (actions.notice(); as notice) {

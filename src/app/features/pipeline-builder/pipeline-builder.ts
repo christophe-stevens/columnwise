@@ -16,20 +16,21 @@ import { FREE_PIPELINE_STEP_LIMIT } from '../license/license.service';
 interface ActionButton {
   action: PipelineAction;
   label: string;
+  /** Tooltip: what the step does, in one line. */
+  hint: string;
 }
 
-const PRIMARY_ACTIONS: readonly ActionButton[] = [
-  { action: 'filter', label: 'Filter' },
-  { action: 'rename', label: 'Rename' },
-  { action: 'recode', label: 'Recode' },
-  { action: 'dedupe', label: 'Remove duplicates' },
-  { action: 'merge', label: 'Merge' },
-  { action: 'split', label: 'Split' }
-];
-const MORE_ACTIONS: readonly ActionButton[] = [
-  { action: 'derive', label: 'Add a calculated column' },
-  { action: 'columns', label: 'Keep or remove columns' },
-  { action: 'summarise', label: 'Summarise by group' }
+/** Every action, visible at once, named for what it does. */
+const ACTIONS: readonly ActionButton[] = [
+  { action: 'filter', label: 'Filter rows', hint: 'Keep only the rows that match a condition, e.g. age over 18.' },
+  { action: 'columns', label: 'Select or drop columns', hint: 'Keep the columns you need, or remove the ones you don’t.' },
+  { action: 'rename', label: 'Rename columns', hint: 'Give columns new names, or harmonise all names in one click.' },
+  { action: 'recode', label: 'Recode values', hint: 'Replace values in a column, e.g. “M” → “Male”.' },
+  { action: 'dedupe', label: 'Remove duplicate rows', hint: 'Remove repeated rows, comparing all columns or just an ID.' },
+  { action: 'merge', label: 'Merge files', hint: 'Join two files on a shared ID column.' },
+  { action: 'split', label: 'Split a column', hint: 'Split one column into parts, e.g. a full name into first and last.' },
+  { action: 'derive', label: 'Add a calculated column', hint: 'Create a column from a formula, e.g. BMI from weight and height.' },
+  { action: 'summarise', label: 'Summarise by group', hint: 'Counts, totals, averages per group, e.g. per region.' }
 ];
 
 interface TemplateButton {
@@ -58,8 +59,7 @@ export class PipelineBuilder {
   private readonly loadPipeline = inject(LoadPipelineService);
   private readonly view = inject(WorkspaceViewService);
 
-  protected readonly primaryActions = PRIMARY_ACTIONS;
-  protected readonly moreActions = MORE_ACTIONS;
+  protected readonly allActions = ACTIONS;
   protected readonly freeLimit = FREE_PIPELINE_STEP_LIMIT;
   protected readonly status = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -85,8 +85,7 @@ export class PipelineBuilder {
     });
   }
 
-  protected add(action: PipelineAction, menu?: HTMLDetailsElement): void {
-    if (menu) menu.open = false;
+  protected add(action: PipelineAction): void {
     this.status.set(null);
     this.actions.apply(action);
   }

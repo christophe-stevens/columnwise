@@ -12,7 +12,7 @@
       </svg>
     </a>
     <span class="brand-name">Columnwise</span>
-    <span class="brand-tagline">Pipeline workspace</span>
+    <span class="brand-tagline">Workspace</span>
   </div>
 
   <div class="header-status">
@@ -29,34 +29,22 @@
 </header>
 
 <main class="workspace">
-    <app-file-manager />
-
-    <div class="pipeline-name-bar">
-      <label for="pipeline-name" class="visually-hidden">Pipeline name</label>
-      <input
-        id="pipeline-name"
-        type="text"
-        [value]="store.pipelineMeta().name"
-        (change)="renamePipeline($any($event.target).value)"
-        placeholder="Untitled pipeline"
-      />
-    </div>
-
+  <div class="workspace-main">
+    <app-file-manager id="tour-add-files" />
+    <app-data-preview />
+    <app-export-panel />
+  </div>
+  <aside class="workspace-side" aria-label="Pipeline">
     <app-pipeline-builder />
-
-    <section class="export-import-row">
-      <app-export-panel />
-      <app-import-panel />
-    </section>
-
-    <app-saved-pipelines-panel />
+  </aside>
 </main>
+
+<app-pipeline-offer />
+<app-load-pipeline-dialog />
 
 <footer class="app-footer">
   <p>
-    Everything here runs entirely in your browser, with no file-size limit. Nothing is ever uploaded. A license
-    is only required to reproduce results from an imported pipeline spec; loading files and building your own
-    pipeline is always free. Page visits are measured with Google Analytics (cookies only if you accept); your data is never sent.
+    Everything here runs entirely in your browser, with no file-size limit. Nothing is ever uploaded. Opening, cleaning and downloading files is free; a licence adds unlimited steps and saving, downloading and rerunning pipelines. Page visits are measured with Google Analytics (cookies only if you accept); your data is never sent.
     <button type="button" class="btn-text" (click)="openCookieSettings()">Cookie settings</button>.
   </p>
 </footer>

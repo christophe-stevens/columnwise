@@ -1,26 +1,35 @@
-<section class="panel" aria-labelledby="export-heading">
-  <h2 id="export-heading">Export</h2>
-  <p class="hint">Download the pipeline spec (re-runnable, tamper-evident) or the current result. Everything is generated locally; nothing is sent anywhere.</p>
+<section class="panel download-panel" aria-labelledby="download-heading">
+  <h2 id="download-heading">Download your file</h2>
+
+  @if (output().table; as table) {
+    <p class="hint">
+      {{ table.rows.length.toLocaleString() }} rows, {{ table.columns.length }} columns
+      @if (removedTables().length === 0) { (every row of the result) }
+    </p>
+    <div class="download-row">
+      <div class="format-choice" role="radiogroup" aria-label="File format">
+        <label><input type="radio" name="dl-format" value="csv" [checked]="format() === 'csv'" (change)="format.set('csv')" /> CSV</label>
+        <label><input type="radio" name="dl-format" value="xlsx" [checked]="format() === 'xlsx'" (change)="format.set('xlsx')" /> Excel (.xlsx)</label>
+      </div>
+      <button #downloadButton type="button" class="btn btn-gold" id="tour-download-file" [disabled]="busy()" (click)="download()">
+        {{ busy() ? 'Preparing…' : 'Download your file' }}
+      </button>
+    </div>
+  } @else {
+    <p class="empty-state">{{ output().reason }}</p>
+    <button type="button" class="btn btn-gold" id="tour-download-file" disabled>Download your file</button>
+  }
 
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   }
 
-  <div class="export-actions">
-    <button type="button" class="btn btn-navy" [disabled]="busy()" (click)="exportXml()">
-      {{ busy() ? 'Building spec…' : 'Export pipeline spec (XML)' }}
-    </button>
-    <button type="button" class="btn btn-outline" [disabled]="!finalTable()" (click)="exportResultCsv()">
-      Export result (CSV)
-    </button>
-  </div>
-
-  @if (rejectTables().length) {
-    <div class="rejects-list">
-      <p class="field-hint">Quarantined rows, by step:</p>
-      @for (executed of rejectTables(); track executed.stepId) {
-        <button type="button" class="btn-text" (click)="exportRejectsCsv(executed.stepId, executed.quarantine!)">
-          Step {{ executed.stepId }}: {{ executed.quarantine!.rows.length.toLocaleString() }} rejected rows (CSV)
+  @if (removedTables().length) {
+    <div class="removed-list">
+      <p class="field-hint">Rows removed by your steps, kept so nothing disappears without a trace:</p>
+      @for (r of removedTables(); track r.index) {
+        <button type="button" class="btn-text" (click)="downloadRemoved(r.index, r.table)">
+          Step {{ r.index }}: {{ r.table.rows.length.toLocaleString() }} removed rows (CSV)
         </button>
       }
     </div>

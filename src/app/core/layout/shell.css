@@ -80,41 +80,22 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
+/* Data on the left, the Pipeline beside it (below it on narrow screens). */
 .workspace {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.pipeline-name-bar input {
-  font-family: Georgia, serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--navy-dark);
-  border: 1px solid transparent;
-  background: transparent;
-  padding: 0.2rem 0.4rem;
-}
-.pipeline-name-bar input:hover,
-.pipeline-name-bar input:focus {
-  border-color: var(--line);
-  background: var(--paper);
-  outline: none;
-}
-
-.export-import-row {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.85rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
 }
+.workspace-main { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.workspace-side { min-width: 0; }
 
-@media (min-width: 860px) {
-  .export-import-row {
-    grid-template-columns: 1fr 1fr;
-  }
+@media (min-width: 1000px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); }
+  .workspace-side { position: sticky; top: 0.75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
 }
 
 .app-footer {

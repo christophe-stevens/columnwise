@@ -1,0 +1,20 @@
+.offer-dialog {
+  width: min(480px, calc(100vw - 2rem));
+  border: none;
+  border-radius: 14px;
+  padding: 1.5rem 1.5rem 1rem;
+  box-shadow: 0 20px 60px rgba(16, 27, 61, 0.35);
+  color: var(--ink);
+}
+.offer-dialog::backdrop { background: rgba(16, 27, 61, 0.55); }
+.offer-dialog h2 { margin: 0 2rem 0.5rem 0; font-size: 1.3rem; }
+.offer-close-form { position: absolute; top: 0.6rem; right: 0.6rem; margin: 0; }
+.icon-close { background: none; border: none; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--ink-soft, #4a4f5e); padding: 0.2rem 0.5rem; }
+.offer-price { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.offer-reason { margin: 0 0 1rem; color: var(--ink-soft, #4a4f5e); font-size: 0.92rem; }
+.offer-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.offer-key { margin-bottom: 0.75rem; font-size: 0.9rem; }
+.offer-key summary { cursor: pointer; color: var(--navy); }
+.offer-key-row { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
+.offer-key-row input { flex: 1; min-width: 0; }
+.offer-note { font-size: 0.78rem; color: var(--ink-soft, #4a4f5e); margin: 0.5rem 0 0; }

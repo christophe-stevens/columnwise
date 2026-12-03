@@ -25,7 +25,7 @@ describe('parseEntryParams', () => {
 
 describe('task mappings', () => {
   it('maps tasks onto the existing one-step templates', () => {
-    expect(templateForTask('remove-duplicates')).toBe('dedupe');
+    expect(templateForTask('remove-duplicates')).toBe('dedupe-by-id');
     expect(templateForTask('merge')).toBe('merge');
     expect(templateForTask('convert')).toBeNull();
   });

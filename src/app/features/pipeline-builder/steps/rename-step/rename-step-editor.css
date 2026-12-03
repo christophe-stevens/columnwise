@@ -1,0 +1,5 @@
+.harmonise-btn { margin: 0.25rem 0 0.75rem; }
+.rename-grid { display: grid; gap: 0.35rem; max-height: 320px; overflow-y: auto; margin-bottom: 0.75rem; }
+.rename-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+.rename-from { font-family: ui-monospace, monospace; font-size: 0.85rem; overflow-wrap: anywhere; }
+.rename-row input { width: 100%; }

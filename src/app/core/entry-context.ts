@@ -48,7 +48,7 @@ export function parseEntryParams(search: string): EntryParams {
 export function templateForTask(task: EntryTask | null): TemplateKind | null {
   switch (task) {
     case 'remove-duplicates':
-      return 'dedupe';
+      return 'dedupe-by-id';
     case 'merge':
       return 'merge';
     default:

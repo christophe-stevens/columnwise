@@ -47,7 +47,12 @@ export interface DedupeDiagnostics {
   blankKeyRowCount: number;
 }
 
+export interface RenameDiagnostics {
+  renamedCount: number;
+}
+
 export type StepDiagnostics =
+  | RenameDiagnostics
   | JoinDiagnostics
   | DeriveDiagnostics
   | FilterDiagnostics

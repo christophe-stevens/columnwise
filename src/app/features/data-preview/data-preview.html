@@ -1,0 +1,74 @@
+<section class="panel data-panel" aria-labelledby="data-heading">
+  <div class="data-head">
+    <h2 id="data-heading">Your data</h2>
+    @if (output().table; as table) {
+      <span class="data-meta">{{ output().label }} · {{ table.rows.length.toLocaleString() }} rows · {{ table.columns.length }} columns</span>
+    }
+    <div class="view-switch" role="group" aria-label="View">
+      <button type="button" [attr.aria-pressed]="view.dataView() === 'data'" (click)="view.dataView.set('data')">Data</button>
+      <button type="button" [attr.aria-pressed]="view.dataView() === 'codebook'" (click)="view.dataView.set('codebook')">Codebook</button>
+    </div>
+  </div>
+
+  @if (!output().table) {
+    <p class="empty-state">{{ output().reason }}</p>
+  } @else if (view.dataView() === 'data') {
+    <div class="table-scroll data-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            @for (col of columns(); track col.name) {
+              <th scope="col" [attr.title]="col.label || null">
+                <span class="col-name">{{ col.name }}</span>
+                <span class="kind-badge" [attr.data-kind]="col.kind">{{ col.kind }}</span>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              @for (c of row; track $index) {
+                <td>{{ cell(c.value) }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (output().table!.rows.length > rows().length) {
+      <p class="table-more-note">Showing the first {{ rows().length }} of {{ output().table!.rows.length.toLocaleString() }} rows. Downloads include every row.</p>
+    }
+  } @else {
+    <div class="codebook-head">
+      <p class="field-hint">One row per variable. For SPSS, Stata and R files, categories are the value labels.</p>
+      <button type="button" class="btn btn-navy" id="codebook-download" (click)="downloadCodebook()">Download codebook (CSV)</button>
+    </div>
+    <div class="table-scroll data-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col">Label</th>
+            <th scope="col">Type</th>
+            <th scope="col">Values</th>
+            <th scope="col">Missing</th>
+            <th scope="col">Distinct</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of codebook(); track r.variable) {
+            <tr>
+              <td>{{ r.variable }}</td>
+              <td>{{ r.label }}</td>
+              <td>{{ r.type }}</td>
+              <td class="codebook-values">{{ r.values }}</td>
+              <td>{{ r.missing.toLocaleString() }}</td>
+              <td>{{ r.distinct.toLocaleString() }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

@@ -1,0 +1,15 @@
+.data-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; margin-bottom: 0.6rem; }
+.data-head h2 { margin: 0; }
+.data-meta { color: var(--ink-soft, #4a4f5e); font-size: 0.88rem; }
+.view-switch { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.view-switch button { border: none; background: var(--paper); padding: 0.3rem 0.8rem; font: inherit; font-size: 0.82rem; cursor: pointer; color: var(--ink); }
+.view-switch button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+.view-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.data-scroll { max-height: 460px; overflow: auto; }
+.data-scroll th { position: sticky; top: 0; z-index: 1; }
+.col-name { display: block; white-space: nowrap; }
+.kind-badge { display: inline-block; margin-top: 0.15rem; font-size: 0.66rem; font-weight: 600; padding: 0 0.35rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); text-transform: lowercase; }
+.data-scroll td { white-space: nowrap; max-width: 22rem; overflow: hidden; text-overflow: ellipsis; }
+.codebook-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+.codebook-head p { margin: 0; }
+.codebook-values { white-space: normal !important; min-width: 14rem; }

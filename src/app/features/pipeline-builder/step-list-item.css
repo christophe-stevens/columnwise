@@ -89,3 +89,28 @@
   border-top: 1px solid var(--line);
   background: #fbfbfd;
 }
+
+/* Plain-words header: "1  Remove duplicate rows by patient_id / 152 removed, 9,848 kept" */
+.step-card-header { flex-wrap: nowrap; align-items: flex-start; cursor: default; }
+.step-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.2rem 0;
+  background: none;
+  border: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.step-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.step-text { display: flex; flex-direction: column; min-width: 0; }
+.step-toggle .step-summary { white-space: normal; font-weight: 600; }
+.step-result { font-size: 0.8rem; color: var(--ink-soft, #4a4f5e); }
+.step-card.needs-setup { border-color: var(--gold); }
+.step-card.needs-setup .step-result { color: var(--gold-dark); font-weight: 600; }
+.step-card.blocked .step-result { color: #9a2a1f; }
+.step-card.expanded { box-shadow: 0 0 0 2px var(--navy); }

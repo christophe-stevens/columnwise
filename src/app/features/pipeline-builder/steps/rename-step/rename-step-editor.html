@@ -1,0 +1,15 @@
+<app-input-source-picker [value]="draftInput()" [options]="inputOptions()" (changed)="draftInput.set($event)" />
+
+<p class="field-hint">Type a new name next to any column you want to rename. Rows are not changed.</p>
+<button type="button" class="btn btn-outline harmonise-btn" (click)="harmonise()">Harmonise all names (lower_case_with_underscores)</button>
+
+<div class="rename-grid" role="group" aria-label="Column names">
+  @for (col of columns(); track col) {
+    <label class="rename-row">
+      <span class="rename-from">{{ col }}</span>
+      <input type="text" [value]="draftNames()[col] ?? ''" [placeholder]="col" (input)="setName(col, $any($event.target).value)" [attr.aria-label]="'New name for ' + col" />
+    </label>
+  }
+</div>
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>

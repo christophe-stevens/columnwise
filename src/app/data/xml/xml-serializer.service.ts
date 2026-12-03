@@ -128,6 +128,9 @@ function buildStep(doc: Document, step: Step): Element {
     el.setAttribute('matchMode', step.matchMode);
     el.setAttribute('caseSensitive', String(step.caseSensitive));
     el.appendChild(buildPairList(doc, step.pairs));
+  } else if (step.type === 'rename') {
+    el.setAttribute('input', refKey(step.input));
+    el.appendChild(buildPairList(doc, step.renames));
   } else if (step.type === 'dedupe') {
     el.setAttribute('input', refKey(step.input));
     el.setAttribute('compareMode', step.compareMode);

@@ -1,10 +1,6 @@
 <section class="panel" aria-labelledby="saved-pipelines-heading">
-  <h2 id="saved-pipelines-heading">Recipes</h2>
-  <p class="hint">
-    A recipe is this pipeline's steps, saved so you can re-run them on next month's file. Saved to this browser
-    only (the steps, not your data; lost if you clear your browser storage). Loading a recipe reattaches files
-    the same way as importing an XML spec, and needs a license the same way too.
-  </p>
+  <h2 id="saved-pipelines-heading">Saved pipelines</h2>
+  <p class="hint">Pipelines you saved in this browser (the steps, not your data). Pick one, then add this month’s file to rerun it.</p>
 
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
@@ -17,14 +13,11 @@
       [value]="filterText()"
       (input)="filterText.set($any($event.target).value)"
     />
-    <button type="button" class="btn btn-outline" [disabled]="busy()" (click)="saveCurrent()">
-      {{ busy() ? 'Saving…' : 'Save as a recipe' }}
-    </button>
   </div>
 
   @if (!filteredList().length) {
     <p class="empty-state">
-      {{ filterText() ? 'No recipes match that filter.' : 'No recipes saved yet.' }}
+      {{ filterText() ? 'No saved pipelines match that filter.' : 'No pipelines saved yet.' }}
     </p>
   } @else {
     <ul class="saved-pipelines-list">

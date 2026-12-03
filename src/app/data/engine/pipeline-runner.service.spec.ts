@@ -170,7 +170,7 @@ describe('PipelineRunnerService', () => {
     };
     const result = runner.run([ordersSource(), customersSource()], [join, aggregate]);
     expect(result.steps.get('s2')!.blocked).toBe(true);
-    expect(result.steps.get('s2')!.error).toMatch(/blocked|unavailable/);
+    expect(result.steps.get('s2')!.error).toBe('Waiting for an earlier step: finish setting it up first.');
     expect(result.finalTable).toBeNull();
   });
 

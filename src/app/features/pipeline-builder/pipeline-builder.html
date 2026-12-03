@@ -1,31 +1,67 @@
-<section class="panel" aria-labelledby="pipeline-heading">
-  <div class="panel-header-row">
+<section class="panel pipeline-panel" id="tour-pipeline" aria-labelledby="pipeline-heading">
+  <div class="pipeline-head">
     <h2 id="pipeline-heading">Pipeline</h2>
-    <div class="add-step-menu">
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addDeriveStep()">+ Derive</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addJoinStep()">+ Join</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addAggregateStep()">+ Aggregate</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addSelectColumnsStep()">+ Select columns</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addFilterStep()">+ Filter</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addReplaceStep()">+ Replace</button>
-      <button type="button" class="btn btn-navy" [disabled]="!store.sources().length || atFreeStepLimit()" (click)="addDedupeStep()">+ Remove duplicates</button>
-    </div>
+    <label class="visually-hidden" for="pipeline-name">Pipeline name</label>
+    <input id="pipeline-name" class="pipeline-name" type="text" [value]="store.pipelineMeta().name" (change)="renamePipeline($any($event.target).value)" />
   </div>
-  <p class="hint">Steps run in order, top to bottom. Each consumes the output of an earlier step or a loaded source. Editing a step re-runs everything after it automatically.</p>
 
-  @if (!store.sources().length) {
-    <p class="empty-state">Add a file above before building a pipeline.</p>
-  } @else if (!store.steps().length) {
-    <p class="empty-state">No steps yet. Add one above.</p>
-  }
-
-  @if (atFreeStepLimit()) {
-    <p class="field-hint">Free version is limited to {{ stepLimit }} pipeline steps. Enter a license key in the header to add more.</p>
-  }
-
-  <div class="step-list">
-    @for (step of store.steps(); track step.id; let i = $index) {
-      <app-step-list-item [step]="step" [index]="i" [total]="store.steps().length" />
+  <div class="action-bar" id="tour-add-steps" role="toolbar" aria-label="Add a step to the pipeline">
+    @for (b of primaryActions; track b.action) {
+      <button type="button" class="btn btn-navy action-btn" [disabled]="!store.sources().length" (click)="add(b.action)">{{ b.label }}</button>
     }
+    <details class="more-menu" #more>
+      <summary class="btn btn-outline action-btn" [class.disabled]="!store.sources().length">More</summary>
+      <div class="more-list" role="menu">
+        @for (b of moreActions; track b.action) {
+          <button type="button" role="menuitem" class="more-item" [disabled]="!store.sources().length" (click)="add(b.action, more)">{{ b.label }}</button>
+        }
+      </div>
+    </details>
   </div>
+
+  @if (actions.notice(); as notice) {
+    <p class="pipeline-notice" role="status">{{ notice }}</p>
+  }
+
+  @if (!stepCount()) {
+    <p class="empty-state pipeline-empty">Your steps will appear here. Save the pipeline and rerun it on next month’s file in one click.</p>
+    @if (store.sources().length) {
+      <div class="templates">
+        <p class="templates-label">Or start from a template:</p>
+        <div class="template-list">
+          @for (t of templates; track t.label) {
+            <button type="button" class="template-chip" (click)="t.run()">{{ t.label }}</button>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  <ol class="step-list" aria-label="Pipeline steps">
+    @for (step of store.steps(); track step.id; let i = $index) {
+      <li><app-step-list-item [step]="step" [index]="i" [total]="stepCount()" /></li>
+    }
+  </ol>
+
+  @if (actions.atFreeStepLimit()) {
+    <div class="offer-strip">
+      <p><strong>Save this {{ stepCount() }}-step pipeline and rerun it any time:</strong> £39/year (or £5 for 7 days). Free pipelines have up to {{ freeLimit }} steps.</p>
+      <button type="button" class="btn btn-gold" (click)="openOffer()">See options</button>
+    </div>
+  }
+
+  <div class="pipeline-file-actions">
+    <button type="button" class="btn btn-outline" id="tour-save-pipeline" [disabled]="busy() || !stepCount()" (click)="savePipeline()">
+      Save pipeline <span class="licence-tag">Licence</span>
+    </button>
+    <button type="button" class="btn btn-outline" id="tour-download-pipeline" [disabled]="busy() || !stepCount()" (click)="downloadPipeline()">
+      Download pipeline <span class="licence-tag">Licence</span>
+    </button>
+    <button type="button" class="btn btn-outline" id="tour-load-pipeline" (click)="openLoad()">
+      Load a pipeline <span class="licence-tag">Licence</span>
+    </button>
+  </div>
+  @if (status(); as s) {
+    <p class="field-hint" role="status">{{ s }}</p>
+  }
 </section>

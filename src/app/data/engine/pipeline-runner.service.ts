@@ -10,6 +10,7 @@ import { SelectColumnsService } from './select-columns.service';
 import { FilterService } from './filter.service';
 import { ReplaceService } from './replace.service';
 import { DedupeService, comparedColumnIndexes } from './dedupe.service';
+import { RenameService } from './rename.service';
 
 interface StepRunOutcome {
   output: Table;
@@ -34,7 +35,8 @@ export class PipelineRunnerService {
     private readonly selectColumnsService: SelectColumnsService,
     private readonly filterService: FilterService,
     private readonly replaceService: ReplaceService,
-    private readonly dedupeService: DedupeService
+    private readonly dedupeService: DedupeService,
+    private readonly renameService: RenameService = new RenameService()
   ) {}
 
   run(sources: Source[], steps: Step[]): PipelineRunResult {
@@ -57,7 +59,10 @@ export class PipelineRunnerService {
           stepId: step.id,
           output: emptyTable(),
           blocked: true,
-          error: `Cannot run: input "${refKey(unresolvedInput)}" is unavailable or blocked.`
+          error:
+            unresolvedInput.kind === 'step'
+              ? 'Waiting for an earlier step: finish setting it up first.'
+              : 'The file this step uses has been removed. Choose another input.'
         });
         continue;
       }
@@ -169,6 +174,12 @@ export class PipelineRunnerService {
           blankKeyRowCount: result.blankKeyRowCount
         }
       };
+    }
+
+    if (step.type === 'rename') {
+      const input = tables.get(refKey(step.input))!;
+      const result = this.renameService.execute(input, step);
+      return { output: result.output, diagnostics: { renamedCount: result.renamedCount } };
     }
 
     // aggregate

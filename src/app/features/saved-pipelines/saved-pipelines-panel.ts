@@ -3,7 +3,6 @@ import { DatePipe } from '@angular/common';
 import { PipelineStore } from '../../data/store/pipeline-store';
 import { SavedPipelinesService } from '../../data/store/saved-pipelines.service';
 import { PipelineHandoffService } from '../export/pipeline-handoff.service';
-import { AnalyticsService } from '../../core/analytics.service';
 
 @Component({
   selector: 'app-saved-pipelines-panel',
@@ -15,10 +14,8 @@ export class SavedPipelinesPanel {
   private readonly store = inject(PipelineStore);
   private readonly saved = inject(SavedPipelinesService);
   private readonly handoff = inject(PipelineHandoffService);
-  private readonly analytics = inject(AnalyticsService);
 
   protected readonly filterText = signal('');
-  protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly renamingId = signal<string | null>(null);
   protected readonly renameDraft = signal('');
@@ -36,20 +33,6 @@ export class SavedPipelinesPanel {
 
   private refresh(): void {
     this.refreshTick.update((n) => n + 1);
-  }
-
-  protected async saveCurrent(): Promise<void> {
-    this.busy.set(true);
-    this.error.set(null);
-    try {
-      await this.saved.save(this.store.toPipeline());
-      this.refresh();
-      this.analytics.trackEvent('recipe_saved');
-    } catch (e) {
-      this.error.set((e as Error).message);
-    } finally {
-      this.busy.set(false);
-    }
   }
 
   protected startRename(id: string, currentName: string): void {

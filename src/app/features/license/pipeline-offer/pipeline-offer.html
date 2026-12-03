@@ -1,0 +1,30 @@
+<dialog #dialog class="offer-dialog" aria-labelledby="offer-heading" (close)="onClosed()">
+  <form method="dialog" class="offer-close-form">
+    <button type="submit" class="icon-close" aria-label="Close">×</button>
+  </form>
+  <h2 id="offer-heading">{{ heading() }}</h2>
+  <p class="offer-price"><strong>£39/year</strong> (or £5 for 7 days)</p>
+  <p class="offer-reason">{{ reasonText() }}</p>
+
+  <div class="offer-buttons">
+    <a class="btn btn-gold" [href]="urls.annual" target="_blank" rel="noopener" (click)="checkout('annual')">£39 for one year</a>
+    <a class="btn btn-outline" [href]="urls.trial" target="_blank" rel="noopener" (click)="checkout('trial')">£5 for 7 days</a>
+  </div>
+
+  <details class="offer-key">
+    <summary>I have a licence key</summary>
+    <div class="offer-key-row">
+      <label class="visually-hidden" for="offer-key-input">Licence key</label>
+      <input id="offer-key-input" type="text" placeholder="Paste your key (starts with CW1.)" [value]="draftKey()" (input)="draftKey.set($any($event.target).value)" />
+      <button type="button" class="btn btn-navy" [disabled]="busy() || !draftKey().trim()" (click)="applyKey()">{{ busy() ? 'Checking…' : 'Apply' }}</button>
+    </div>
+    @if (keyMessage(); as m) {
+      <p class="error" role="alert">{{ m }}</p>
+    }
+  </details>
+
+  <form method="dialog">
+    <button type="submit" class="btn-text">Not now, keep working</button>
+  </form>
+  <p class="offer-note">Your data stays in your browser either way. The 7-day and one-year licences are separate purchases.</p>
+</dialog>

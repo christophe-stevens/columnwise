@@ -1,19 +1,23 @@
-<article class="step-card" [class.blocked]="status().cls === 'blocked'">
-  <header class="step-card-header" (click)="toggle()">
-    <div class="step-title">
-      <span class="step-index">{{ index() + 1 }}</span>
-      <span class="step-type-label">{{ step().type }}</span>
-      <span class="step-summary">{{ summary() }}</span>
-    </div>
+<article class="step-card" [class.blocked]="state() === 'blocked'" [class.needs-setup]="state() === 'setup'" [class.expanded]="expanded()">
+  <header class="step-card-header">
+    <button type="button" class="step-toggle" (click)="toggle()" [attr.aria-expanded]="expanded()">
+      <span class="step-index" aria-hidden="true">{{ index() + 1 }}</span>
+      <span class="step-text">
+        <span class="visually-hidden">Step {{ index() + 1 }}: </span>
+        <span class="step-summary">{{ description().title }}</span>
+        @if (description().result) {
+          <span class="step-result">{{ description().result }}</span>
+        }
+      </span>
+    </button>
     <div class="step-actions">
-      <span class="status-badge" [class]="status().cls">{{ status().text }}</span>
-      <button type="button" class="icon-btn" [disabled]="index() === 0" (click)="moveUp($event)" aria-label="Move step up">
+      <button type="button" class="icon-btn" [disabled]="index() === 0" (click)="moveUp($event)" [attr.aria-label]="'Move step ' + (index() + 1) + ' up'">
         <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2 10l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="icon-btn" [disabled]="index() === total() - 1" (click)="moveDown($event)" aria-label="Move step down">
+      <button type="button" class="icon-btn" [disabled]="index() === total() - 1" (click)="moveDown($event)" [attr.aria-label]="'Move step ' + (index() + 1) + ' down'">
         <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M2 6l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="icon-btn" (click)="remove($event)" aria-label="Delete step">
+      <button type="button" class="icon-btn" (click)="remove($event)" [attr.aria-label]="'Delete step ' + (index() + 1)">
         <svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
@@ -42,6 +46,9 @@
         }
         @case ('replace') {
           <app-replace-step-editor [step]="asReplace()" />
+        }
+        @case ('rename') {
+          <app-rename-step-editor [step]="asRename()" />
         }
         @case ('dedupe') {
           <app-dedupe-step-editor [step]="asDedupe()" />

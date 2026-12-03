@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { LicenseService, isLicenseUsable } from './license.service';
 import { AnalyticsService } from '../../core/analytics.service';
+import { trackBeginCheckout } from './checkout';
 
 const STATUS_LABELS: Record<string, string> = {
   checking: 'Checking…',
@@ -38,15 +39,7 @@ export class LicenseBadge {
   }
 
   protected trackPurchaseClick(tier: 'trial' | 'annual'): void {
-    this.analytics.trackEvent('license_purchase_clicked', { tier });
-    // GA4 ecommerce event, imported into Google Ads as a "Begin checkout" conversion — the
-    // signal that an ad visitor got as far as wanting to pay, distinct from an actual Gumroad
-    // sale (which this app has no visibility into).
-    this.analytics.trackEvent('begin_checkout', {
-      currency: 'GBP',
-      value: tier === 'trial' ? 7 : 39,
-      plan: tier
-    });
+    trackBeginCheckout(this.analytics, tier);
   }
 
   protected clear(): void {

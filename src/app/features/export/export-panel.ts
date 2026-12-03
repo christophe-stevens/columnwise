@@ -1,10 +1,14 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { XmlSerializerService } from '../../data/xml/xml-serializer.service';
-import { downloadTextFile, slugify, tableToCsv } from '../../data/util/export-helpers';
+import { currentOutput } from '../../data/store/current-output';
+import { downloadTextFile, downloadXlsx, slugify, tableToCsv } from '../../data/util/export-helpers';
 import { Table } from '../../data/models/table.model';
 import { AnalyticsService } from '../../core/analytics.service';
+import { WorkspaceViewService } from '../../core/workspace-view.service';
 
+type Format = 'csv' | 'xlsx';
+
+/** "Download your file": the file itself with no steps, or the pipeline result. */
 @Component({
   selector: 'app-export-panel',
   templateUrl: './export-panel.html',
@@ -12,25 +16,53 @@ import { AnalyticsService } from '../../core/analytics.service';
 })
 export class ExportPanel {
   private readonly store = inject(PipelineStore);
-  private readonly serializer = inject(XmlSerializerService);
   private readonly analytics = inject(AnalyticsService);
+  private readonly view = inject(WorkspaceViewService);
+  private readonly downloadButton = viewChild<ElementRef<HTMLButtonElement>>('downloadButton');
 
+  protected readonly format = signal<Format>('csv');
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
 
-  protected readonly finalTable = computed(() => this.store.runResult().finalTable);
-  protected readonly rejectTables = computed(() =>
-    [...this.store.runResult().steps.values()].filter((s) => s.quarantine && s.quarantine.rows.length > 0)
+  protected readonly output = computed(() => currentOutput(this.store.sources(), this.store.steps(), this.store.runResult()));
+
+  /** Rows a step removed on purpose (duplicates, filtered out, failed formula), kept
+   *  downloadable so nothing disappears without a trace. */
+  protected readonly removedTables = computed(() =>
+    this.store
+      .steps()
+      .map((step, i) => ({ index: i + 1, ex: this.store.runResult().steps.get(step.id) }))
+      .filter((s) => s.ex?.quarantine && s.ex.quarantine.rows.length > 0)
+      .map((s) => ({ index: s.index, table: s.ex!.quarantine! }))
   );
 
-  protected async exportXml(): Promise<void> {
+  constructor() {
+    let first = true;
+    effect(() => {
+      this.view.downloadFocusTick();
+      if (first) {
+        first = false;
+        return;
+      }
+      const btn = this.downloadButton()?.nativeElement;
+      btn?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn?.focus({ preventScroll: true });
+    });
+  }
+
+  private baseName(): string {
+    const label = this.output().label.replace(/\.[a-z0-9]+$/i, '');
+    return slugify(this.store.steps().length ? this.store.pipelineMeta().name : label);
+  }
+
+  protected async download(): Promise<void> {
+    const table = this.output().table;
+    if (!table) return;
     this.error.set(null);
     this.busy.set(true);
     try {
-      const pipeline = this.store.toPipeline();
-      const xml = await this.serializer.serialize(pipeline);
-      downloadTextFile(`${slugify(pipeline.meta.name)}.pipeline.xml`, xml, 'application/xml');
-      this.analytics.trackEvent('recipe_downloaded');
+      await this.write(table, this.baseName());
+      this.analytics.trackEvent('export_done', { format: this.format(), steps: this.store.steps().length });
     } catch (e) {
       this.error.set((e as Error).message);
     } finally {
@@ -38,13 +70,12 @@ export class ExportPanel {
     }
   }
 
-  protected exportResultCsv(): void {
-    const table = this.finalTable();
-    if (!table) return;
-    downloadTextFile(`${slugify(this.store.pipelineMeta().name)}-result.csv`, tableToCsv(table), 'text/csv');
+  protected downloadRemoved(index: number, table: Table): void {
+    downloadTextFile(`${this.baseName()}-step-${index}-removed-rows.csv`, tableToCsv(table), 'text/csv');
   }
 
-  protected exportRejectsCsv(stepId: string, table: Table): void {
-    downloadTextFile(`${slugify(this.store.pipelineMeta().name)}-rejects-${stepId}.csv`, tableToCsv(table), 'text/csv');
+  private async write(table: Table, name: string): Promise<void> {
+    if (this.format() === 'xlsx') await downloadXlsx(`${name}.xlsx`, table);
+    else downloadTextFile(`${name}.csv`, tableToCsv(table), 'text/csv');
   }
 }

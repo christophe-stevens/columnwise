@@ -131,7 +131,15 @@ export interface DedupeStep extends StepBase {
   ignoreCaseAndSpaces: boolean;
 }
 
-export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep;
+/** Renames columns; rows are untouched. `renames` reuses ReplacePair (from = current name,
+ *  to = new name); pairs with an empty `to`, or naming a column that isn't there, are skipped. */
+export interface RenameStep extends StepBase {
+  type: 'rename';
+  input: StepInputRef;
+  renames: ReplacePair[];
+}
+
+export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep | RenameStep;
 
 export function stepInputs(step: Step): StepInputRef[] {
   switch (step.type) {
@@ -141,6 +149,7 @@ export function stepInputs(step: Step): StepInputRef[] {
     case 'filter':
     case 'replace':
     case 'dedupe':
+    case 'rename':
       return [step.input];
     case 'join':
       return [step.left, step.right];

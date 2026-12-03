@@ -4,9 +4,10 @@ import { PipelineStore } from '../../data/store/pipeline-store';
 import { FileManager } from '../../features/file-manager/file-manager';
 import { PipelineBuilder } from '../../features/pipeline-builder/pipeline-builder';
 import { ExportPanel } from '../../features/export/export-panel';
-import { ImportPanel } from '../../features/export/import-panel';
 import { LicenseBadge } from '../../features/license/license-badge';
-import { SavedPipelinesPanel } from '../../features/saved-pipelines/saved-pipelines-panel';
+import { DataPreview } from '../../features/data-preview/data-preview';
+import { PipelineOffer } from '../../features/license/pipeline-offer/pipeline-offer';
+import { LoadPipelineDialog } from '../../features/pipeline-builder/load-pipeline-dialog/load-pipeline-dialog';
 import { PendingTemplateService } from '../pending-template.service';
 import { parseTemplateParam } from '../../data/models/template.model';
 import { OfflineStatusService } from '../offline-status.service';
@@ -20,7 +21,7 @@ import { IncomingFilesService, fetchExampleFiles } from '../incoming-files.servi
 
 @Component({
   selector: 'app-shell',
-  imports: [FileManager, PipelineBuilder, ExportPanel, ImportPanel, LicenseBadge, SavedPipelinesPanel],
+  imports: [FileManager, PipelineBuilder, ExportPanel, LicenseBadge, DataPreview, PipelineOffer, LoadPipelineDialog],
   templateUrl: './shell.html',
   styleUrl: './shell.css'
 })
@@ -74,8 +75,4 @@ export class Shell {
     this.consent.reset();
   }
 
-  protected renamePipeline(rawName: string): void {
-    const name = rawName.trim() || 'Untitled pipeline';
-    this.store.pipelineMeta.update((meta) => ({ ...meta, name }));
-  }
 }

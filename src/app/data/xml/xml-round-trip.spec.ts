@@ -3,7 +3,7 @@ import { XmlSerializerService } from './xml-serializer.service';
 import { XmlParserService, XmlParseError } from './xml-parser.service';
 import { HashService } from './hash.service';
 import { Pipeline } from '../models/pipeline.model';
-import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep, RenameStep } from '../models/step.model';
 
 function buildSamplePipeline(): Pipeline {
   const derive: DeriveStep = {
@@ -68,6 +68,13 @@ function buildSamplePipeline(): Pipeline {
     pairs: [{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]
   };
 
+  const rename: RenameStep = {
+    id: 's8',
+    type: 'rename',
+    input: { kind: 'step', stepId: 's7' },
+    renames: [{ from: 'region', to: 'Region name' }, { from: 'total_sum', to: 'total' }]
+  };
+
   const dedupe: DedupeStep = {
     id: 's7',
     type: 'dedupe',
@@ -106,7 +113,7 @@ function buildSamplePipeline(): Pipeline {
         ]
       }
     ],
-    steps: [derive, join, aggregate, selectColumns, filter, replace, dedupe]
+    steps: [derive, join, aggregate, selectColumns, filter, replace, dedupe, rename]
   };
 }
 
@@ -126,7 +133,7 @@ describe('XML round trip', () => {
     expect(doc.querySelector('parsererror')).toBeNull();
     expect(doc.documentElement.tagName).toBe('columnwisePipeline');
     expect(doc.querySelectorAll('source').length).toBe(2);
-    expect(doc.querySelectorAll('step').length).toBe(7);
+    expect(doc.querySelectorAll('step').length).toBe(8);
     expect(doc.querySelector('integrity')).not.toBeNull();
   });
 
@@ -138,7 +145,8 @@ describe('XML round trip', () => {
 
   it('preserves step order and per-step-type fields exactly', () => {
     const reparsed = parser.parse(xml);
-    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe']);
+    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe', 'rename']);
+    expect((reparsed.steps[7] as RenameStep).renames).toEqual([{ from: 'region', to: 'Region name' }, { from: 'total_sum', to: 'total' }]);
 
     const derive = reparsed.steps[0] as DeriveStep;
     expect(derive.expression).toBe('ROUND(price * qty, 2)');

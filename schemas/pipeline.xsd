@@ -15,6 +15,8 @@
                        expression meaningful only when filterMode="expression")
     - type="replace"  requires scope, column, matchMode, caseSensitive, and at least one <pairs><pair>
                        (column meaningful only when scope="oneColumn")
+    - type="rename"   requires at least one <pairs><pair> (from = current column name,
+                       to = new name); added in v3, so older readers reject it explicitly
     - type="dedupe"   requires compareMode, keep and <columns>; ignoreCaseAndSpaces is optional
                        and defaults to false (exact matching) when absent
                        (<columns> lists the excluded columns for compareMode="allExcept", the
@@ -111,7 +113,7 @@
       <xs:element name="metric" type="MetricType" minOccurs="0" maxOccurs="unbounded"/>
       <!-- selectColumns, dedupe -->
       <xs:element name="columns" type="ColumnListType" minOccurs="0"/>
-      <!-- replace -->
+      <!-- replace, rename -->
       <xs:element name="pairs" type="PairListType" minOccurs="0"/>
     </xs:sequence>
     <xs:attribute name="id" type="xs:string" use="required"/>
@@ -162,6 +164,7 @@
       <xs:enumeration value="filter"/>
       <xs:enumeration value="replace"/>
       <xs:enumeration value="dedupe"/>
+      <xs:enumeration value="rename"/>
     </xs:restriction>
   </xs:simpleType>
 

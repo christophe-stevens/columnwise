@@ -2,6 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag with Consent Mode v2 (advanced). Every consent type defaults to 'denied' before
+     the tag fires, so until the visitor accepts the banner Google only receives cookieless,
+     anonymous pings: no cookies, no identifiers, never file names, column names or values.
+     consent.js / the app's ConsentService send the 'granted' update on Accept. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try { if (localStorage.getItem('columnwise.consent.analytics') === 'granted') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {debug_mode: true} : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
+<!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Open a .dta File Without Stata (Free) | Columnwise</title>
 <meta name="description" content="Open a Stata .dta file without Stata: drop it into Columnwise in your browser, see value labels as text, and export to CSV. Free, no install, nothing uploaded.">

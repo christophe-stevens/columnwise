@@ -191,7 +191,7 @@ export class FileManager {
         return;
       }
       this.store.addSource(result.source);
-      this.analytics.trackEvent('sample_data_loaded', { file: name });
+      this.analytics.trackEvent('example_data_used');
     } catch {
       this.error.set(`Could not load the sample file "${name}.csv".`);
     } finally {

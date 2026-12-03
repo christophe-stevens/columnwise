@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { InstallPromptService } from './install-prompt.service';
 import { AnalyticsService } from './analytics.service';
-import { ConsentService } from './consent.service';
 
 function makeService(): InstallPromptService {
-  return new InstallPromptService(new AnalyticsService(new ConsentService()));
+  return new InstallPromptService(new AnalyticsService());
 }
 
 function makeBeforeInstallPromptEvent() {
@@ -59,10 +58,8 @@ describe('InstallPromptService', () => {
     expect(svc.available()).toBe(false);
   });
 
-  it('tracks a pwa_installed analytics event when the app is installed, only if consent was granted', () => {
-    const consent = new ConsentService();
-    consent.grant();
-    const analytics = new AnalyticsService(consent);
+  it('tracks a pwa_installed analytics event when the app is installed', () => {
+    const analytics = new AnalyticsService();
     const trackEvent = vi.spyOn(analytics, 'trackEvent');
     new InstallPromptService(analytics);
 

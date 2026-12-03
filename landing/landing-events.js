@@ -1,7 +1,6 @@
 /**
- * GA4 funnel events for the landing site. Same rule as checkout-tracking.js: only fires if
- * gtag already exists, which only happens after consent.js loaded it on an explicit consent
- * grant. Event names only — never a file name, column name or value. The file reader
+ * GA4 funnel events for the landing site. Uses the gtag defined by the Consent Mode v2 snippet in each
+ * page's <head> (cookieless pings until the visitor accepts). Event names only — never a file name, column name or value. The file reader
  * (app.js) stays free of any analytics call; it just dispatches DOM events we listen to here.
  *
  * Also wires the "Try with example data" button: it loads a small synthetic CSV shipped with

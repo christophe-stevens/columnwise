@@ -2,6 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag with Consent Mode v2 (advanced). Every consent type defaults to 'denied' before
+     the tag fires, so until the visitor accepts the banner Google only receives cookieless,
+     anonymous pings: no cookies, no identifiers, never file names, column names or values.
+     consent.js / the app's ConsentService send the 'granted' update on Accept. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try { if (localStorage.getItem('columnwise.consent.analytics') === 'granted') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {debug_mode: true} : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
+<!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>About Columnwise</title>
@@ -103,7 +119,7 @@
     <div class="wrap wrap-narrow">
       <h2 id="privacy-heading">Privacy &amp; cookies</h2>
       <p>Your files are never collected, by Columnwise or by anyone else. Reading, joining, cleaning and exporting all happen in your browser's own memory. There's no upload step for the free tools or the workspace, so there's nothing about your data for a server to see in the first place.</p>
-      <p>With your consent, Columnwise uses Google Analytics to count page visits: which pages get opened, roughly where from, and what kind of device, with IPs anonymised. It never receives a file name, a column name, a cell value, or anything you type into the tool. Analytics only runs if you click "Accept" on the cookie banner; declining, or just not answering, means no analytics at all, ever, for that visit. You can change your mind any time via the "cookie settings" link in the footer.</p>
+      <p>Columnwise uses Google Analytics and Google Ads measurement in Google's Consent Mode. Until you click "Accept" on the cookie banner, no analytics or advertising cookies are set and Google only receives anonymous, cookieless pings (that a page was viewed or a step happened), which it uses for aggregate modelling. If you accept, cookies are used to count visits and to tell us which ads brought visitors. Either way, Google never receives a file name, a column name, a cell value, or anything you type into the tool: your files never leave your browser. You can change your mind any time via the "Cookie settings" link in the footer.</p>
       <p class="section-note">This is a plain-English summary of what actually happens, not a substitute for a lawyer-drafted policy. Reach out if you need something more formal for your own compliance purposes.</p>
     </div>
   </section>

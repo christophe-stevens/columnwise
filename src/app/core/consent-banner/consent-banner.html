@@ -1,13 +1,13 @@
 @if (consent.choice() === null) {
   <div class="consent-banner" role="dialog" aria-label="Cookie consent">
     <p>
-      We use Google Analytics to count page visits. Your files and data never leave your browser; analytics
-      only ever sees which pages you open, never anything you upload, type or compute.
+      May we use cookies for Google Analytics and Google Ads measurement? It tells us which pages and ads bring visitors.
+      Your files and data never leave your browser either way: analytics never sees anything you load, type or compute.
       <a href="https://columnwise.app/about/#privacy" target="_blank" rel="noopener">Learn more</a>
     </p>
     <div class="consent-actions">
       <button type="button" class="btn btn-outline" (click)="consent.decline()">Decline</button>
-      <button type="button" class="btn btn-gold" (click)="accept()">Accept</button>
+      <button type="button" class="btn btn-gold" (click)="consent.grant()">Accept</button>
     </div>
   </div>
 }

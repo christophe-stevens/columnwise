@@ -1,7 +1,6 @@
 import { Component, inject, output } from '@angular/core';
 import { PendingTemplateService } from '../../core/pending-template.service';
 import { TemplateKind } from '../../data/models/template.model';
-import { AnalyticsService } from '../../core/analytics.service';
 
 interface Task {
   kind: TemplateKind | null;
@@ -26,14 +25,12 @@ const TASKS: readonly Task[] = [
 })
 export class TaskPicker {
   private readonly pendingTemplate = inject(PendingTemplateService);
-  private readonly analytics = inject(AnalyticsService);
   protected readonly tasks = TASKS;
 
   readonly dismissed = output<void>();
 
   protected pick(kind: TemplateKind | null): void {
     if (kind) this.pendingTemplate.request(kind);
-    this.analytics.trackEvent('task_picked', { task: kind ?? 'convert' });
     this.dismissed.emit();
   }
 

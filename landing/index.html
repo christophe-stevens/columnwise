@@ -2,6 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag with Consent Mode v2 (advanced). Every consent type defaults to 'denied' before
+     the tag fires, so until the visitor accepts the banner Google only receives cookieless,
+     anonymous pings: no cookies, no identifiers, never file names, column names or values.
+     consent.js / the app's ConsentService send the 'granted' update on Accept. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
+gtag('set', 'url_passthrough', true);
+gtag('set', 'ads_data_redaction', true);
+try { if (localStorage.getItem('columnwise.consent.analytics') === 'granted') gtag('consent', 'update', {ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted'}); } catch (e) {}
+gtag('js', new Date());
+gtag('config', 'G-8558LPNWJY', /[?&]debug_mode=1(&|$)/.test(location.search) ? {debug_mode: true} : {});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8558LPNWJY"></script>
+<!-- /Google tag -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Columnwise: Open, Clean &amp; Convert Data Files in Your Browser</title>
 <meta name="description" content="Open, profile, clean and convert CSV, Excel, SPSS, SAS (.xpt), Stata and R files entirely in your browser. Value labels kept, re-runnable recipes, works offline. Nothing is uploaded.">
@@ -173,7 +189,7 @@
 
         <p class="badge badge-gold" id="processedBadge" hidden>✓ Processed in your browser, nothing uploaded</p>
 
-        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. If you've accepted analytics below, you'll see one small Google Analytics ping for this page view, and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab. (The example data button downloads one small, fabricated CSV from this site; your own files are never sent.)</p>
+        <p class="network-note" id="network-tab-note">Skeptical? Open your browser's DevTools → <strong>Network</strong> tab before choosing a file. You'll see the Google tag and its anonymous page-view pings (cookieless unless you accept the banner), and nothing else. Choose a file and you won't see a single request carrying it: delimiter detection, type inference and the whole demo run in memory, in this tab. (The example data button downloads one small, fabricated CSV from this site; your own files are never sent.)</p>
 
 
         <div id="demoResults" class="demo-results" hidden>

@@ -15,6 +15,9 @@
                        expression meaningful only when filterMode="expression")
     - type="replace"  requires scope, column, matchMode, caseSensitive, and at least one <pairs><pair>
                        (column meaningful only when scope="oneColumn")
+    - type="setTypes" requires <types> with one <column name type> per cast column
+                       (optional decimalSeparator / thousandsSeparator / unit for numbers);
+                       added in v3
     - type="rename"   requires at least one <pairs><pair> (from = current column name,
                        to = new name); added in v3, so older readers reject it explicitly
     - type="dedupe"   requires compareMode, keep and <columns>; ignoreCaseAndSpaces is optional
@@ -113,6 +116,8 @@
       <xs:element name="metric" type="MetricType" minOccurs="0" maxOccurs="unbounded"/>
       <!-- selectColumns, dedupe -->
       <xs:element name="columns" type="ColumnListType" minOccurs="0"/>
+      <!-- setTypes -->
+      <xs:element name="types" type="TypeSpecListType" minOccurs="0"/>
       <!-- replace, rename -->
       <xs:element name="pairs" type="PairListType" minOccurs="0"/>
     </xs:sequence>
@@ -165,6 +170,7 @@
       <xs:enumeration value="replace"/>
       <xs:enumeration value="dedupe"/>
       <xs:enumeration value="rename"/>
+      <xs:enumeration value="setTypes"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -286,6 +292,20 @@
       <xs:enumeration value="substring"/>
     </xs:restriction>
   </xs:simpleType>
+
+  <xs:complexType name="TypeSpecListType">
+    <xs:sequence>
+      <xs:element name="column" minOccurs="1" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="name" type="xs:string" use="required"/>
+          <xs:attribute name="type" type="ColumnTypeEnum" use="required"/>
+          <xs:attribute name="decimalSeparator" type="xs:string" use="optional"/>
+          <xs:attribute name="thousandsSeparator" type="xs:string" use="optional"/>
+          <xs:attribute name="unit" type="xs:string" use="optional"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
 
   <xs:complexType name="PairListType">
     <xs:sequence>

@@ -38,6 +38,11 @@ export class DataPreview {
       const source = this.store.sources().find((s) => s.id === target.id);
       if (source) return { table: source.table, label: source.name, reason: null, sourceId: source.id };
     }
+    if (target?.kind === 'stepRemoved') {
+      const i = this.store.steps().findIndex((s) => s.id === target.id);
+      const q = this.store.runResult().steps.get(target.id)?.quarantine;
+      if (i >= 0 && q) return { table: q, label: `Set aside by step ${i + 1}`, reason: null };
+    }
     if (target?.kind === 'step') {
       const i = this.store.steps().findIndex((s) => s.id === target.id);
       const ex = this.store.runResult().steps.get(target.id);

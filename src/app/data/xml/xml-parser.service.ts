@@ -21,6 +21,8 @@ import {
   ReplaceStep,
   SelectColumnsStep,
   RenameStep,
+  SetTypesStep,
+  ColumnTypeSpec,
   Step,
   StepInputRef
 } from '../models/step.model';
@@ -30,7 +32,7 @@ import { integrityPayload } from './xml-serializer.service';
 export class XmlParseError extends Error {}
 
 const COLUMN_TYPES = ['numeric', 'date', 'boolean', 'string'] as const;
-const STEP_TYPES = ['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe', 'rename'] as const;
+const STEP_TYPES = ['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe', 'rename', 'setTypes'] as const;
 const DEDUPE_COMPARE_MODES: readonly DedupeCompareMode[] = ['allColumns', 'allExcept', 'onlyThese'];
 const DEDUPE_KEEPS: readonly DedupeKeep[] = ['first', 'mostComplete', 'leastComplete'];
 const DERIVE_MODES = ['newColumn', 'transformInPlace'] as const;
@@ -218,6 +220,25 @@ function parseStep(stepEl: Element, declaredIds: Set<string>): Step {
     const caseSensitive = requireAttr(stepEl, 'caseSensitive', `step ${id}`) === 'true';
     const pairs = parsePairList(requireChild(stepEl, 'pairs'), `step ${id}`);
     const step: ReplaceStep = { id, name, type, input, scope, column, matchMode, caseSensitive, pairs };
+    return step;
+  }
+
+  if (type === 'setTypes') {
+    const input = parseRef(requireAttr(stepEl, 'input', `step ${id}`), `step ${id} input`);
+    assertRefResolves(input, declaredIds, `step ${id} input`);
+    const columns: ColumnTypeSpec[] = childElements(requireChild(stepEl, 'types'), 'column').map((c) => {
+      const decimalSeparator = c.getAttribute('decimalSeparator');
+      const thousandsSeparator = c.getAttribute('thousandsSeparator');
+      const unit = c.getAttribute('unit');
+      return {
+        name: requireAttr(c, 'name', `step ${id} column`),
+        type: requireEnum(c, 'type', COLUMN_TYPES, `step ${id} column`),
+        ...(decimalSeparator ? { decimalSeparator } : {}),
+        ...(thousandsSeparator !== null ? { thousandsSeparator } : {}),
+        ...(unit ? { unit } : {})
+      };
+    });
+    const step: SetTypesStep = { id, name, type, input, columns };
     return step;
   }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { describeStep } from './step-description';
-import { DedupeStep, FilterStep, JoinStep, RenameStep } from '../../data/models/step.model';
+import { DedupeStep, FilterStep, JoinStep, RenameStep, SetTypesStep } from '../../data/models/step.model';
 import { ExecutedStep } from '../../data/models/pipeline.model';
 import { Table } from '../../data/models/table.model';
 
@@ -42,5 +42,12 @@ describe('describeStep', () => {
       diagnostics: { cardinalityHolds: true, cardinalityWarning: null, expectedOutputRowCount: 12, unmatchedLeftRowCount: 0, unmatchedRightRowCount: 0, matchedPairs: 12 }
     };
     expect(describeStep(step, ex, ctx)).toEqual({ title: 'Merge with visits.csv on id', result: 'Check and confirm: 12 rows expected', needsSetup: true });
+  });
+
+  it('describes Set column types with set-aside and kept counts', () => {
+    const step: SetTypesStep = { id: 's', type: 'setTypes', input, columns: [{ name: 'age', type: 'numeric' }, { name: 'id', type: 'string' }] };
+    const ex: ExecutedStep = { stepId: 's', output: rows(119), diagnostics: { setAsideRowCount: 4, mismatches: [] } };
+    expect(describeStep(step, ex, ctx)).toEqual({ title: 'Set the type of 1 column', result: '4 set aside, 119 kept', needsSetup: false });
+    expect(describeStep({ ...step, columns: [] }, undefined, ctx).needsSetup).toBe(true);
   });
 });

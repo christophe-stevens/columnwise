@@ -24,6 +24,7 @@ interface ActionButton {
 const ACTIONS: readonly ActionButton[] = [
   { action: 'filter', label: 'Filter rows', hint: 'Keep only the rows that match a condition, e.g. age over 18.' },
   { action: 'columns', label: 'Select or drop columns', hint: 'Keep the columns you need, or remove the ones you don’t.' },
+  { action: 'types', label: 'Set column types', hint: 'Guess or choose number / date / text per column; rows that don’t fit are set aside to review.' },
   { action: 'rename', label: 'Rename columns', hint: 'Give columns new names, or harmonise all names in one click.' },
   { action: 'recode', label: 'Recode values', hint: 'Replace values in a column, e.g. “M” → “Male”.' },
   { action: 'dedupe', label: 'Remove duplicate rows', hint: 'Remove repeated rows, comparing all columns or just an ID.' },

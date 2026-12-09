@@ -3,7 +3,7 @@ import { XmlSerializerService } from './xml-serializer.service';
 import { XmlParserService, XmlParseError } from './xml-parser.service';
 import { HashService } from './hash.service';
 import { Pipeline } from '../models/pipeline.model';
-import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep, RenameStep } from '../models/step.model';
+import { DeriveStep, JoinStep, AggregateStep, SelectColumnsStep, FilterStep, ReplaceStep, DedupeStep, RenameStep, SetTypesStep } from '../models/step.model';
 
 function buildSamplePipeline(): Pipeline {
   const derive: DeriveStep = {
@@ -68,6 +68,16 @@ function buildSamplePipeline(): Pipeline {
     pairs: [{ from: 'east', to: 'East' }, { from: 'west', to: 'West' }]
   };
 
+  const setTypes: SetTypesStep = {
+    id: 's9',
+    type: 'setTypes',
+    input: { kind: 'step', stepId: 's8' },
+    columns: [
+      { name: 'total', type: 'numeric', decimalSeparator: ',', thousandsSeparator: '.', unit: '€' },
+      { name: 'Region name', type: 'string' }
+    ]
+  };
+
   const rename: RenameStep = {
     id: 's8',
     type: 'rename',
@@ -113,7 +123,7 @@ function buildSamplePipeline(): Pipeline {
         ]
       }
     ],
-    steps: [derive, join, aggregate, selectColumns, filter, replace, dedupe, rename]
+    steps: [derive, join, aggregate, selectColumns, filter, replace, dedupe, rename, setTypes]
   };
 }
 
@@ -133,7 +143,7 @@ describe('XML round trip', () => {
     expect(doc.querySelector('parsererror')).toBeNull();
     expect(doc.documentElement.tagName).toBe('columnwisePipeline');
     expect(doc.querySelectorAll('source').length).toBe(2);
-    expect(doc.querySelectorAll('step').length).toBe(8);
+    expect(doc.querySelectorAll('step').length).toBe(9);
     expect(doc.querySelector('integrity')).not.toBeNull();
   });
 
@@ -145,7 +155,7 @@ describe('XML round trip', () => {
 
   it('preserves step order and per-step-type fields exactly', () => {
     const reparsed = parser.parse(xml);
-    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe', 'rename']);
+    expect(reparsed.steps.map((s) => s.type)).toEqual(['derive', 'join', 'aggregate', 'selectColumns', 'filter', 'replace', 'dedupe', 'rename', 'setTypes']);
     expect((reparsed.steps[7] as RenameStep).renames).toEqual([{ from: 'region', to: 'Region name' }, { from: 'total_sum', to: 'total' }]);
 
     const derive = reparsed.steps[0] as DeriveStep;

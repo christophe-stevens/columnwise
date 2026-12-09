@@ -27,10 +27,10 @@
 
   @if (removedTables().length) {
     <div class="removed-list">
-      <p class="field-hint">Rows removed by your steps, kept so nothing disappears without a trace:</p>
+      <p class="field-hint">Rows your steps removed or set aside, kept so nothing disappears without a trace:</p>
       @for (r of removedTables(); track r.index) {
         <button type="button" class="btn-text" (click)="downloadRemoved(r.index, r.table)">
-          Step {{ r.index }}: {{ r.table.rows.length.toLocaleString() }} removed rows (CSV)
+          Step {{ r.index }}: {{ r.table.rows.length.toLocaleString() }} {{ r.what }} rows (CSV)
         </button>
       }
     </div>
@@ -39,7 +39,7 @@
 
 <dialog #askSetAside class="ask-dialog" aria-labelledby="ask-heading">
   <h2 id="ask-heading">Include the {{ setAsideTotal().toLocaleString() }} set-aside rows?</h2>
-  <p>These rows didn’t match their column’s type when the file was loaded. Including them keeps every row of your file, with their values exactly as written.</p>
+  <p>These rows have a value that doesn’t fit their column’s type. Including them keeps every row, with values exactly as written.</p>
   <div class="ask-buttons">
     <button type="button" class="btn btn-gold" autofocus (click)="answerSetAside(true)">Yes, include them</button>
     <button type="button" class="btn btn-outline" (click)="answerSetAside(false)">No, leave them out</button>

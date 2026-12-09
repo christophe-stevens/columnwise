@@ -28,8 +28,16 @@ export class ExportPanel {
   private readonly typeInference = inject(TypeInferenceService);
   private readonly autoType = inject(AutoTypeService);
 
-  /** Rows set aside at load, across all files. Never silently left out of a download. */
-  protected readonly setAsideTotal = computed(() => this.store.sources().reduce((n, s) => n + (s.quarantine?.rows.length ?? 0), 0));
+  /** Rows set aside because a value didn't fit its column type: at load, across all files, and
+   *  by "Set column types" steps. Never silently left out of a download. */
+  protected readonly setAsideTotal = computed(() => {
+    const atLoad = this.store.sources().reduce((n, s) => n + (s.quarantine?.rows.length ?? 0), 0);
+    const bySteps = this.store
+      .steps()
+      .filter((s) => s.type === 'setTypes')
+      .reduce((n, s) => n + (this.store.runResult().steps.get(s.id)?.quarantine?.rows.length ?? 0), 0);
+    return atLoad + bySteps;
+  });
 
   protected readonly format = signal<Format>('csv');
   protected readonly busy = signal(false);
@@ -44,7 +52,11 @@ export class ExportPanel {
       .steps()
       .map((step, i) => ({ index: i + 1, ex: this.store.runResult().steps.get(step.id) }))
       .filter((s) => s.ex?.quarantine && s.ex.quarantine.rows.length > 0)
-      .map((s) => ({ index: s.index, table: s.ex!.quarantine! }))
+      .map((s) => ({
+        index: s.index,
+        table: s.ex!.quarantine!,
+        what: this.store.steps()[s.index - 1]?.type === 'setTypes' ? 'set-aside' : 'removed'
+      }))
   );
 
   constructor() {
@@ -82,11 +94,14 @@ export class ExportPanel {
     void this.writeOutput(include);
   }
 
-  /** The result as if the set-aside rows had been restored (their values as written). */
+  /** The result as if the set-aside rows had been kept (their values as written): files with
+   *  failing columns read as text, and "Set column types" steps keeping every row. */
   private tableWithSetAside(): Table | null {
     const options = { autoType: this.autoType.enabled() };
     const sources = this.store.sources().map((s) => restoreSetAside(s, options, this.typeInference));
-    const steps = this.store.steps();
+    const steps = this.store
+      .steps()
+      .map((s) => (s.type === 'setTypes' ? { ...s, columns: s.columns.map((c) => ({ name: c.name, type: 'string' as const })) } : s));
     return currentOutput(sources, steps, this.runner.run(sources, steps)).table;
   }
 

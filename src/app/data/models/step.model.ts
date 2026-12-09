@@ -139,7 +139,25 @@ export interface RenameStep extends StepBase {
   renames: ReplacePair[];
 }
 
-export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep | RenameStep;
+/** One column's chosen type in a Set column types step. The numeric format fields come from
+ *  "Guess types" (e.g. a column written "1.234,5 €") and are optional. */
+export interface ColumnTypeSpec {
+  name: string;
+  type: import('./column.model').ColumnType;
+  decimalSeparator?: string;
+  thousandsSeparator?: string;
+  unit?: string;
+}
+
+/** Casts columns to number / date / yes-no / text. Rows with a value that doesn't fit are set
+ *  aside (kept, downloadable), never silently dropped. Columns not listed are left as they are. */
+export interface SetTypesStep extends StepBase {
+  type: 'setTypes';
+  input: StepInputRef;
+  columns: ColumnTypeSpec[];
+}
+
+export type Step = DeriveStep | JoinStep | AggregateStep | SelectColumnsStep | FilterStep | ReplaceStep | DedupeStep | RenameStep | SetTypesStep;
 
 export function stepInputs(step: Step): StepInputRef[] {
   switch (step.type) {
@@ -150,6 +168,7 @@ export function stepInputs(step: Step): StepInputRef[] {
     case 'replace':
     case 'dedupe':
     case 'rename':
+    case 'setTypes':
       return [step.input];
     case 'join':
       return [step.left, step.right];

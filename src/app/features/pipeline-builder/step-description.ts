@@ -1,5 +1,5 @@
 import { FilterOperator, Step, StepInputRef } from '../../data/models/step.model';
-import { DedupeDiagnostics, ExecutedStep, FilterDiagnostics, JoinDiagnostics, ReplaceDiagnostics } from '../../data/models/pipeline.model';
+import { DedupeDiagnostics, ExecutedStep, FilterDiagnostics, JoinDiagnostics, ReplaceDiagnostics, SetTypesDiagnostics } from '../../data/models/pipeline.model';
 
 export interface StepDescription {
   /** What the step does, in plain words: "Remove duplicate rows by patient_id". */
@@ -42,6 +42,14 @@ export function describeStep(step: Step, ex: ExecutedStep | undefined, ctx: Desc
   const setup = (title: string, hint: string): StepDescription => ({ title, result: hint, needsSetup: true });
 
   switch (step.type) {
+    case 'setTypes': {
+      if (!step.columns.length) return setup('Set column types', 'Click “Guess types” or choose a type per column');
+      const cast = step.columns.filter((c) => c.type !== 'string').length;
+      const title = cast ? `Set the type of ${plural(cast, 'column')}` : `Treat ${plural(step.columns.length, 'column')} as text`;
+      if (!ran) return { title, result: null, needsSetup: false };
+      const setAside = (ex.diagnostics as SetTypesDiagnostics | undefined)?.setAsideRowCount ?? 0;
+      return { title, result: setAside ? `${n(setAside)} set aside, ${n(rows)} kept` : `all ${plural(rows, 'row')} fit`, needsSetup: false };
+    }
     case 'dedupe': {
       const by =
         step.compareMode === 'onlyThese'

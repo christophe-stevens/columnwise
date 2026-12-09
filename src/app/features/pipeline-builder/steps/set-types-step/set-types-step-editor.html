@@ -1,0 +1,51 @@
+<app-input-source-picker [value]="draftInput()" [options]="inputOptions()" (changed)="draftInput.set($event)" />
+
+<div class="types-intro">
+  <p class="field-hint">Choose what each column should hold. On Apply, rows with a value that doesn’t fit are set aside (kept, never deleted) so you can review them.</p>
+  <button type="button" class="btn btn-navy" (click)="guess()">Guess types</button>
+</div>
+
+<div class="table-scroll types-table">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Column</th>
+        <th scope="col">Example</th>
+        <th scope="col">Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of rows(); track r.name) {
+        <tr>
+          <td>{{ r.name }}</td>
+          <td class="types-example">{{ r.example }}</td>
+          <td>
+            <select [value]="r.choice" [attr.aria-label]="'Type of column ' + r.name" (change)="setChoice(r.name, $any($event.target).value)">
+              @for (c of choices; track c.value) {
+                <option [value]="c.value" [selected]="c.value === r.choice">{{ c.label }}</option>
+              }
+            </select>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<button type="button" class="btn btn-gold" (click)="apply()">Apply</button>
+
+@if (summary(); as s) {
+  <div class="types-summary" [class.has-setaside]="s.setAside > 0" role="status">
+    <p class="types-line">{{ s.line }}</p>
+    @for (reason of s.reasons; track reason) {
+      <p>{{ reason }}</p>
+    }
+    @if (s.setAside) {
+      <div class="types-actions">
+        <button type="button" class="btn btn-navy" (click)="previewSetAside()">Preview set-aside rows</button>
+        <button type="button" class="btn btn-outline" (click)="downloadSetAside()">Download set-aside rows (CSV)</button>
+      </div>
+      <p class="field-hint">To keep a row, change its column back to Text, or fix the value with a Recode step before this one.</p>
+    }
+  </div>
+}

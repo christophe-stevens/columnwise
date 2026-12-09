@@ -8,6 +8,7 @@ import {
   FilterStep,
   JoinStep,
   RenameStep,
+  SetTypesStep,
   ReplaceStep,
   SelectColumnsStep,
   Step
@@ -22,7 +23,7 @@ import { OfferService } from '../license/offer.service';
 import { AnalyticsService } from '../../core/analytics.service';
 
 /** The toolbar's actions, in the user's words. Each adds one numbered pipeline step. */
-export type PipelineAction = 'filter' | 'rename' | 'recode' | 'dedupe' | 'merge' | 'split' | 'derive' | 'columns' | 'summarise';
+export type PipelineAction = 'filter' | 'rename' | 'recode' | 'dedupe' | 'merge' | 'split' | 'derive' | 'columns' | 'summarise' | 'types';
 
 /**
  * Adding steps, shared by the Pipeline panel's toolbar, its one-click templates and the
@@ -114,6 +115,8 @@ export class PipelineActionsService {
         return { id, type: 'filter', input, mode: 'column', column: '', operator: 'eq', compareValue: '', caseSensitive: true, expression: '' } satisfies FilterStep;
       case 'rename':
         return { id, type: 'rename', input, renames: [{ from: '', to: '' }] } satisfies RenameStep;
+      case 'types':
+        return { id, type: 'setTypes', input, columns: [] } satisfies SetTypesStep;
       case 'recode':
         return { id, type: 'replace', input, scope: 'oneColumn', column: '', matchMode: 'wholeCell', caseSensitive: true, pairs: [{ from: '', to: '' }] } satisfies ReplaceStep;
       case 'dedupe':

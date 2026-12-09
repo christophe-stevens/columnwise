@@ -11,6 +11,7 @@ import { FilterService } from './filter.service';
 import { ReplaceService } from './replace.service';
 import { DedupeService, comparedColumnIndexes } from './dedupe.service';
 import { RenameService } from './rename.service';
+import { SetTypesService } from './set-types.service';
 
 interface StepRunOutcome {
   output: Table;
@@ -36,7 +37,8 @@ export class PipelineRunnerService {
     private readonly filterService: FilterService,
     private readonly replaceService: ReplaceService,
     private readonly dedupeService: DedupeService,
-    private readonly renameService: RenameService = new RenameService()
+    private readonly renameService: RenameService = new RenameService(),
+    private readonly setTypesService: SetTypesService | null = null
   ) {}
 
   run(sources: Source[], steps: Step[]): PipelineRunResult {
@@ -173,6 +175,17 @@ export class PipelineRunnerService {
           duplicateGroupCount: result.duplicateGroupCount,
           blankKeyRowCount: result.blankKeyRowCount
         }
+      };
+    }
+
+    if (step.type === 'setTypes') {
+      const input = tables.get(refKey(step.input))!;
+      if (!step.columns.length) return { output: emptyTable(), blocked: true };
+      const result = (this.setTypesService ?? new SetTypesService()).execute(input, step);
+      return {
+        output: result.output,
+        quarantine: result.setAside,
+        diagnostics: { setAsideRowCount: result.setAside.rows.length, mismatches: result.mismatches }
       };
     }
 

@@ -48,6 +48,9 @@
         @case ('replace') {
           <app-replace-step-editor [step]="asReplace()" />
         }
+        @case ('setTypes') {
+          <app-set-types-step-editor [step]="asSetTypes()" />
+        }
         @case ('rename') {
           <app-rename-step-editor [step]="asRename()" />
         }

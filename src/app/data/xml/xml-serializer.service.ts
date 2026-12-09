@@ -128,6 +128,19 @@ function buildStep(doc: Document, step: Step): Element {
     el.setAttribute('matchMode', step.matchMode);
     el.setAttribute('caseSensitive', String(step.caseSensitive));
     el.appendChild(buildPairList(doc, step.pairs));
+  } else if (step.type === 'setTypes') {
+    el.setAttribute('input', refKey(step.input));
+    const typesEl = doc.createElement('types');
+    for (const spec of step.columns) {
+      const colEl = doc.createElement('column');
+      colEl.setAttribute('name', spec.name);
+      colEl.setAttribute('type', spec.type);
+      if (spec.decimalSeparator) colEl.setAttribute('decimalSeparator', spec.decimalSeparator);
+      if (spec.thousandsSeparator !== undefined) colEl.setAttribute('thousandsSeparator', spec.thousandsSeparator);
+      if (spec.unit) colEl.setAttribute('unit', spec.unit);
+      typesEl.appendChild(colEl);
+    }
+    el.appendChild(typesEl);
   } else if (step.type === 'rename') {
     el.setAttribute('input', refKey(step.input));
     el.appendChild(buildPairList(doc, step.renames));

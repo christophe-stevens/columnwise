@@ -47,11 +47,17 @@ export interface DedupeDiagnostics {
   blankKeyRowCount: number;
 }
 
+export interface SetTypesDiagnostics {
+  setAsideRowCount: number;
+  mismatches: import('../engine/set-types.service').TypeMismatch[];
+}
+
 export interface RenameDiagnostics {
   renamedCount: number;
 }
 
 export type StepDiagnostics =
+  | SetTypesDiagnostics
   | RenameDiagnostics
   | JoinDiagnostics
   | DeriveDiagnostics

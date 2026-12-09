@@ -1,7 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { PipelineStore } from '../../data/store/pipeline-store';
-import { AggregateStep, DedupeStep, DeriveStep, FilterStep, JoinStep, RenameStep, ReplaceStep, SelectColumnsStep, Step, StepInputRef } from '../../data/models/step.model';
+import { AggregateStep, DedupeStep, DeriveStep, FilterStep, JoinStep, RenameStep, ReplaceStep, SetTypesStep, SelectColumnsStep, Step, StepInputRef } from '../../data/models/step.model';
 import { RenameStepEditor } from './steps/rename-step/rename-step-editor';
+import { SetTypesStepEditor } from './steps/set-types-step/set-types-step-editor';
 import { describeStep } from './step-description';
 import { WorkspaceViewService } from '../../core/workspace-view.service';
 import { DeriveStepEditor } from './steps/derive-step/derive-step-editor';
@@ -22,7 +23,8 @@ import { DedupeStepEditor } from './steps/dedupe-step/dedupe-step-editor';
     FilterStepEditor,
     ReplaceStepEditor,
     DedupeStepEditor,
-    RenameStepEditor
+    RenameStepEditor,
+    SetTypesStepEditor
   ],
   templateUrl: './step-list-item.html',
   styleUrl: './step-list-item.css'
@@ -104,6 +106,10 @@ export class StepListItem {
 
   protected asReplace(): ReplaceStep {
     return this.step() as ReplaceStep;
+  }
+
+  protected asSetTypes(): SetTypesStep {
+    return this.step() as SetTypesStep;
   }
 
   protected asRename(): RenameStep {

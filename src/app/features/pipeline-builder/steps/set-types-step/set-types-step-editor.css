@@ -1,0 +1,10 @@
+.types-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0.5rem 0; }
+.types-intro p { flex: 1 1 20rem; margin: 0; }
+.types-table { max-height: 340px; overflow: auto; margin-bottom: 0.75rem; }
+.types-example { color: var(--ink-soft); max-width: 18rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.types-summary { margin-top: 0.75rem; padding: 0.6rem 0.75rem; border-radius: 8px; background: #f5f6fb; font-size: 0.9rem; }
+.types-summary.has-setaside { background: #fff7dc; border: 1px solid var(--gold); }
+.types-summary p { margin: 0 0 0.25rem; }
+.types-line { font-weight: 600; }
+.types-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
+.types-actions .btn { padding: 0.35rem 0.75rem; font-size: 0.85rem; }
